@@ -13,7 +13,7 @@
 <style>
 :root{ /* układ: przełącznik pakietów u góry, schemat terenu po lewej, korzyści po prawej; jeden ciemny motyw */
   --bg:#0b0a10; --surface:#16141f; --surface2:#1f1c2b; --line:#2e2a3f; --text:#f4f2f9; --muted:#a7a2ba;
-  --pink:#ff4fa3; --violet:#8f6bff; --mint:#7be0c8;
+  --pink:#2FD6E8; --violet:#7A3FB0; --mint:#7be0c8; --grad:linear-gradient(90deg,#7A3FB0,#2FD6E8);
   --display:'Unbounded','Arial Black',Arial,sans-serif; --body:'Manrope',Arial,Helvetica,sans-serif;
   color-scheme:dark;
 }
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tier:hover{border-color:var(--violet)}
 .tier b{display:block;font-family:var(--display);font-size:15px;line-height:1.2}
 .tier span{display:block;color:var(--muted);font-size:13px;margin-top:5px}
-.tier[aria-pressed="true"]{background:linear-gradient(135deg,rgba(255,79,163,.22),rgba(143,107,255,.22));border-color:var(--pink)}
+.tier[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
 .tier[aria-pressed="true"] span{color:var(--text)}
 @media (max-width:760px){.tiers{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -95,7 +95,7 @@ svg text{font-family:var(--body)}
 #veil{fill:#0b0a10;opacity:.42}
 #cut rect{fill:#000;fill-opacity:0;transition:fill-opacity .4s}
 #cut rect.on{fill-opacity:1}
-.ring{fill:none;stroke:#ff4fa3;stroke-width:5;opacity:0;transition:opacity .4s,stroke .2s,stroke-width .2s}
+.ring{fill:none;stroke:#fff;stroke-width:5;opacity:0;transition:opacity .4s,stroke .2s,stroke-width .2s}
 .ring.on{opacity:1}
 .ring.pulse{stroke:#7be0c8;stroke-width:9}
 .winder{opacity:0;transition:opacity .35s}
@@ -131,7 +131,7 @@ svg text{font-family:var(--body)}
     </svg>
     <div class="cap">Wizualizacja koncepcyjna. Logotypy na zdjęciu są przykładowe i pokazują, jak wygląda marka na skateparku.</div>
     <div class="legend">
-      <span><i style="border:2px solid var(--pink)"></i>Miejsca dla Twojej marki w wybranym pakiecie</span>
+      <span><i style="border:2px solid #fff"></i>Miejsca dla Twojej marki w wybranym pakiecie</span>
       <span><i style="background:#0b0a10;opacity:.7;border:1px solid var(--line)"></i>Przyciemnione: dostępne w wyższych pakietach</span>
     </div>
 
@@ -173,7 +173,7 @@ svg text{font-family:var(--body)}
         <path d="M40 596 h160 M40 590 v12 M200 590 v12" stroke="#5a5573" stroke-width="1.5" fill="none"/><text class="lbl" x="120" y="586" text-anchor="middle">10 m</text>
       </svg>
       <div class="legend">
-        <span><i style="background:linear-gradient(135deg,var(--pink),var(--violet))"></i>Strefa i miejsca marki w wybranym pakiecie</span>
+        <span><i style="background:linear-gradient(135deg,#ff4fa3,#8f6bff)"></i>Strefa i miejsca marki w wybranym pakiecie</span>
         <span><i style="border:1px dashed #6b6590"></i>Dostępne w wyższych pakietach</span>
         <span><i style="border:1px solid #d6d1ec"></i>Układ przeszkód według projektu parku</span>
       </div>
@@ -191,7 +191,7 @@ svg text{font-family:var(--body)}
 .panel .lead{color:var(--muted);margin:0 0 16px;font-size:15px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .num{background:var(--surface2);border-radius:12px;padding:12px 14px}
-.num b{display:block;font-family:var(--display);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num b{display:block;font-family:var(--display);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num span{color:var(--muted);font-size:13px}
 .group{margin-top:14px}
 .group h3{font-family:var(--body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
@@ -222,7 +222,7 @@ section h2{font-size:clamp(20px,2.6vw,28px);margin:8px 0 6px}
 section .sub{color:var(--muted);max-width:65ch;margin:0 0 18px}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:16px}
 .seg button{background:none;border:0;border-radius:999px;padding:8px 18px;font-weight:700;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#fff}
 .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .idea{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .idea h3{font-size:16px;margin-bottom:8px}
@@ -273,12 +273,15 @@ col.sel{background:rgba(143,107,255,.14)}
 .city p{margin:0;color:var(--muted);font-size:14px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .facts span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted)}
-.cta{margin:44px 0 0;background:linear-gradient(135deg,rgba(255,79,163,.2),rgba(143,107,255,.2));border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
+.cta{margin:44px 0 0;background:var(--grad);border:0;border-radius:18px;padding:26px;display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
 .cta h2{font-size:22px}
-.cta p{margin:6px 0 0;color:var(--muted)}
+.cta p{margin:6px 0 0;color:#fff;opacity:.92}
 .cta a{display:inline-block;background:#fff;color:#0b0a10;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px}
 .cta .mail{display:block;margin-top:8px;font-size:14px;color:var(--text)}
-footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
+.logobar{display:inline-flex;align-items:center;gap:14px;background:var(--grad);border-radius:8px;padding:12px 18px;margin-top:34px}
+.logobar img{height:30px;width:auto;display:block}
+.logobar span{font-family:var(--display);font-weight:700;font-size:15px;color:#fff;letter-spacing:.04em}
+footer{color:var(--muted);font-size:13px;padding:18px 0 40px}
 </style>
 <section class="wrap">
   <div class="eyebrow">Sezon 2027</div>
@@ -298,6 +301,7 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 40px}
     <div><h2 id="ctaTitle">Porozmawiajmy o pakiecie Partner</h2><p>Przygotujemy wycenę na wybrane miasta i plan strefy dopasowany do marki.</p></div>
     <div><a id="ctaLink" href="mailto:pjaworski@urbansports.foundation">Napisz do nas</a><span class="mail">Paweł Jaworski · pjaworski@urbansports.foundation</span></div>
   </div>
+  <div class="logobar"><img src="img/sygnet-white.png" alt="" height="30"><span>EUROPEAN FREESTYLE SERIES</span></div>
   <footer>Organizator: Urban Sports Foundation. Wersja robocza: zakres pakietów i wymiary stref do potwierdzenia. Wizualizacja jest poglądowa, układ skateparku i terenu zależy od miasta. <a href="https://motionhouse.pl" style="color:inherit">Site by Motion House</a></footer>
 </div>
 
