@@ -98,8 +98,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <div class="wrap">
   <div class="tiers" role="group" aria-label="Wybór pakietu">
-    <button class="tier" data-tier="0" aria-pressed="true"><b>Partner Oficjalny</b><span>2 windery, strefa 10 m²</span></button>
-    <button class="tier" data-tier="1" aria-pressed="false"><b>Partner Premium</b><span>Windery i banery, strefa 20 m²</span></button>
+    <button class="tier" data-tier="0" aria-pressed="false"><b>Partner Oficjalny</b><span>2 windery, strefa 10 m²</span></button>
+    <button class="tier" data-tier="1" aria-pressed="true"><b>Partner Premium</b><span>Windery i banery, strefa 20 m²</span></button>
     <button class="tier" data-tier="2" aria-pressed="false"><b>Partner Główny</b><span>Logotyp na przeszkodach, strefa 50 m²</span></button>
     <button class="tier" data-tier="3" aria-pressed="false"><b>Partner Tytularny</b><span>Przeszkoda specjalna, strefa 100 m²</span></button>
   </div>
@@ -522,7 +522,7 @@ const IDEAS={fashion:[
 ]};
 const SPECIAL={fashion:'W pakiecie Tytularnym jedna z przeszkód może wyglądać jak produkt marki. Na wizualizacji to automat paczkowy, po którym jeżdżą zawodnicy. Dla marki modowej może to być witryna butiku, powiększone pudełko na buty albo metka kolekcji w skali rampy.',
  beauty:'W pakiecie Tytularnym jedna z przeszkód może wyglądać jak produkt marki. Na wizualizacji to automat paczkowy, po którym jeżdżą zawodnicy. Dla marki beauty może to być ściana flakonów, powiększone opakowanie kosmetyku albo paleta kolorów w skali rampy.'};
-let tier=0,cat='fashion',PRICES=null;
+let tier=1,cat='fashion',PRICES=null;
 const eur=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0€';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function render(){const T=TIERS[tier];
