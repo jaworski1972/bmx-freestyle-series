@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="wrap intro" id="pakiety">
   <div class="eyebrow">Pakiety partnerskie</div>
   <h2>Zobacz, gdzie będzie Twoja marka</h2>
-  <p>Wybierz pakiet. Na wizualizacji skateparku podświetlą się miejsca dla Twojej marki, a na planie terenu pod spodem urośnie strefa aktywacji.</p>
+  <p>Wybierz pakiet. Na wizualizacji skateparku podświetlą się miejsca dla Twojej marki, a na planie terenu obok urośnie strefa aktywacji. Pod spodem zobaczysz, co zawiera pakiet.</p>
 </header>
 
 <style>
@@ -80,9 +80,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <style>
-.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:18px;align-items:start}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 @media (max-width:980px){.stage{grid-template-columns:1fr}}
-.map{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px}
+.map{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column}
+.map>svg,.map .plan>svg{margin:auto 0}
 .map svg{display:block;width:100%;height:auto;border-radius:10px}
 .cap{color:var(--muted);font-size:12px;padding:8px 6px 0}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 6px 4px;color:var(--muted);font-size:13px}
@@ -106,7 +107,7 @@ svg text{font-family:var(--body)}
 .pspot{fill:rgba(255,255,255,.05);stroke:#4a4566;stroke-width:1;stroke-dasharray:4 4;transition:fill .35s,stroke .35s}
 .pspot.on{fill:url(#g);fill-opacity:.85;stroke:#fff;stroke-dasharray:none}
 .pspot.pulse{stroke:#7be0c8;stroke-width:3}
-.plan{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.plan{display:flex;flex-direction:column;flex:1}
 #zone{fill:url(#g);stroke:#fff;stroke-width:1.5;transition:all .45s cubic-bezier(.2,.8,.2,1)}
 #zoneName{fill:#fff;font-family:var(--display);font-weight:700}
 #zoneSize{fill:#fff;font-size:12px;font-weight:700}
@@ -114,6 +115,7 @@ svg text{font-family:var(--body)}
 </style>
 <div class="wrap stage">
   <div class="map">
+    <div class="planhead">Skatepark i miejsca dla marki</div>
     <svg viewBox="0 30 1448 940" role="img" aria-labelledby="mapt">
       <title id="mapt">Wizualizacja skateparku z miejscami na markę partnera</title>
       <defs>
@@ -133,6 +135,8 @@ svg text{font-family:var(--body)}
       <span><i style="background:#0b0a10;opacity:.7;border:1px solid var(--line)"></i>Przyciemnione: dostępne w wyższych pakietach</span>
     </div>
 
+  </div>
+  <div class="map">
     <div class="plan">
       <div class="planhead">Plan terenu i strefa aktywacji</div>
       <svg viewBox="0 0 1000 620" role="img" aria-labelledby="plant">
@@ -178,7 +182,11 @@ svg text{font-family:var(--body)}
   </div>
 
 <style>
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.6fr);column-gap:34px;align-content:start}
+.panel>*{grid-column:1}
+.panel #groups{grid-column:2;grid-row:1/span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px;align-content:start}
+.panel #groups .group{margin-top:0}
+@media (max-width:980px){.panel{grid-template-columns:1fr}.panel #groups{grid-column:1;grid-row:auto;grid-template-columns:1fr;margin-top:8px}}
 .panel h2{font-size:22px;margin:6px 0 4px}
 .panel .lead{color:var(--muted);margin:0 0 16px;font-size:15px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
