@@ -264,6 +264,11 @@ svg text{font-family:var(--body)}
 .casecard li b{display:block}
 .casecard li span{color:var(--muted)}
 .casenote{color:var(--muted);font-size:12px;margin:10px 2px 0}
+.opelgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.video{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;align-self:start}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.case .facts{margin-top:12px}
+@media (max-width:860px){.opelgrid{grid-template-columns:1fr}}
 @media (max-width:860px){.shots,.casecols{grid-template-columns:1fr}.shots img{height:auto}}
 </style>
 <section class="wrap case">
@@ -296,6 +301,26 @@ svg text{font-family:var(--body)}
     </div>
   </div>
   <p class="casenote">Kadry z nagrania organizatora. Samsung nie jest partnerem European Freestyle Series, a przykład pokazuje mechanikę aktywacji, którą można przenieść do strefy dowolnej marki.</p>
+</section>
+
+<section class="wrap case">
+  <div class="eyebrow">Drugi przykład</div>
+  <h2>Opel na Brussels Urban Sessions</h2>
+  <p class="sub">Bruksela, 6–9 lipca 2023. Marka samochodowa nie postawiła aut obok festiwalu sportów miejskich, tylko wpisała je w program: w zawody, pokazy i muzykę.</p>
+  <div class="opelgrid">
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8tJFP2uUZss?rel=0&amp;modestbranding=1" title="Opel na Brussels Urban Sessions" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="casecard">
+      <h3>Co zrobiła marka</h3>
+      <dl>
+        <div><dt>Zawody</dt><dd>Opel współtworzył strefę Pucharu Świata BMX Freestyle i zawody deskorolkowe.</dd></div>
+        <div><dt>Pokaz</dt><dd>Pokaz kaskaderski rowerzystów i zawodników zbudowano wokół Opla Astry.</dd></div>
+        <div><dt>Muzyka</dt><dd>Bitwa breakdance odbyła się przy muzyce z Opla Mokka Electric.</dd></div>
+        <div><dt>Premiera</dt><dd>Na festiwalu pokazano koncept Rocks e-XTREME, współprojektowany ze społecznością marki.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="facts"><span>Ponad 31 000 odwiedzających</span><span>Blisko 300 zawodników</span><span>4 dni festiwalu</span></div>
+  <p class="casenote">Źródło: komunikat prasowy Opla z 11 lipca 2023, <a href="https://www.media.stellantis.com/em-en/opel/press/huge-success-opel-partnership-with-brussels-urban-sessions" style="color:inherit">media.stellantis.com</a>. Opel nie jest partnerem European Freestyle Series.</p>
 </section>
 
 <style>
