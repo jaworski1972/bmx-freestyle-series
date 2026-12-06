@@ -272,6 +272,12 @@ svg text{font-family:var(--body)}
 .opelgrid.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .opelgrid.rev .video{order:2}
 .shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.heroshot{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.heroshot img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}
+.heroshot figcaption{padding:10px 14px;font-size:13px;color:var(--muted)}
+.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.two img{height:280px}
+@media (max-width:860px){.shots.two{grid-template-columns:1fr}.shots.two img{height:auto}}
 .shots.three img{height:240px}
 @media (max-width:860px){.opelgrid.rev,.shots.three{grid-template-columns:1fr}.opelgrid.rev .video{order:0}.shots.three img{height:auto}}
 .casecard ol.row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -347,9 +353,9 @@ svg text{font-family:var(--body)}
       </dl>
     </div>
   </div>
-  <div class="shots three" style="margin-top:12px">
+  <figure class="heroshot"><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-accrobaties-trot.jpg.ximg.l_full_h.smart.jpg" alt="Konkurs freestyle na hulajnogach na FISE Montpellier" loading="lazy" referrerpolicy="no-referrer"><figcaption>Konkurs freestyle na hulajnogach na skateparku FISE</figcaption></figure>
+  <div class="shots two" style="margin-top:12px">
     <figure><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-Stand-Nissan.jpg.ximg.l_full_m.smart.jpg" alt="Stoisko Nissana na FISE Montpellier" loading="lazy" referrerpolicy="no-referrer"><figcaption>Strefa Nissana w miasteczku partnerów</figcaption></figure>
-    <figure><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-accrobaties-trot.jpg.ximg.l_full_m.smart.jpg" alt="Konkurs freestyle na hulajnogach na FISE Montpellier" loading="lazy" referrerpolicy="no-referrer"><figcaption>Konkurs freestyle na hulajnogach</figcaption></figure>
     <figure><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-accrobaties-bike3.jpg.ximg.l_full_m.smart.jpg" alt="Skatepark FISE Montpellier podczas zawodów" loading="lazy" referrerpolicy="no-referrer"><figcaption>Skatepark podczas zawodów</figcaption></figure>
   </div>
   <div class="casecols one">
