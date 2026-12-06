@@ -244,6 +244,59 @@ svg text{font-family:var(--body)}
 </div>
 
 <style>
+.case h2{font-size:clamp(20px,2.6vw,28px);margin:8px 0 6px}
+.case .sub{color:var(--muted);max-width:65ch;margin:0 0 18px}
+.shots{display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:12px}
+.shots figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.shots img{display:block;width:100%;height:340px;object-fit:cover}
+.shots figcaption{padding:10px 14px;font-size:13px;color:var(--muted)}
+.casecols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.casecard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.casecard h3{font-size:16px;margin-bottom:12px}
+.casecard dl{margin:0;display:grid;gap:12px}
+.casecard dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.casecard dd{margin:2px 0 0;font-size:15px}
+.casecard ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+.casecard li{position:relative;padding-left:40px;font-size:15px;counter-increment:s}
+.casecard li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.casecard li b{display:block}
+.casecard li span{color:var(--muted)}
+.casenote{color:var(--muted);font-size:12px;margin:10px 2px 0}
+@media (max-width:860px){.shots,.casecols{grid-template-columns:1fr}.shots img{height:auto}}
+</style>
+<section class="wrap case">
+  <div class="eyebrow">Przykład z innej imprezy</div>
+  <h2>Jak zrobił to Samsung</h2>
+  <p class="sub">FISE Thonon, sierpień 2024. Samsung nie wystawił stoiska z telefonami. Zbudował obok zawodów mini skatepark, w którym każdy mógł zrobić sobie zdjęcie jak zawodnik.</p>
+  <div class="shots">
+    <figure><img src="img/samsung-zone.jpg" alt="Strefa Samsunga: fioletowo-miętowy mini skatepark i hostessa w koszulce marki" loading="lazy"><figcaption>Strefa w kolorach marki, z obsługą w koszulkach Samsunga</figcaption></figure>
+    <figure><img src="img/samsung-sign.jpg" alt="Tablica A.I. Contest w strefie Samsunga" loading="lazy"><figcaption>Zasady zabawy na jednej tablicy</figcaption></figure>
+    <figure><img src="img/samsung-context.jpg" alt="Flagi Samsunga na tle głównego skateparku zawodów" loading="lazy"><figcaption>Strefa stoi kilkadziesiąt metrów od głównego skateparku</figcaption></figure>
+  </div>
+  <div class="casecols">
+    <div class="casecard">
+      <h3>Co zrobiła marka</h3>
+      <dl>
+        <div><dt>Miejsce</dt><dd>Własna strefa przy głównym skateparku, na trasie, którą chodzi publiczność.</dd></div>
+        <div><dt>Scenografia</dt><dd>Mini rampa w kolorach marki, z deskami, hulajnogami i rowerami zamocowanymi w pozycji triku.</dd></div>
+        <div><dt>Zabawa</dt><dd>Gość staje na desce lub hulajnodze, hostessa robi mu zdjęcie telefonem Galaxy, a funkcja AI zamienia je w efektowny trik.</dd></div>
+        <div><dt>Drugi produkt</dt><dd>Osobna tablica pokazuje funkcję wyszukiwania przez zakreślenie obrazu.</dd></div>
+      </dl>
+    </div>
+    <div class="casecard">
+      <h3>Dlaczego to działa</h3>
+      <ol>
+        <li><b>Scenografia przyciąga</b><span>Strefa wygląda jak część wydarzenia, więc ludzie wchodzą z ciekawości.</span></li>
+        <li><b>Ktoś zaprasza</b><span>Hostessa tłumaczy zabawę w jednym zdaniu. Nie trzeba znać ani sportu, ani produktu.</span></li>
+        <li><b>Produkt trafia do ręki</b><span>Gość sam używa funkcji, o której marka chce opowiedzieć.</span></li>
+        <li><b>Zostaje pamiątka</b><span>Zdjęcie ląduje w telefonie gościa, a potem na jego profilu.</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="casenote">Kadry z nagrania organizatora. Samsung nie jest partnerem European Freestyle Series, a przykład pokazuje mechanikę aktywacji, którą można przenieść do strefy dowolnej marki.</p>
+</section>
+
+<style>
 section.wrap{padding-top:48px}
 section h2{font-size:clamp(20px,2.6vw,28px);margin:8px 0 6px}
 section .sub{color:var(--muted);max-width:65ch;margin:0 0 18px}
