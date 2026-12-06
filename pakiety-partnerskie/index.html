@@ -72,10 +72,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <div class="wrap">
   <div class="tiers" role="group" aria-label="Wybór pakietu">
-    <button class="tier" data-tier="0" aria-pressed="true"><b>Partner</b><span>2 windery, namiot 3 × 3 m</span></button>
-    <button class="tier" data-tier="1" aria-pressed="false"><b>Partner Oficjalny</b><span>Windery i banery, strefa 6 × 6 m</span></button>
-    <button class="tier" data-tier="2" aria-pressed="false"><b>Partner Główny</b><span>Logotyp na przeszkodach, strefa 10 × 10 m</span></button>
-    <button class="tier" data-tier="3" aria-pressed="false"><b>Partner Tytularny</b><span>Przeszkoda specjalna, strefa 15 × 10 m</span></button>
+    <button class="tier" data-tier="0" aria-pressed="true"><b>Partner Oficjalny</b><span>2 windery, strefa 10 m²</span></button>
+    <button class="tier" data-tier="1" aria-pressed="false"><b>Partner Premium</b><span>Windery i banery, strefa 20 m²</span></button>
+    <button class="tier" data-tier="2" aria-pressed="false"><b>Partner Główny</b><span>Logotyp na przeszkodach, strefa 50 m²</span></button>
+    <button class="tier" data-tier="3" aria-pressed="false"><b>Partner Tytularny</b><span>Przeszkoda specjalna, strefa 100 m²</span></button>
   </div>
 </div>
 
@@ -163,7 +163,7 @@ svg text{font-family:var(--body)}
         <text class="lbl" x="900" y="98" text-anchor="middle">STREFA AKTYWACJI</text>
         <g class="zonewrap" id="zonewrap">
           <rect id="zone" x="876" y="110" width="48" height="48" rx="5"/>
-          <text id="zoneSize" x="900" y="139" text-anchor="middle">3 × 3 m</text>
+          <text id="zoneSize" x="900" y="139" text-anchor="middle">10 m²</text>
         </g>
         <g id="others">
           <rect class="box" x="826" y="400" width="44" height="44" rx="4"/><rect class="box" x="880" y="400" width="44" height="44" rx="4"/><rect class="box" x="934" y="400" width="44" height="44" rx="4"/>
@@ -193,6 +193,8 @@ svg text{font-family:var(--body)}
 .num{background:var(--surface2);border-radius:12px;padding:12px 14px}
 .num b{display:block;font-family:var(--display);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num span{color:var(--muted);font-size:13px}
+.num.price{grid-column:1/-1}
+.num.price b{font-size:22px}
 .group{margin-top:14px}
 .group h3{font-family:var(--body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
 .group ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -209,7 +211,8 @@ svg text{font-family:var(--body)}
     <p class="lead" id="pLead"></p>
     <div class="nums">
       <div class="num"><b id="nLogos">1</b><span>miejsc z marką na skateparku</span></div>
-      <div class="num"><b id="nArea">9 m²</b><span>strefy aktywacji</span></div>
+      <div class="num"><b id="nArea">10 m²</b><span>strefy aktywacji</span></div>
+      <div class="num price"><b id="nPrice">Na zapytanie</b><span id="nPriceLbl">wycena indywidualna</span></div>
     </div>
     <div id="groups"></div>
     <p class="hint">Najedź na korzyść albo ją kliknij, żeby zobaczyć jej miejsce na wizualizacji.</p>
@@ -262,7 +265,7 @@ col.sel{background:rgba(143,107,255,.14)}
   <div class="eyebrow">Porównanie</div>
   <h2>Pakiety obok siebie</h2>
   <p class="sub">Kolumna wybranego pakietu jest podświetlona. Każdy wyższy pakiet zawiera wszystko z niższego.</p>
-  <div class="tablewrap"><table id="cmp"><colgroup><col><col><col><col><col></colgroup><thead><tr><th scope="col">Świadczenie</th><th scope="col">Partner</th><th scope="col">Oficjalny</th><th scope="col">Główny</th><th scope="col">Tytularny</th></tr></thead><tbody></tbody></table></div>
+  <div class="tablewrap"><table id="cmp"><colgroup><col><col><col><col><col></colgroup><thead><tr><th scope="col">Świadczenie</th><th scope="col">Oficjalny</th><th scope="col">Premium</th><th scope="col">Główny</th><th scope="col">Tytularny</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <style>
@@ -302,20 +305,20 @@ footer{color:var(--muted);font-size:13px;padding:18px 0 40px}
     <div><a id="ctaLink" href="mailto:pjaworski@urbansports.foundation">Napisz do nas</a><span class="mail">Paweł Jaworski · pjaworski@urbansports.foundation</span></div>
   </div>
   <div class="logobar"><img src="img/sygnet-white.png" alt="" height="30"><span>EUROPEAN FREESTYLE SERIES</span></div>
-  <footer>Organizator: Urban Sports Foundation. Wersja robocza: zakres pakietów i wymiary stref do potwierdzenia. Wizualizacja jest poglądowa, układ skateparku i terenu zależy od miasta. <a href="https://motionhouse.pl" style="color:inherit">Site by Motion House</a></footer>
+  <footer>Organizator: Urban Sports Foundation. Wersja robocza: zakres pakietów do potwierdzenia. Wizualizacja jest poglądowa, układ skateparku i terenu zależy od miasta. <a href="https://motionhouse.pl" style="color:inherit">Site by Motion House</a></footer>
 </div>
 
 <script>
 const SPOTS=['w1','w2','w3','w4','bL','bR','bR2','wallL','wallR','front','special'];
 const TIERS=[
- {name:'Partner',tag:'Pakiet podstawowy',lead:'Wejście do serii: dwa windery z marką na quarterach i własny namiot przy dojściu publiczności.',
-  spots:['w1','w2'],zone:[3,3],n:2},
- {name:'Partner Oficjalny',tag:'Pakiet rozszerzony',lead:'Marka widoczna na górze ramp z obu stron skateparku i strefa, w której zmieści się zabawa z produktem.',
-  spots:['w1','w2','w3','w4','bL','bR','bR2'],zone:[6,6],n:7},
- {name:'Partner Główny',tag:'Pakiet premium',lead:'Logotyp naniesiony na przeszkody, po których jeżdżą zawodnicy, czyli w kadrze każdego zdjęcia i transmisji.',
-  spots:['w1','w2','w3','w4','bL','bR','bR2','wallL','wallR'],zone:[10,10],n:9},
- {name:'Partner Tytularny',tag:'Jeden partner na wydarzenie',lead:'Nazwa marki w nazwie wydarzenia, centralna przeszkoda i możliwość zbudowania przeszkody specjalnej.',
-  spots:SPOTS,zone:[15,10],n:11}
+ {name:'Partner Oficjalny',tag:'Pakiet podstawowy',lead:'Wejście do serii: dwa windery z marką na quarterach i własna strefa przy dojściu publiczności.',
+  spots:['w1','w2'],zone:[4,2.5],n:2},
+ {name:'Partner Premium',tag:'Pakiet rozszerzony',lead:'Marka widoczna na górze ramp z obu stron skateparku i strefa, w której zmieści się zabawa z produktem.',
+  spots:['w1','w2','w3','w4','bL','bR','bR2'],zone:[5,4],n:7},
+ {name:'Partner Główny',tag:'Wyłączność w branży',lead:'Logotyp naniesiony na przeszkody, po których jeżdżą zawodnicy, czyli w kadrze każdego zdjęcia i transmisji.',
+  spots:['w1','w2','w3','w4','bL','bR','bR2','wallL','wallR'],zone:[10,5],n:9},
+ {name:'Partner Tytularny',tag:'Jeden partner, cały sezon',lead:'Nazwa marki w nazwie wydarzenia, centralna przeszkoda i możliwość zbudowania przeszkody specjalnej.',
+  spots:SPOTS,zone:[10,10],n:11}
 ];
 // korzyści w panelu: [grupa, opis, od pakietu, do pakietu, miejsca]
 const ITEMS=[
@@ -325,10 +328,10 @@ const ITEMS=[
  ['Na skateparku','Logotyp naniesiony na dwie przeszkody',2,3,'wallL,wallR'],
  ['Na skateparku','Logotyp na centralnej przeszkodzie od strony publiczności',3,3,'front'],
  ['Na skateparku','Przeszkoda specjalna zaprojektowana pod markę, wyceniana osobno',3,3,'special'],
- ['Strefa aktywacji','Namiot 3 × 3 m przy dojściu publiczności',0,0,'zone'],
- ['Strefa aktywacji','Strefa 6 × 6 m pod własną zabawę z produktem',1,1,'zone'],
- ['Strefa aktywacji','Strefa 10 × 10 m pod własną scenografię',2,2,'zone'],
- ['Strefa aktywacji','Strefa 15 × 10 m w pierwszym miejscu przy wejściu',3,3,'zone'],
+ ['Strefa aktywacji','Strefa 10 m² przy dojściu publiczności',0,0,'zone'],
+ ['Strefa aktywacji','Strefa 20 m² pod własną zabawę z produktem',1,1,'zone'],
+ ['Strefa aktywacji','Strefa 50 m² pod własną scenografię',2,2,'zone'],
+ ['Strefa aktywacji','Strefa 100 m² w pierwszym miejscu przy wejściu',3,3,'zone'],
  ['Strefa aktywacji','Zapowiedzi konferansjera kierujące gości do strefy',1,3,''],
  ['Strefa aktywacji','Pokaz lub spotkanie z zawodnikami w strefie',2,3,''],
  ['Transmisja i media','Logotyp na stronie i w materiałach wydarzenia',0,3,''],
@@ -336,7 +339,7 @@ const ITEMS=[
  ['Transmisja i media','Logotyp w transmisji na żywo',2,3,''],
  ['Transmisja i media','Oferta marki dla zarejestrowanych gości',2,3,''],
  ['Transmisja i media','Nazwa marki w nazwie wydarzenia',3,3,''],
- ['Transmisja i media','Wyłączność w swojej branży',3,3,'']
+ ['Transmisja i media','Wyłączność w swojej branży',2,3,'']
 ];
 // tabela: [grupa, świadczenie, wartości dla 4 pakietów]
 const ROWS=[
@@ -345,7 +348,7 @@ const ROWS=[
  ['Na skateparku','Logotyp naniesiony na dwie przeszkody',[0,0,1,1]],
  ['Na skateparku','Logotyp na centralnej przeszkodzie',[0,0,0,1]],
  ['Na skateparku','Przeszkoda specjalna pod markę',[0,0,0,'opcja']],
- ['Strefa aktywacji','Powierzchnia strefy',['3 × 3 m','6 × 6 m','10 × 10 m','15 × 10 m']],
+ ['Strefa aktywacji','Powierzchnia strefy',['10 m²','20 m²','50 m²','100 m²']],
  ['Strefa aktywacji','Zapowiedzi konferansjera',[0,1,1,1]],
  ['Strefa aktywacji','Pokaz lub spotkanie z zawodnikami',[0,0,1,1]],
  ['Transmisja i media','Logotyp na stronie i w materiałach',[1,1,1,1]],
@@ -353,22 +356,23 @@ const ROWS=[
  ['Transmisja i media','Logotyp w transmisji na żywo',[0,0,1,1]],
  ['Transmisja i media','Oferta dla zarejestrowanych gości',[0,0,1,1]],
  ['Transmisja i media','Nazwa marki w nazwie wydarzenia',[0,0,0,1]],
- ['Transmisja i media','Wyłączność w swojej branży',[0,0,0,1]]
+ ['Transmisja i media','Wyłączność w swojej branży',[0,0,1,1]]
 ];
 const IDEAS={fashion:[
- ['Pracownia personalizacji',9,'Nadruk, haft lub naszywka na produkcie marki, robione na miejscu. Wzory dostępne tylko w danym mieście.','Sprzedaż na miejscu i produkt, którego nie ma w sklepach'],
- ['Sesja na rampie',36,'Ścianka w kształcie rampy jako plan zdjęciowy. Gość dobiera element kolekcji, fotograf robi zdjęcie jak z kampanii i wysyła je na telefon.','Zdjęcia kolekcji na prywatnych profilach gości'],
- ['Kolekcja z zawodnikami',100,'Mini rampa w kolorach marki i limitowana kapsuła pokazana na zawodnikach serii, z krótkim pokazem w przerwie zawodów.','Treści z zawodnikami i uwaga całej publiczności'],
- ['Sklep pop-up',150,'Pełna zabudowa: plan zdjęciowy, personalizacja i sprzedaż kolekcji w jednym miejscu przy wejściu.','Sprzedaż przez trzy dni w centrum miasta']
+ ['Pracownia personalizacji',10,'Nadruk, haft lub naszywka na produkcie marki, robione na miejscu. Wzory dostępne tylko w danym mieście.','Sprzedaż na miejscu i produkt, którego nie ma w sklepach'],
+ ['Sesja na rampie',20,'Ścianka w kształcie rampy jako plan zdjęciowy. Gość dobiera element kolekcji, fotograf robi zdjęcie jak z kampanii i wysyła je na telefon.','Zdjęcia kolekcji na prywatnych profilach gości'],
+ ['Kolekcja z zawodnikami',50,'Mini rampa w kolorach marki i limitowana kapsuła pokazana na zawodnikach serii, z krótkim pokazem w przerwie zawodów.','Treści z zawodnikami i uwaga całej publiczności'],
+ ['Sklep pop-up',100,'Pełna zabudowa: plan zdjęciowy, personalizacja i sprzedaż kolekcji w jednym miejscu przy wejściu.','Sprzedaż przez trzy dni w centrum miasta']
 ],beauty:[
- ['Bar zapachowy',9,'Doradca w kilku pytaniach dobiera zapach do stylu gościa. Na miejscu można wygrawerować imię na flakonie.','Rozmowa jeden na jeden i sprzedaż z personalizacją'],
- ['Stacja przed zdjęciem',36,'Szybka stylizacja włosów, pielęgnacja lub makijaż, a potem zdjęcie na ściance marki. Produkt pracuje na oczach kolejki.','Demonstracja działania produktu na żywo'],
- ['Kabina wideo',100,'Krótki film w zwolnionym tempie w scenografii kampanii zapachu, z muzyką i oprawą marki. Gość dostaje go od razu na telefon.','Gotowe filmy na TikToka i Instagram'],
- ['Dom marki',150,'Pełna zabudowa: bar zapachowy, stacja stylizacji, kabina wideo i sprzedaż, z wejściem od strony bramy.','Pełne doświadczenie marki dla tysięcy gości']
+ ['Bar zapachowy',10,'Doradca w kilku pytaniach dobiera zapach do stylu gościa. Na miejscu można wygrawerować imię na flakonie.','Rozmowa jeden na jeden i sprzedaż z personalizacją'],
+ ['Stacja przed zdjęciem',20,'Szybka stylizacja włosów, pielęgnacja lub makijaż, a potem zdjęcie na ściance marki. Produkt pracuje na oczach kolejki.','Demonstracja działania produktu na żywo'],
+ ['Kabina wideo',50,'Krótki film w zwolnionym tempie w scenografii kampanii zapachu, z muzyką i oprawą marki. Gość dostaje go od razu na telefon.','Gotowe filmy na TikToka i Instagram'],
+ ['Dom marki',100,'Pełna zabudowa: bar zapachowy, stacja stylizacji, kabina wideo i sprzedaż, z wejściem od strony bramy.','Pełne doświadczenie marki dla tysięcy gości']
 ]};
 const SPECIAL={fashion:'W pakiecie Tytularnym jedna z przeszkód może wyglądać jak produkt marki. Na wizualizacji to automat paczkowy, po którym jeżdżą zawodnicy. Dla marki modowej może to być witryna butiku, powiększone pudełko na buty albo metka kolekcji w skali rampy.',
  beauty:'W pakiecie Tytularnym jedna z przeszkód może wyglądać jak produkt marki. Na wizualizacji to automat paczkowy, po którym jeżdżą zawodnicy. Dla marki beauty może to być ściana flakonów, powiększone opakowanie kosmetyku albo paleta kolorów w skali rampy.'};
-let tier=0,cat='fashion';
+let tier=0,cat='fashion',PRICES=null;
+const eur=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0€';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 function render(){const T=TIERS[tier];
  $$('.tier').forEach((b,i)=>b.setAttribute('aria-pressed',i===tier));
@@ -379,9 +383,10 @@ function render(){const T=TIERS[tier];
  z.setAttribute('x',x);z.setAttribute('y',y);z.setAttribute('width',w);z.setAttribute('height',h);
  z.style.x=x+'px';z.style.y=y+'px';z.style.width=w+'px';z.style.height=h+'px';
  $('#zoneSize').setAttribute('y',y+h/2+5);$('#zoneSize').setAttribute('font-size',tier?14:9);
- $('#zoneSize').textContent=tier?T.zone[0]+' × '+T.zone[1]+' m':'3 × 3';
+ $('#zoneSize').textContent=T.zone[0]*T.zone[1]+' m²';
  $('#others').style.opacity=tier===3?.5:1;
  $('#pTag').textContent=T.tag;$('#pName').textContent=T.name;$('#pLead').textContent=T.lead;
+ if(PRICES&&PRICES.perStop){$('#nPrice').textContent=eur(PRICES.perStop[tier]);$('#nPriceLbl').textContent=(tier===3?'netto za przystanek, tylko cały sezon':'netto za przystanek')+' · sezon, '+(PRICES.seasonStops||4)+' przystanki: '+eur(PRICES.season[tier])}
  $('#nLogos').textContent=T.n;$('#nArea').textContent=T.zone[0]*T.zone[1]+' m²';
  const groups={};ITEMS.forEach(b=>{if(tier<b[2]||tier>b[3])return;(groups[b[0]]=groups[b[0]]||[]).push(b)});
  $('#groups').innerHTML=Object.entries(groups).map(([g,items])=>'<div class="group"><h3>'+g+'</h3><ul>'+items.map(b=>'<li'+(b[4]?' data-spot="'+b[4]+'" tabindex="0"':'')+'>'+b[1]+(tier>0&&b[2]===tier?'<em>nowe</em>':'')+'</li>').join('')+'</ul></div>').join('');
@@ -389,7 +394,8 @@ function render(){const T=TIERS[tier];
   li.addEventListener('mouseenter',on);li.addEventListener('mouseleave',off);li.addEventListener('focus',on);li.addEventListener('blur',off);
   li.addEventListener('click',()=>{on();setTimeout(off,1400)})});
  $$('#cmp col').forEach((c,i)=>c.classList.toggle('sel',i===tier+1));
- let last='';$('#cmp tbody').innerHTML=ROWS.map(r=>{const sep=r[0]!==last?'<tr class="sep"><td colspan="5">'+r[0]+'</td></tr>':'';last=r[0];
+ const priceRows=PRICES&&PRICES.perStop?[['Inwestycja (netto)','Za jeden przystanek',PRICES.perStop.map(eur)],['Inwestycja (netto)','Cały sezon, '+(PRICES.seasonStops||4)+' przystanki',PRICES.season.map(eur)]]:[['Inwestycja (netto)','Wycena',['na zapytanie','na zapytanie','na zapytanie','na zapytanie']]];
+ let last='';$('#cmp tbody').innerHTML=priceRows.concat(ROWS).map(r=>{const sep=r[0]!==last?'<tr class="sep"><td colspan="5">'+r[0]+'</td></tr>':'';last=r[0];
   return sep+'<tr><td>'+r[1]+'</td>'+r[2].map(v=>'<td class="'+(v?'y':'n')+'">'+(v===1?'tak':v===0?'–':v)+'</td>').join('')+'</tr>'}).join('');
  const area=T.zone[0]*T.zone[1];$('#ideasTitle').textContent='Pomysły na strefę o powierzchni '+area+' m²';
  $('#ideas').innerHTML=IDEAS[cat].map(i=>'<div class="idea'+(i[1]>area?' off':'')+'"><h3>'+i[0]+'</h3><p>'+i[2]+'</p><div class="gain"><b>Marka zyskuje</b>'+i[3]+'</div>'+(i[1]>area?'<span class="need">od strefy '+i[1]+' m²</span>':'')+'</div>').join('');
@@ -401,6 +407,8 @@ function pulse(spots,on){spots.split(',').forEach(s=>{if(s==='zone'){$('#zonewra
 $$('.tier').forEach(b=>b.addEventListener('click',()=>{tier=+b.dataset.tier;render()}));
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 render();
+const accessKey=new URLSearchParams(location.search).get('k');
+if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.prices){PRICES=d.prices;render()}}).catch(()=>{});
 </script>
 
 </body>
