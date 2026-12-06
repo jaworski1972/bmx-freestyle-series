@@ -269,6 +269,11 @@ svg text{font-family:var(--body)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .case .facts{margin-top:12px}
 .casecols.one{grid-template-columns:1fr}
+.opelgrid.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.opelgrid.rev .video{order:2}
+.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.three img{height:240px}
+@media (max-width:860px){.opelgrid.rev,.shots.three{grid-template-columns:1fr}.opelgrid.rev .video{order:0}.shots.three img{height:auto}}
 .casecard ol.row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media (max-width:860px){.casecard ol.row3{grid-template-columns:1fr}}
 @media (max-width:860px){.opelgrid{grid-template-columns:1fr}}
@@ -330,7 +335,7 @@ svg text{font-family:var(--body)}
   <div class="eyebrow">Trzeci przykład</div>
   <h2>Nissan na FISE Montpellier</h2>
   <p class="sub">Montpellier, edycja 2025. Nissan jako oficjalny partner wspierający festiwalu postawił samochody na samym skateparku i dał swoje imię jednemu z konkursów.</p>
-  <div class="opelgrid">
+  <div class="opelgrid rev">
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WAnqZpP6jWo?rel=0&amp;modestbranding=1" title="Nissan na FISE Montpellier" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div class="casecard">
       <h3>Co zrobiła marka</h3>
@@ -342,6 +347,11 @@ svg text{font-family:var(--body)}
       </dl>
     </div>
   </div>
+  <div class="shots three" style="margin-top:12px">
+    <figure><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-Stand-Nissan.jpg.ximg.l_full_m.smart.jpg" alt="Stoisko Nissana na FISE Montpellier" loading="lazy" referrerpolicy="no-referrer"><figcaption>Strefa Nissana w miasteczku partnerów</figcaption></figure>
+    <figure><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-accrobaties-trot.jpg.ximg.l_full_m.smart.jpg" alt="Konkurs freestyle na hulajnogach na FISE Montpellier" loading="lazy" referrerpolicy="no-referrer"><figcaption>Konkurs freestyle na hulajnogach</figcaption></figure>
+    <figure><img src="https://www-europe.nissan-cdn.net/content/dam/Nissan/fr/actualites_nissan/FISE/FISE-accrobaties-bike3.jpg.ximg.l_full_m.smart.jpg" alt="Skatepark FISE Montpellier podczas zawodów" loading="lazy" referrerpolicy="no-referrer"><figcaption>Skatepark podczas zawodów</figcaption></figure>
+  </div>
   <div class="casecols one">
     <div class="casecard">
       <h3>Co z tego jest w naszych pakietach</h3>
@@ -352,7 +362,7 @@ svg text{font-family:var(--body)}
       </ol>
     </div>
   </div>
-  <p class="casenote">Źródło: strona Nissan France o partnerstwie z FISE, <a href="https://www.nissan.fr/actualites/fise.html" style="color:inherit">nissan.fr</a>. Nissan nie jest partnerem European Freestyle Series.</p>
+  <p class="casenote">Źródło i zdjęcia: strona Nissan France o partnerstwie z FISE, <a href="https://www.nissan.fr/actualites/fise.html" style="color:inherit">nissan.fr</a>. Nissan nie jest partnerem European Freestyle Series.</p>
 </section>
 
 <style>
