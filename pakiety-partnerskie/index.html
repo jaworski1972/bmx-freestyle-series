@@ -268,6 +268,14 @@ section.wrap.case{padding-top:30px}
 .casecard li b{display:block}
 .casecard li span{color:var(--muted)}
 .casenote{color:var(--muted);font-size:12px;margin:10px 2px 0}
+.case figure img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,9,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#lb.open{display:flex}
+#lb img{max-width:min(92vw,1500px);max-height:84vh;border-radius:10px;display:block}
+#lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d8d5e4;font-size:14px;padding:0 70px}
+#lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;width:46px;height:46px;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lbClose{top:18px;right:18px}#lbPrev{left:18px;top:50%;transform:translateY(-50%)}#lbNext{right:18px;top:50%;transform:translateY(-50%)}
 .opelgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:stretch}
 .video{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9;align-self:start}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -301,9 +309,9 @@ section.wrap.case{padding-top:30px}
   <h2>Mini skatepark zamiast stoiska</h2>
   <p class="sub">FISE Thonon, sierpień 2024. Samsung nie wystawił stoiska z telefonami. Zbudował obok zawodów mini skatepark, w którym każdy mógł zrobić sobie zdjęcie jak zawodnik.</p>
   <div class="shots">
-    <figure><img src="img/samsung-zone.jpg" alt="Strefa Samsunga: fioletowo-miętowy mini skatepark i hostessa w koszulce marki" loading="lazy"><figcaption>Strefa w kolorach marki, z obsługą w koszulkach Samsunga</figcaption></figure>
-    <figure><img src="img/samsung-sign.jpg" alt="Tablica A.I. Contest w strefie Samsunga" loading="lazy"><figcaption>Zasady zabawy na jednej tablicy</figcaption></figure>
-    <figure><img src="img/samsung-context.jpg" alt="Flagi Samsunga na tle głównego skateparku zawodów" loading="lazy"><figcaption>Strefa stoi kilkadziesiąt metrów od głównego skateparku</figcaption></figure>
+    <figure><img src="img/samsung-zone.jpg" data-full="img/samsung-zone-lg.jpg" alt="Strefa Samsunga: fioletowo-miętowy mini skatepark i hostessa w koszulce marki" loading="lazy"><figcaption>Strefa w kolorach marki, z obsługą w koszulkach Samsunga</figcaption></figure>
+    <figure><img src="img/samsung-sign.jpg" data-full="img/samsung-sign-lg.jpg" alt="Tablica A.I. Contest w strefie Samsunga" loading="lazy"><figcaption>Zasady zabawy na jednej tablicy</figcaption></figure>
+    <figure><img src="img/samsung-context.jpg" data-full="img/samsung-context-lg.jpg" alt="Flagi Samsunga na tle głównego skateparku zawodów" loading="lazy"><figcaption>Strefa stoi kilkadziesiąt metrów od głównego skateparku</figcaption></figure>
   </div>
   <div class="casecols">
     <div class="casecard">
@@ -473,6 +481,7 @@ footer{color:var(--muted);font-size:13px;padding:18px 0 40px}
   <footer>Organizator: Urban Sports Foundation. Wersja robocza: zakres pakietów do potwierdzenia. Wizualizacja jest poglądowa, układ skateparku i terenu zależy od miasta. <a href="https://motionhouse.pl" style="color:inherit">Site by Motion House</a></footer>
 </div>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button id="lbClose" aria-label="Zamknij">×</button><button id="lbPrev" aria-label="Poprzednie zdjęcie">‹</button><img id="lbImg" alt=""><button id="lbNext" aria-label="Następne zdjęcie">›</button><div class="cap" id="lbCap"></div></div>
 <script>
 const SPOTS=['w1','w2','w3','w4','bL','bR','bR2','wallL','wallR','front','special'];
 const TIERS=[
@@ -572,6 +581,15 @@ function pulse(spots,on){spots.split(',').forEach(s=>{if(s==='zone'){$('#zonewra
 $$('.tier').forEach(b=>b.addEventListener('click',()=>{tier=+b.dataset.tier;render()}));
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 render();
+// galeria: powiększanie zdjęć w przykładach
+(function(){const imgs=$$('.case figure img'),lb=$('#lb'),big=$('#lbImg'),cap=$('#lbCap');let i=0;
+ const show=n=>{i=(n+imgs.length)%imgs.length;const im=imgs[i];big.src=im.dataset.full||im.src;big.alt=im.alt;big.referrerPolicy='no-referrer';const fc=im.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:im.alt};
+ const open=n=>{show(n);lb.classList.add('open');$('#lbClose').focus()},close=()=>{lb.classList.remove('open');big.removeAttribute('src')};
+ imgs.forEach((im,n)=>{im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('click',()=>open(n));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}})});
+ $('#lbClose').addEventListener('click',close);$('#lbPrev').addEventListener('click',e=>{e.stopPropagation();show(i-1)});$('#lbNext').addEventListener('click',e=>{e.stopPropagation();show(i+1)});
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+})();
 const accessKey=new URLSearchParams(location.search).get('k');
 if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.prices){PRICES=d.prices;render()}}).catch(()=>{});
 </script>
