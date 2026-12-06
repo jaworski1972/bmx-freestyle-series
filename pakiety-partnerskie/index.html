@@ -246,7 +246,11 @@ svg text{font-family:var(--body)}
 </div>
 
 <style>
-.case h2{font-size:clamp(20px,2.6vw,28px);margin:8px 0 6px}
+.casehead h2{font-size:clamp(22px,3vw,34px);margin:10px 0 0}
+section.wrap.case{padding-top:30px}
+.case h2{font-size:clamp(18px,2.2vw,24px);margin:6px 0 6px}
+.brandmark{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,30px);letter-spacing:.14em;text-transform:uppercase;color:#fff;line-height:1}
+.casedivider{height:1px;background:linear-gradient(90deg,transparent 0%,#7A3FB0 20%,#2FD6E8 80%,transparent 100%);opacity:.55;margin:14px 0 34px}
 .case .sub{color:var(--muted);max-width:65ch;margin:0 0 18px}
 .shots{display:grid;grid-template-columns:1.25fr .8fr 1.25fr;gap:12px}
 .shots figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
@@ -285,9 +289,13 @@ svg text{font-family:var(--body)}
 @media (max-width:860px){.opelgrid{grid-template-columns:1fr}}
 @media (max-width:860px){.shots,.casecols{grid-template-columns:1fr}.shots img{height:auto}}
 </style>
+<section class="wrap casehead">
+  <div class="eyebrow">Przykłady z innych imprez</div>
+  <h2>Jak robią to duże marki</h2>
+</section>
 <section class="wrap case">
-  <div class="eyebrow">Przykład z innej imprezy</div>
-  <h2>Jak zrobił to Samsung</h2>
+  <div class="brandmark">Samsung</div>
+  <h2>Mini skatepark zamiast stoiska</h2>
   <p class="sub">FISE Thonon, sierpień 2024. Samsung nie wystawił stoiska z telefonami. Zbudował obok zawodów mini skatepark, w którym każdy mógł zrobić sobie zdjęcie jak zawodnik.</p>
   <div class="shots">
     <figure><img src="img/samsung-zone.jpg" alt="Strefa Samsunga: fioletowo-miętowy mini skatepark i hostessa w koszulce marki" loading="lazy"><figcaption>Strefa w kolorach marki, z obsługą w koszulkach Samsunga</figcaption></figure>
@@ -318,9 +326,10 @@ svg text{font-family:var(--body)}
 </section>
 
 <section class="wrap case">
-  <div class="eyebrow">Drugi przykład</div>
-  <h2>Opel na Brussels Urban Sessions</h2>
-  <p class="sub">Bruksela, 6–9 lipca 2023. Marka samochodowa nie postawiła aut obok festiwalu sportów miejskich, tylko wpisała je w program: w zawody, pokazy i muzykę.</p>
+  <div class="casedivider" aria-hidden="true"></div>
+  <div class="brandmark">Opel</div>
+  <h2>Auta wpisane w program festiwalu</h2>
+  <p class="sub">Brussels Urban Sessions, 6–9 lipca 2023. Marka samochodowa nie postawiła aut obok festiwalu sportów miejskich, tylko wpisała je w program: w zawody, pokazy i muzykę.</p>
   <div class="opelgrid">
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/8tJFP2uUZss?rel=0&amp;modestbranding=1" title="Opel na Brussels Urban Sessions" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div class="casecard">
@@ -338,9 +347,10 @@ svg text{font-family:var(--body)}
 </section>
 
 <section class="wrap case">
-  <div class="eyebrow">Trzeci przykład</div>
-  <h2>Nissan na FISE Montpellier</h2>
-  <p class="sub">Montpellier, edycja 2025. Nissan jako oficjalny partner wspierający festiwalu postawił samochody na samym skateparku i dał swoje imię jednemu z konkursów.</p>
+  <div class="casedivider" aria-hidden="true"></div>
+  <div class="brandmark">Nissan</div>
+  <h2>Własny konkurs i auta na rampach</h2>
+  <p class="sub">FISE Montpellier, edycja 2025. Nissan jako oficjalny partner wspierający festiwalu postawił samochody na samym skateparku i dał swoje imię jednemu z konkursów.</p>
   <div class="opelgrid rev">
     <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/WAnqZpP6jWo?rel=0&amp;modestbranding=1" title="Nissan na FISE Montpellier" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
     <div class="casecard">
