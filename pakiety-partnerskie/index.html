@@ -247,8 +247,17 @@ svg text{font-family:var(--body)}
 
 <style>
 .casehead h2{font-size:clamp(22px,3vw,34px);margin:10px 0 0}
-section.wrap.case{padding-top:30px}
-.case h2{font-size:clamp(18px,2.2vw,24px);margin:6px 0 6px}
+.folder{margin-top:22px}
+.ftabs{display:flex;gap:6px;padding-left:22px;position:relative;z-index:1;margin-bottom:-1px;flex-wrap:nowrap;overflow-x:auto}
+.ftab{position:relative;font-family:var(--display);font-weight:700;font-size:clamp(13px,1.4vw,17px);letter-spacing:.14em;text-transform:uppercase;padding:15px 30px 13px;border:1px solid var(--line);border-bottom-color:transparent;border-radius:16px 16px 0 0;background:#0f0e16;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+.ftab:hover{color:#fff}
+.ftab[aria-selected="true"]{background:var(--surface);color:#fff;border-bottom-color:var(--surface)}
+.ftab[aria-selected="true"]::before{content:"";position:absolute;left:18px;right:18px;top:7px;height:3px;border-radius:3px;background:var(--grad)}
+.folderbody{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px}
+.folderbody .casecard,.folderbody figure{background:var(--surface2)}
+.case[hidden]{display:none}
+@media (max-width:860px){.ftabs{padding-left:10px}.ftab{padding:13px 16px 11px}.folderbody{padding:18px}}
+.case h2{font-size:clamp(20px,2.4vw,28px);margin:0 0 6px}
 .brandmark{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,30px);letter-spacing:.14em;text-transform:uppercase;color:#fff;line-height:1}
 .casedivider{height:1px;background:linear-gradient(90deg,transparent 0%,#7A3FB0 20%,#2FD6E8 80%,transparent 100%);opacity:.55;margin:14px 0 34px}
 .case .sub{color:var(--muted);max-width:65ch;margin:0 0 18px}
@@ -303,8 +312,10 @@ section.wrap.case{padding-top:30px}
 <section class="wrap casehead">
   <h2>Success stories</h2>
 </section>
-<section class="wrap case">
-  <div class="brandmark">Samsung</div>
+<div class="wrap folder">
+<div class="ftabs" role="tablist" aria-label="Success stories"><button class="ftab" role="tab" id="ftab-0" aria-controls="case-0" aria-selected="true" tabindex="0">Samsung</button><button class="ftab" role="tab" id="ftab-1" aria-controls="case-1" aria-selected="false" tabindex="-1">Opel</button><button class="ftab" role="tab" id="ftab-2" aria-controls="case-2" aria-selected="false" tabindex="-1">Nissan</button></div>
+<div class="folderbody">
+<div class="case" role="tabpanel" id="case-0" aria-labelledby="ftab-0">
   <h2>Mini skatepark zamiast stoiska</h2>
   <p class="sub">FISE Thonon, sierpień 2024. Samsung nie wystawił stoiska z telefonami. Zbudował obok zawodów mini skatepark, w którym każdy mógł zrobić sobie zdjęcie jak zawodnik.</p>
   <div class="shots">
@@ -333,11 +344,9 @@ section.wrap.case{padding-top:30px}
     </div>
   </div>
   <p class="casenote">Kadry z nagrania organizatora. Samsung nie jest partnerem European Freestyle Series, a przykład pokazuje mechanikę aktywacji, którą można przenieść do strefy dowolnej marki.</p>
-</section>
+</div>
 
-<section class="wrap case">
-  <div class="casedivider" aria-hidden="true"></div>
-  <div class="brandmark">Opel</div>
+<div class="case" role="tabpanel" id="case-1" aria-labelledby="ftab-1" hidden>
   <h2>Auta wpisane w program festiwalu</h2>
   <p class="sub">Brussels Urban Sessions, 6–9 lipca 2023. Marka samochodowa nie postawiła aut obok festiwalu sportów miejskich, tylko wpisała je w program: w zawody, pokazy i muzykę.</p>
   <div class="opelgrid">
@@ -360,11 +369,9 @@ section.wrap.case{padding-top:30px}
   </div>
   <div class="facts"><span>Ponad 31 000 odwiedzających</span><span>Blisko 300 zawodników</span><span>4 dni festiwalu</span></div>
   <p class="casenote">Źródło i zdjęcia: komunikat prasowy Opla z 11 lipca 2023, <a href="https://www.media.stellantis.com/em-en/opel/press/huge-success-opel-partnership-with-brussels-urban-sessions" style="color:inherit">media.stellantis.com</a>. Opel nie jest partnerem European Freestyle Series.</p>
-</section>
+</div>
 
-<section class="wrap case">
-  <div class="casedivider" aria-hidden="true"></div>
-  <div class="brandmark">Nissan</div>
+<div class="case" role="tabpanel" id="case-2" aria-labelledby="ftab-2" hidden>
   <h2>Własny konkurs i auta na rampach</h2>
   <p class="sub">FISE Montpellier, edycja 2025. Nissan jako oficjalny partner wspierający festiwalu postawił samochody na samym skateparku i dał swoje imię jednemu z konkursów.</p>
   <div class="opelgrid rev">
@@ -394,7 +401,9 @@ section.wrap.case{padding-top:30px}
     </div>
   </div>
   <p class="casenote">Źródło i zdjęcia: strona Nissan France o partnerstwie z FISE, <a href="https://www.nissan.fr/actualites/fise.html" style="color:inherit">nissan.fr</a>. Nissan nie jest partnerem European Freestyle Series.</p>
-</section>
+</div>
+</div>
+</div>
 
 <style>
 section.wrap{padding-top:48px}
@@ -585,14 +594,18 @@ function pulse(spots,on){spots.split(',').forEach(s=>{if(s==='zone'){$('#zonewra
 $$('.tier').forEach(b=>b.addEventListener('click',()=>{tier=+b.dataset.tier;render()}));
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 render();
-// galeria: powiększanie zdjęć w przykładach
-(function(){const imgs=$$('.case figure img'),lb=$('#lb'),big=$('#lbImg'),cap=$('#lbCap');let i=0;
- const show=n=>{i=(n+imgs.length)%imgs.length;const im=imgs[i];big.src=im.dataset.full||im.src;big.alt=im.alt;big.referrerPolicy='no-referrer';const fc=im.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:im.alt};
- const open=n=>{show(n);lb.classList.add('open');$('#lbClose').focus()},close=()=>{lb.classList.remove('open');big.removeAttribute('src')};
- imgs.forEach((im,n)=>{im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('click',()=>open(n));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}})});
+// galeria: powiększanie zdjęć w otwartej zakładce
+(function(){const all=$$('.case figure img'),lb=$('#lb'),big=$('#lbImg'),cap=$('#lbCap');let group=[],i=0;
+ const show=n=>{i=(n+group.length)%group.length;const im=group[i];big.src=im.dataset.full||im.src;big.alt=im.alt;big.referrerPolicy='no-referrer';const fc=im.closest('figure').querySelector('figcaption');cap.textContent=fc?fc.textContent:im.alt};
+ const open=im=>{group=[...im.closest('.case').querySelectorAll('figure img')];show(group.indexOf(im));lb.classList.add('open');$('#lbClose').focus()},close=()=>{lb.classList.remove('open');big.removeAttribute('src')};
+ all.forEach(im=>{im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('click',()=>open(im));im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im)}})});
  $('#lbClose').addEventListener('click',close);$('#lbPrev').addEventListener('click',e=>{e.stopPropagation();show(i-1)});$('#lbNext').addEventListener('click',e=>{e.stopPropagation();show(i+1)});
  lb.addEventListener('click',e=>{if(e.target===lb)close()});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+})();
+// zakładki success stories
+(function(){const tabs=$$('.ftab');const pick=n=>{tabs.forEach((b,k)=>{const on=k===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#case-'+k).hidden=!on})};
+ tabs.forEach((b,k)=>{b.addEventListener('click',()=>pick(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;pick(n);tabs[n].focus()}})});
 })();
 const accessKey=new URLSearchParams(location.search).get('k');
 if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.prices){PRICES=d.prices;render()}}).catch(()=>{});
