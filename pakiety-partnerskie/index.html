@@ -312,6 +312,9 @@ svg text{font-family:var(--body)}
 </style>
 <style>
 section.wrap.cmpsec{padding-top:30px}
+#cmp:not(.open) tr.more{display:none}
+.morebtn{display:block;margin:12px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 22px;font-weight:700;color:var(--text)}
+.morebtn:hover{border-color:var(--pink)}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
 th,td{padding:11px 14px;text-align:center;border-bottom:1px solid var(--line)}
@@ -328,6 +331,7 @@ col.sel{background:rgba(143,107,255,.14)}
   <h2>Pakiety obok siebie</h2>
   <p class="sub">Kolumna wybranego pakietu jest podświetlona. Każdy wyższy pakiet zawiera wszystko z niższego.</p>
   <div class="tablewrap"><table id="cmp"><colgroup><col><col><col><col><col></colgroup><thead><tr><th scope="col">Świadczenie</th><th scope="col">Oficjalny</th><th scope="col">Premium</th><th scope="col">Główny</th><th scope="col">Tytularny</th></tr></thead><tbody></tbody></table></div>
+  <button class="morebtn" id="cmpMore" aria-expanded="false" aria-controls="cmp">Pokaż więcej świadczeń</button>
 </section>
 
 <section class="wrap casehead">
@@ -673,8 +677,8 @@ function render(){const T=TIERS[tier];
   li.addEventListener('click',()=>{on();setTimeout(off,1400)})});
  $$('#cmp col').forEach((c,i)=>c.classList.toggle('sel',i===tier+1));
  const priceRows=PRICES&&PRICES.perStop?[['Inwestycja (netto)','Za jeden przystanek',PRICES.perStop.map(eur)],['Inwestycja (netto)','Cały sezon, '+(PRICES.seasonStops||4)+' przystanki',PRICES.season.map(eur)]]:[['Inwestycja (netto)','Wycena',['na zapytanie','na zapytanie','na zapytanie','na zapytanie']]];
- let last='';$('#cmp tbody').innerHTML=priceRows.concat(ROWS).map(r=>{const sep=r[0]!==last?'<tr class="sep"><td colspan="5">'+r[0]+'</td></tr>':'';last=r[0];
-  return sep+'<tr><td>'+r[1]+'</td>'+r[2].map(v=>'<td class="'+(v?'y':'n')+'">'+(v===1?'tak':v===0?'–':v)+'</td>').join('')+'</tr>'}).join('');
+ let last='',grp=-1;$('#cmp tbody').innerHTML=priceRows.concat(ROWS).map(r=>{const isNew=r[0]!==last;if(isNew)grp++;const more=grp>=2?' more':'';const sep=isNew?'<tr class="sep'+more+'"><td colspan="5">'+r[0]+'</td></tr>':'';last=r[0];
+  return sep+'<tr class="'+more.trim()+'"><td>'+r[1]+'</td>'+r[2].map(v=>'<td class="'+(v?'y':'n')+'">'+(v===1?'tak':v===0?'–':v)+'</td>').join('')+'</tr>'}).join('');
  const area=T.zone[0]*T.zone[1];$('#ideasTitle').textContent='Pomysły na strefę o powierzchni '+area+' m²';
  $('#ideas').innerHTML=IDEAS[cat].map(i=>'<div class="idea'+(i[1]>area?' off':'')+'"><h3>'+i[0]+'</h3><p>'+i[2]+'</p><div class="gain"><b>Marka zyskuje</b>'+i[3]+'</div>'+(i[1]>area?'<span class="need">od strefy '+i[1]+' m²</span>':'')+'</div>').join('');
  $('#specialTxt').textContent=SPECIAL[cat];
@@ -700,6 +704,7 @@ $$('.case figure img').forEach(im=>{const drop=()=>{const f=im.closest('figure')
 (function(){const tabs=$$('.ftab');const pick=n=>{tabs.forEach((b,k)=>{const on=k===n;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#case-'+k).hidden=!on})};
  tabs.forEach((b,k)=>{b.addEventListener('click',()=>pick(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;pick(n);tabs[n].focus()}})});
 })();
+$('#cmpMore').addEventListener('click',()=>{const open=$('#cmp').classList.toggle('open');$('#cmpMore').setAttribute('aria-expanded',open);$('#cmpMore').textContent=open?'Pokaż mniej':'Pokaż więcej świadczeń'});
 const accessKey=new URLSearchParams(location.search).get('k');
 if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.prices){PRICES=d.prices;render()}}).catch(()=>{});
 </script>
