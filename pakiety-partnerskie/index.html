@@ -249,8 +249,9 @@ svg text{font-family:var(--body)}
 .casehead h2{font-size:clamp(22px,3vw,34px);margin:10px 0 0}
 .folder{margin-top:22px}
 .ftabs{display:flex;gap:6px;padding-left:22px;position:relative;z-index:1;margin-bottom:-1px;flex-wrap:nowrap;overflow-x:auto}
-.ftab{position:relative;font-family:var(--display);font-weight:700;font-size:clamp(13px,1.4vw,17px);letter-spacing:.14em;text-transform:uppercase;padding:15px 30px 13px;border:1px solid var(--line);border-bottom-color:transparent;border-radius:16px 16px 0 0;background:#0f0e16;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+.ftab{position:relative;font-family:var(--display);font-weight:700;font-size:clamp(12px,1.15vw,15px);letter-spacing:.1em;text-align:left;text-transform:uppercase;padding:15px 20px 11px;border:1px solid var(--line);border-bottom-color:transparent;border-radius:16px 16px 0 0;background:#0f0e16;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
 .ftab:hover{color:#fff}
+.ftab small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--muted);margin-top:3px}
 .ftab[aria-selected="true"]{background:var(--surface);color:#fff;border-bottom-color:var(--surface)}
 .ftab[aria-selected="true"]::before{content:"";position:absolute;left:18px;right:18px;top:7px;height:3px;border-radius:3px;background:var(--grad)}
 .folderbody{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px}
@@ -338,7 +339,7 @@ col.sel{background:rgba(143,107,255,.14)}
   <h2>Success stories</h2>
 </section>
 <div class="wrap folder">
-<div class="ftabs" role="tablist" aria-label="Success stories"><button class="ftab" role="tab" id="ftab-0" aria-controls="case-0" aria-selected="true" tabindex="0">Samsung</button><button class="ftab" role="tab" id="ftab-1" aria-controls="case-1" aria-selected="false" tabindex="-1">Opel</button><button class="ftab" role="tab" id="ftab-2" aria-controls="case-2" aria-selected="false" tabindex="-1">Nissan</button><button class="ftab" role="tab" id="ftab-3" aria-controls="case-3" aria-selected="false" tabindex="-1">Sonic</button><button class="ftab" role="tab" id="ftab-4" aria-controls="case-4" aria-selected="false" tabindex="-1">Jeep</button><button class="ftab" role="tab" id="ftab-5" aria-controls="case-5" aria-selected="false" tabindex="-1">Monster</button></div>
+<div class="ftabs" role="tablist" aria-label="Success stories"><button class="ftab" role="tab" id="ftab-0" aria-controls="case-0" aria-selected="true" tabindex="0">Samsung<small>elektronika</small></button><button class="ftab" role="tab" id="ftab-1" aria-controls="case-1" aria-selected="false" tabindex="-1">Opel<small>motoryzacja</small></button><button class="ftab" role="tab" id="ftab-2" aria-controls="case-2" aria-selected="false" tabindex="-1">Nissan<small>motoryzacja</small></button><button class="ftab" role="tab" id="ftab-3" aria-controls="case-3" aria-selected="false" tabindex="-1">Sonic<small>gastronomia</small></button><button class="ftab" role="tab" id="ftab-4" aria-controls="case-4" aria-selected="false" tabindex="-1">Jeep<small>motoryzacja</small></button><button class="ftab" role="tab" id="ftab-5" aria-controls="case-5" aria-selected="false" tabindex="-1">Monster<small>napoje</small></button><button class="ftab" role="tab" id="ftab-6" aria-controls="case-6" aria-selected="false" tabindex="-1">Crédit Agricole<small>bank</small></button><button class="ftab" role="tab" id="ftab-7" aria-controls="case-7" aria-selected="false" tabindex="-1">Pacifico<small>piwo</small></button></div>
 <div class="folderbody">
 <div class="case" role="tabpanel" id="case-0" aria-labelledby="ftab-0">
   <h2>Mini skatepark zamiast stoiska</h2>
@@ -513,6 +514,53 @@ col.sel{background:rgba(143,107,255,.14)}
     </div>
   </div>
   <p class="casenote">Źródła: <a href="https://www.bizbash.com/sporting-events/x-games-aspen-2025-how-brands-like-sonic-and-monster-energy-shredded-the-marketing-game" style="color:inherit">BizBash</a>, <a href="https://www.xgames.com/?p=836" style="color:inherit">X Games</a>. Zdjęcie: X Games. Monster Energy nie jest partnerem European Freestyle Series.</p>
+</div>
+<div class="case" role="tabpanel" id="case-6" aria-labelledby="ftab-6" hidden>
+  <h2>Bank daje nazwę skateparkowi i kamerze</h2>
+  <p class="sub">FISE Montpellier. Regionalny bank nie ma produktu, który da się postawić na rampie, więc podpisuje swoją nazwą miejsca i momenty wydarzenia.</p>
+  <div class="casecols">
+    <div class="casecard">
+      <h3>Co zrobiła marka</h3>
+      <dl>
+        <div><dt>Nazwa areny</dt><dd>Jedna ze stref zawodów nosiła nazwę banku: Crédit Agricole Languedoc Street Park.</dd></div>
+        <div><dt>Własna konkurencja</dt><dd>W 2026 roku bank prezentował zawody deskorolkowe na nowym Fusion Parku.</dd></div>
+        <div><dt>Kamera z nazwą marki</dt><dd>„FISE Cam by Crédit Agricole” pokazywała na ekranie reakcje publiczności przy głównym skateparku.</dd></div>
+      </dl>
+    </div>
+    <div class="casecard">
+      <h3>Dlaczego to ciekawe</h3>
+      <ol>
+        <li><b>Działa dla usług</b><span>Marka bez fizycznego produktu może dać nazwę miejscu albo chwili, którą wszyscy oglądają.</span></li>
+        <li><b>Publiczność jest bohaterem</b><span>Ludzie widzą siebie na ekranie z logo marki i sami to nagrywają.</span></li>
+        <li><b>Partner lokalny</b><span>Bank regionalny wchodzi w jedną imprezę w swoim mieście. U nas to pakiet na jeden przystanek.</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="casenote">Źródła: dossier prasowe <a href="https://newsroom.fise.fr/wp-content/uploads/2026/01/FWSM26_dossier-presse-FR_A4-web-planches.pdf" style="color:inherit">FISE Montpellier 2026</a>, <a href="https://www.sportbusiness.club/?p=196991" style="color:inherit">SportBusiness.Club</a>. Crédit Agricole nie jest partnerem European Freestyle Series.</p>
+</div>
+<div class="case" role="tabpanel" id="case-7" aria-labelledby="ftab-7" hidden>
+  <h2>Ogródek marki z haftem na zamówienie</h2>
+  <p class="sub">X Games. Pacifico jest oficjalnym piwem imprezy od 2017 roku i zamiast baneru buduje miejsce, w którym fani spędzają czas.</p>
+  <div class="casecols">
+    <div class="casecard">
+      <h3>Co zrobiła marka</h3>
+      <dl>
+        <div><dt>Ogródek</dt><dd>Własny ogródek w strefie fanów: DJ-e, upominki i spotkania z zawodnikami.</dd></div>
+        <div><dt>Personalizacja</dt><dd>Haft na zamówienie, robiony na miejscu.</dd></div>
+        <div><dt>Mobilna zabudowa</dt><dd>Charakterystyczna przyczepa marki jako punkt foto, z limitowanymi gadżetami X Games.</dd></div>
+        <div><dt>Własna konkurencja</dt><dd>Marka była sponsorem tytularnym zawodów deskorolkowych na rampie vert.</dd></div>
+      </dl>
+    </div>
+    <div class="casecard">
+      <h3>Co z tego jest w naszych pakietach</h3>
+      <ol>
+        <li><b>Personalizacja na miejscu</b><span>Haft na zamówienie to ta sama mechanika co nasza pracownia personalizacji.</span></li>
+        <li><b>Zabudowa, która jeździ z serią</b><span>Mobilna strefa może odwiedzić wszystkie przystanki sezonu bez budowania jej od nowa.</span></li>
+        <li><b>Konkurs z nazwą marki</b><span>Best Trick albo High Air Contest w pakiecie Głównym i Tytularnym.</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="casenote">Źródła: komunikaty X Games (<a href="https://www.xgames.com/?p=1991" style="color:inherit">Aspen 2025</a>, <a href="https://shop-eat-surf-outdoor.com/press-releases/x-games-announces-partnership-extension-with-pacifico-beer/531075/" style="color:inherit">California 2023</a>). Pacifico nie jest partnerem European Freestyle Series. Na przystankach serii nie ma alkoholu, a przykład pokazuje mechanikę aktywacji, nie kategorię produktu.</p>
 </div>
 </div>
 </div>
