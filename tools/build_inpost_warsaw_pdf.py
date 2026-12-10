@@ -102,7 +102,7 @@ def cover(c):
     c.rect(0, H - 16, W, 16, fill=1, stroke=0)
     c.setFillColor(BLACK)
     c.setFont("Mono-Bold", 6.5)
-    c.drawCentredString(W / 2, H - 11, "DEDYKOWANA OFERTA DLA InPost  •  WARSZAWA  •  14-16 MAJA 2027")
+    c.drawCentredString(W / 2, H - 11, "DEDYKOWANA OFERTA DLA InPost  •  WARSZAWA  •  21-23 MAJA 2027")
     label(c, "BMX Freestyle European Series 2027", 44, H - 62)
     c.setFillColor(WHITE)
     c.setFont("Sans-Bold", 47)
@@ -115,7 +115,7 @@ def cover(c):
     c.drawString(45, 137, "warszawskiej rundy serii.")
     c.setFillColor(Color(0, 0, 0, alpha=.82))
     c.roundRect(43, 47, 350, 62, 3, fill=1, stroke=0)
-    items = [("TERMIN", "14-16 maja 2027"), ("MIASTO", "Warszawa")]
+    items = [("TERMIN", "21-23 maja 2027"), ("MIASTO", "Warszawa")]
     x = 60
     for title, value in items:
         c.setFillColor(MUTED); c.setFont("Mono-Bold", 6); c.drawString(x, 87, title)
