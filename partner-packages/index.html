@@ -826,7 +826,7 @@ if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.js
 <div id="pdfdoc" aria-hidden="true"></div>
 <script>
 // PDF oferty: dokument do druku budowany z tych samych danych co strona; zapis jako PDF z okna drukowania
-const CONTACT={name:'Max Mencel',role:'Partnerships, European Freestyle Series',email:'max.mencel@urbansports.foundation',phone:''};
+const CONTACT={name:'Max Mencel',role:'Partnerships, European Freestyle Series',email:'max.mencel@urbansports.foundation',phone:'+49 176 30465900'};
 function buildPdf(){
   const priced=!!(PRICES&&PRICES.perStop);
   const P=(arr,i)=>priced?eur(arr[i]):'on request';
