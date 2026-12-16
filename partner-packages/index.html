@@ -27,6 +27,67 @@ button{font:inherit;color:inherit;cursor:pointer}
 .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.pdfbtn{display:none;align-items:center;gap:10px;margin-top:14px;background:var(--grad);color:#fff;border:0;border-radius:30px;padding:13px 22px;font:700 14px/1 var(--display);letter-spacing:.04em;cursor:pointer}
+.pdfbtn.on{display:inline-flex}
+.pdfbtn:hover{filter:brightness(1.1)}
+.pdfwrap{margin-top:18px}
+#pdfdoc{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ body>*:not(#pdfdoc){display:none!important}
+ html,body{background:#fff!important;color:#15131d!important}
+ #pdfdoc{display:block;font-family:var(--body);font-size:9.6pt;line-height:1.45;color:#15131d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pdfdoc *{box-sizing:border-box}
+ #pdfdoc .pg{width:210mm;height:297mm;padding:14mm 14mm 12mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+ #pdfdoc .pg:last-child{page-break-after:auto;break-after:auto}
+ #pdfdoc .band{margin:-14mm -14mm 8mm;padding:12mm 14mm 10mm;background:linear-gradient(90deg,#7A3FB0,#2FD6E8);color:#fff}
+ #pdfdoc .band img{height:30px;display:block;margin-bottom:10mm}
+ #pdfdoc .band .ey{font:700 8pt/1 var(--display);letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+ #pdfdoc .band h1{font:700 25pt/1.12 var(--display);margin:3mm 0 0}
+ #pdfdoc h2{font:700 14pt/1.2 var(--display);margin:0 0 3mm;color:#15131d}
+ #pdfdoc h3{font:700 10.5pt/1.25 var(--display);margin:0 0 1.5mm}
+ #pdfdoc .ey2{font:700 7.5pt/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#7A3FB0;margin-bottom:2mm}
+ #pdfdoc p{margin:0 0 2.5mm;color:#3b3850}
+ #pdfdoc .lead{font-size:11pt;color:#15131d;max-width:150mm}
+ #pdfdoc .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:6mm 0}
+ #pdfdoc .fact{border:1px solid #dcd8e8;border-radius:3mm;padding:3.5mm}
+ #pdfdoc .fact b{display:block;font:700 15pt/1 var(--display);color:#7A3FB0;margin-bottom:1.5mm}
+ #pdfdoc .cities{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:3mm 0 6mm}
+ #pdfdoc .pcity{border-top:2px solid #2FD6E8;padding-top:2mm}
+ #pdfdoc .pcity time{display:block;font:700 8pt/1 var(--display);color:#7A3FB0;margin-bottom:1.5mm}
+ #pdfdoc .pcity small{display:block;color:#5d5973;font-size:8.5pt}
+ #pdfdoc .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:6mm}
+ #pdfdoc .card{border:1px solid #dcd8e8;border-radius:3mm;padding:3.5mm;display:flex;flex-direction:column}
+ #pdfdoc .card .tag{min-height:2.4em;font:700 6.5pt/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#7A3FB0;margin-bottom:1.5mm}
+ #pdfdoc .card p{font-size:8.5pt;flex:1}
+ #pdfdoc .card .pr{font:700 13pt/1.1 var(--display);margin-top:1mm}
+ #pdfdoc .card .pr small{display:block;font:500 7.5pt/1.3 var(--body);color:#5d5973;margin-top:1mm}
+ #pdfdoc table{width:100%;border-collapse:collapse;font-size:8.6pt}
+ #pdfdoc th,#pdfdoc td{padding:1.5mm 2mm;border-bottom:1px solid #e5e2ee;text-align:center}
+ #pdfdoc th:first-child,#pdfdoc td:first-child{text-align:left;width:46%}
+ #pdfdoc thead th{font:700 8pt/1.2 var(--display);background:#15131d;color:#fff;border:0}
+ #pdfdoc tr.sep td{background:#f0ecf8;font:700 7pt/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#7A3FB0;text-align:left}
+ #pdfdoc td.y{color:#0b8fa0;font-weight:700}
+ #pdfdoc td.n{color:#b9b5c8}
+ #pdfdoc td.price{font-weight:700;color:#15131d}
+ #pdfdoc .vis{width:100%;height:78mm;object-fit:cover;border-radius:3mm;display:block}
+ #pdfdoc .cap{font-size:7.5pt;color:#5d5973;margin:1.5mm 0 5mm}
+ #pdfdoc .pideas{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-bottom:4mm}
+ #pdfdoc .pidea{border:1px solid #dcd8e8;border-radius:3mm;padding:3mm}
+ #pdfdoc .pidea h3{font-size:9pt}
+ #pdfdoc .pidea .sz{font:700 7pt/1 var(--display);color:#7A3FB0;margin-bottom:1.5mm;display:block}
+ #pdfdoc .pidea p{font-size:8pt;margin:0}
+ #pdfdoc .pideahead{font:700 8pt/1 var(--display);margin:3mm 0 2mm}
+ #pdfdoc .contact{position:absolute;left:14mm;right:14mm;bottom:12mm;border-radius:3mm;background:linear-gradient(90deg,#7A3FB0,#2FD6E8);color:#fff;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;gap:8mm}
+ #pdfdoc .contact h2{color:#fff;margin:0 0 1mm;font-size:13pt}
+ #pdfdoc .contact p{color:#fff;margin:0;font-size:9pt}
+ #pdfdoc .contact .who{text-align:right;font-size:10pt;line-height:1.55;white-space:nowrap}
+ #pdfdoc .contact .who b{font:700 11pt/1.3 var(--display);display:block}
+ #pdfdoc .foot{position:absolute;left:14mm;right:14mm;bottom:5mm;font-size:7pt;color:#6d6983}
+ #pdfdoc .unpriced{font-size:8pt;color:#5d5973}
+}
+</style>
 </head>
 <body>
 <a class="lang" href="/pakiety-partnerskie/" hreflang="pl" style="position:absolute;top:18px;right:22px;z-index:20;font:700 12px/1 var(--display);letter-spacing:.12em;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:7px 12px;background:rgba(10,10,16,.35)" onclick="this.href+=location.search">PL</a>
@@ -333,7 +394,7 @@ col.sel{background:rgba(143,107,255,.14)}
   <h2 id="ideasTitle">Ideas for a 9 m² zone</h2>
   <p class="sub">The contest is the reason people come. The zone gives them something to do in the breaks between runs: touch the product, join in the fun and leave with a photo or a video.</p>
   <div class="seg" role="group" aria-label="Industry"><button data-cat="fashion" aria-pressed="true">Fashion</button><button data-cat="beauty" aria-pressed="false">Beauty</button></div>
-  <div class="ideas" id="ideas"></div>
+  <div class="pideas" id="ideas"></div>
 </section>
 
 <section class="wrap cmpsec">
@@ -342,6 +403,7 @@ col.sel{background:rgba(143,107,255,.14)}
   <p class="sub">The column of the selected package is highlighted. Each higher package includes everything from the one below.</p>
   <div class="tablewrap"><table id="cmp"><colgroup><col><col><col><col><col></colgroup><thead><tr><th scope="col">Benefit</th><th scope="col">Official</th><th scope="col">Premium</th><th scope="col">Main</th><th scope="col">Title</th></tr></thead><tbody></tbody></table></div>
   <button class="morebtn" id="cmpMore" aria-expanded="false" aria-controls="cmp">Show all benefits</button>
+  <div class="pdfwrap"><button class="pdfbtn" type="button" data-pdf>Download the offer as PDF</button></div>
 </section>
 
 
@@ -625,10 +687,10 @@ footer{color:var(--muted);font-size:13px;padding:18px 0 40px}
   <h2>Four cities, always in the centre</h2>
   <p class="sub">A package can be bought for a single stop or for the whole season.</p>
   <div class="cities">
-    <div class="city"><time>14–16 May</time><h3>Warsaw</h3><p>Multimedia Fountain Park, Podzamcze. Season opener.</p></div>
-    <div class="city"><time>9–11 July</time><h3>Bremen</h3><p>Domshof, a square in the very centre of the city.</p></div>
-    <div class="city"><time>23–25 July</time><h3>Poznań</h3><p>Plac Wolności (Freedom Square).</p></div>
-    <div class="city"><time>13–15 August</time><h3>Bern</h3><p>Together with the Swiss championships.</p></div>
+    <div class="pcity"><time>14–16 May</time><h3>Warsaw</h3><p>Multimedia Fountain Park, Podzamcze. Season opener.</p></div>
+    <div class="pcity"><time>9–11 July</time><h3>Bremen</h3><p>Domshof, a square in the very centre of the city.</p></div>
+    <div class="pcity"><time>23–25 July</time><h3>Poznań</h3><p>Plac Wolności (Freedom Square).</p></div>
+    <div class="pcity"><time>13–15 August</time><h3>Bern</h3><p>Together with the Swiss championships.</p></div>
   </div>
   <div class="facts"><span>3 days per stop</span><span>10,000+ visitors, the organiser’s cautious estimate</span><span>Free entry with registration</span><span>BMX and freestyle scooter</span><span>Family event, alcohol-free</span></div>
 </section>
@@ -636,7 +698,7 @@ footer{color:var(--muted);font-size:13px;padding:18px 0 40px}
 <div class="wrap">
   <div class="cta">
     <div><h2 id="ctaTitle">Let’s talk about the Partner package</h2><p>We will prepare a quote for the cities you choose and a zone plan tailored to your brand.</p></div>
-    <div><a id="ctaLink" href="mailto:pjaworski@urbansports.foundation">Write to us</a><span class="mail">Paweł Jaworski · pjaworski@urbansports.foundation</span></div>
+    <div><button class="pdfbtn" type="button" data-pdf style="margin:0 0 12px">Download the offer as PDF</button><br><a id="ctaLink" href="mailto:pjaworski@urbansports.foundation">Write to us</a><span class="mail">Paweł Jaworski · pjaworski@urbansports.foundation</span></div>
   </div>
   <div class="logobar"><img src="/pakiety-partnerskie/img/sygnet-white.png" alt="" height="30"><span>EUROPEAN FREESTYLE SERIES</span></div>
   <footer>Organiser: Urban Sports Foundation. Working version: package scope to be confirmed. The visual is illustrative; the skatepark and site layout depend on the city. <a href="https://motionhouse.pl" style="color:inherit">Site by Motion House</a></footer>
@@ -759,8 +821,47 @@ $$('.case figure img').forEach(im=>{const drop=()=>{const f=im.closest('figure')
 })();
 $('#cmpMore').addEventListener('click',()=>{const open=$('#cmp').classList.toggle('open');$('#cmpMore').setAttribute('aria-expanded',open);$('#cmpMore').textContent=open?'Show less':'Show all benefits'});
 const accessKey=new URLSearchParams(location.search).get('k');
-if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.prices){PRICES=d.prices;render()}}).catch(()=>{});
+if(accessKey)fetch('/api/pakiety?k='+encodeURIComponent(accessKey)).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.prices){PRICES=d.prices;render();showPdfBtn()}}).catch(()=>{});
 </script>
+<div id="pdfdoc" aria-hidden="true"></div>
+<script>
+// PDF oferty: dokument do druku budowany z tych samych danych co strona; zapis jako PDF z okna drukowania
+const CONTACT={name:'Max Mencel',role:'Partnerships, European Freestyle Series',email:'m.mencel@urbansports.foundation',phone:''};
+function buildPdf(){
+  const priced=!!(PRICES&&PRICES.perStop);
+  const P=(arr,i)=>priced?eur(arr[i]):'on request';
+  const cards=TIERS.map((T,i)=>'<div class="card"><div class="tag">'+T.tag+'</div><h3>'+T.name+'</h3><p>'+T.lead+'</p><div class="pr">'+(priced?eur(PRICES.perStop[i]):'On request')+'<small>'+(priced?'net per stop'+(i===3?', full season only':'')+'<br>season, '+(PRICES.seasonStops||4)+' stops: '+eur(PRICES.season[i]):'individual quote')+'</small></div></div>').join('');
+  const rows=[['Investment (net)','Per stop',[0,1,2,3].map(i=>P(PRICES&&PRICES.perStop,i))],['Investment (net)','Full season, '+((PRICES&&PRICES.seasonStops)||4)+' stops',[0,1,2,3].map(i=>P(PRICES&&PRICES.season,i))]].concat(ROWS);
+  let last='';const body=rows.map(r=>{const sep=r[0]!==last?'<tr class="sep"><td colspan="5">'+r[0]+'</td></tr>':'';last=r[0];
+    return sep+'<tr><td>'+r[1]+'</td>'+r[2].map(v=>'<td class="'+(r[0]==='Investment (net)'?'price':v?'y':'n')+'">'+(v===1?'yes':v===0?'–':v)+'</td>').join('')+'</tr>'}).join('');
+  const ideas=k=>IDEAS[k].map(i=>'<div class="pidea"><span class="sz">from '+i[1]+' m²</span><h3>'+i[0]+'</h3><p>'+i[2]+'</p></div>').join('');
+  const phone=CONTACT.phone?'<br>'+CONTACT.phone:'';
+  document.getElementById('pdfdoc').innerHTML=
+   '<section class="pg"><div class="band"><img src="/pakiety-partnerskie/img/sygnet-white.png" alt=""><div class="ey">2027 season · partnership offer</div><h1>Contests, Emotions,<br>Your Brand</h1></div>'+
+   '<p class="lead">The European Freestyle Series is a run of three-day contests in the centres of four European cities, with two equal disciplines: BMX and freestyle scooter. Put your brand in front of young people where they actually are, and in their hands, not just in front of their eyes.</p>'+
+   '<div class="facts"><div class="fact"><b>4</b>cities, always in the centre</div><div class="fact"><b>3 days</b>at every stop</div><div class="fact"><b>10,000+</b>visitors per stop, the organiser’s cautious estimate</div><div class="fact"><b>Free</b>entry with registration; family event, alcohol-free</div></div>'+
+   '<div class="ey2">2027 season</div><h2>Four cities, always in the centre</h2><div class="cities"><div class="pcity"><time>14–16 May</time><h3>Warsaw</h3><small>Multimedia Fountain Park, Podzamcze. Season opener.</small></div><div class="pcity"><time>9–11 July</time><h3>Bremen</h3><small>Domshof, a square in the very centre of the city.</small></div><div class="pcity"><time>23–25 July</time><h3>Poznań</h3><small>Plac Wolności (Freedom Square).</small></div><div class="pcity"><time>13–15 August</time><h3>Bern</h3><small>Together with the Swiss championships.</small></div></div>'+
+   '<div class="ey2">In brief</div><h2>A sport you can watch without knowing the rules</h2>'+
+   '<p>In both disciplines a rider has about a minute for a run through the skatepark. Judges score the difficulty of the tricks, the height of the jumps and the style. BMX freestyle has been an Olympic discipline since Tokyo 2020. Freestyle scooter is the sport of the youngest generation, mostly kids and teenagers, so whole families come to the event; in 2027 scooters compete in Warsaw, Bremen and Bern.</p>'+
+   '<p>Practice and first starts on Friday, qualifiers on Saturday, finals on Sunday. An MC and a DJ run the show and the contest is streamed live. Runs are short, so between them the crowd walks around the site and has time for partner zones.</p>'+
+   '<div class="foot">Organiser: Urban Sports Foundation · European Freestyle Series 2027</div></section>'+
+   '<section class="pg"><div class="ey2">Partner packages</div><h2>Four ways to be on site</h2><div class="cards">'+cards+'</div>'+
+   '<table><thead><tr><th>Benefit</th><th>Official</th><th>Premium</th><th>Main</th><th>Title</th></tr></thead><tbody>'+body+'</tbody></table>'+
+   '<p class="unpriced" style="margin-top:3mm">Each higher package includes everything from the one below. '+(priced?'All prices are net.':'Prices on request.')+' A custom obstacle in the Title package is quoted separately. Package scope to be confirmed.</p>'+
+   '<div class="foot">Organiser: Urban Sports Foundation · European Freestyle Series 2027</div></section>'+
+   '<section class="pg"><div class="ey2">Activation zone</div><h2>What can happen in the zone</h2>'+
+   '<img class="vis" src="/assets/inpost/inpost-park.webp" alt="" onerror="this.style.display=\'none\'"><div class="cap">Concept visual. The logos in the picture are examples and show how a brand looks on the skatepark.</div>'+
+   '<p>The contest is the reason people come. The zone gives them something to do in the breaks between runs: touch the product, join in the fun and leave with a photo or a video. Zones range from 10 to 100 m² and stand by the public walkway, so every visitor walks past them.</p>'+
+   '<div class="ideahead">FASHION</div><div class="pideas">'+ideas('fashion')+'</div><div class="ideahead">BEAUTY</div><div class="pideas">'+ideas('beauty')+'</div>'+
+   '<div class="contact"><div><h2>Let’s talk</h2><p>We will prepare a quote for the cities you choose and a zone plan tailored to your brand.</p></div><div class="who"><b>'+CONTACT.name+'</b>'+CONTACT.role+'<br>'+CONTACT.email+phone+'</div></div>'+
+   '<div class="foot">Organiser: Urban Sports Foundation · The visual is illustrative; the skatepark and site layout depend on the city.</div></section>';
+}
+function showPdfBtn(){document.querySelectorAll('[data-pdf]').forEach(b=>b.classList.toggle('on',!!(PRICES&&PRICES.perStop)))}
+document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>{buildPdf();const old=document.title;document.title='European Freestyle Series 2027 - Partnership offer';
+  const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);window.print()}));
+window.addEventListener('beforeprint',buildPdf);
+</script>
+
 
 </body>
 </html>
