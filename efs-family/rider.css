@@ -42,3 +42,4 @@
 .typing .rtop,.typing .tabs4{display:none}.typing .shelf{height:auto}.typing .shelf .tune{display:none}
 /* strips move sideways only */
 .editor{touch-action:none}.editor .thumbs,.editor .tray5{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;padding-top:3px;padding-bottom:3px}.editor input{touch-action:manipulation}
+.big.done{display:none;min-height:48px}.shelf.writing .big.done{display:grid}.shelf.writing .tune{display:none}
