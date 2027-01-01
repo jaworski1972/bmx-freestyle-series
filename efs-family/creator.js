@@ -41,11 +41,11 @@ function mount(o){
       if(i.t==='name')return [Math.max(width('400 76px Anton',S.name.toUpperCase())+12,width('700 34px Inter',o.info)),134]
       var c=art(i.s,i.s.im,i.c),f=300/Math.max(c.width,c.height);return [c.width*f,c.height*f]
     }
-    // Untouched text sits bottom left. In stories it keeps clear of Instagram's buttons.
+    // Untouched text sits bottom left. In stories the logo and name start below Instagram's profile row.
     function place(){
-      var H=height(),story=S.shape==='story',bottom=story?H-360:H-72,head=S.items[0],a=size(head)
+      var H=height(),story=S.shape==='story',bottom=H-72,head=S.items[0],a=size(head)
       if(!head.moved){head.x=64+a[0]*head.k/2;head.y=bottom-a[1]*head.k/2}
-      S.items.forEach(function(i){if(i.t==='name'&&!i.moved){var b=size(i);i.x=story?64+b[0]*i.k/2:W-64-b[0]*i.k/2;i.y=story?400:72+b[1]*i.k/2;if(story)i.y=270+logoH()+40+b[1]*i.k/2}i.x=clamp(i.x,0,W);i.y=clamp(i.y,0,H)})
+      S.items.forEach(function(i){if(i.t==='name'&&!i.moved){var b=size(i);i.x=W-64-b[0]*i.k/2;i.y=(story?173:72)+b[1]*i.k/2}i.x=clamp(i.x,0,W);i.y=clamp(i.y,0,H)})
     }
     function logoH(){return 330*logo.height/logo.width}
     function skewed(g,s,y,font,color){g.save();g.transform(1,0,-.12,1,0,y);g.font=font;g.fillStyle=color;g.fillText(s,0,0);g.restore()}
@@ -62,11 +62,11 @@ function mount(o){
       var p=o.photo()
       if(withPhoto){if(p){var s=Math.max(W/p.width,H/p.height)*S.pos.z;g.drawImage(p,(W-p.width*s)*S.pos.x,(H-p.height*s)*S.pos.y,p.width*s,p.height*s)}else{g.fillStyle='#232a3a';g.fillRect(0,0,W,H)}}
       // Keeps the logo and the headline readable on bright photos.
-      var a=g.createLinearGradient(0,0,0,H*.34);a.addColorStop(0,'rgba(5,7,12,.62)');if(S.shape==='story')a.addColorStop(.75,'rgba(5,7,12,.55)');a.addColorStop(1,'rgba(5,7,12,0)');g.fillStyle=a;g.fillRect(0,0,W,H*.34)
-      a=g.createLinearGradient(0,H*.5,0,H);a.addColorStop(0,'rgba(5,7,12,0)');if(S.shape==='story')a.addColorStop(.4,'rgba(5,7,12,.62)');a.addColorStop(1,'rgba(5,7,12,.8)');g.fillStyle=a;g.fillRect(0,H*.5,W,H*.5)
+      var a=g.createLinearGradient(0,0,0,H*.34);a.addColorStop(0,'rgba(5,7,12,.62)');if(S.shape==='story')a.addColorStop(.45,'rgba(5,7,12,.5)');a.addColorStop(1,'rgba(5,7,12,0)');g.fillStyle=a;g.fillRect(0,0,W,H*.34)
+      a=g.createLinearGradient(0,H*.5,0,H);a.addColorStop(0,'rgba(5,7,12,0)');if(S.shape==='story')a.addColorStop(.5,'rgba(5,7,12,.3)');a.addColorStop(1,'rgba(5,7,12,.8)');g.fillStyle=a;g.fillRect(0,H*.5,W,H*.5)
       if(S.frame)g.drawImage(S.frame.im[S.shape],0,0,W,H)
       S.items.filter(function(i){return i.t==='img'}).concat(S.items.filter(function(i){return i.t!=='img'&&shown(i)})).forEach(function(i){item(g,i)})
-      g.drawImage(logo,64,S.shape==='story'?270:64,330,logoH())
+      g.drawImage(logo,64,S.shape==='story'?165:64,330,logoH())
     }
     function unit(){return W/(can.clientWidth||360)}
     function corner(i){var z=size(i),a=z[0]*i.k/2+8,b=z[1]*i.k/2+8;return [i.x+a*Math.cos(i.r)-b*Math.sin(i.r),i.y+a*Math.sin(i.r)+b*Math.cos(i.r)]}

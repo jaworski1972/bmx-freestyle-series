@@ -29,6 +29,6 @@ echo(t,st,city){const f=fit(t,st?(city?98:112):(city?106:t.sub?142:126),city?790
   return `<g transform="translate(${X} ${y})">${lay(3,'#43eef1')}${lay(2,'#5bb9ff')}${lay(1,'#a98fff')}<g ${sk} stroke-linejoin="round">${T(s,f.z,0,0,`fill="${INK}" stroke="${INK}" stroke-width="15"`)}</g>${t.sub?`<path fill="${INK}" d="M0 5h${sw}l-12 54H-12z"/>`:''}<g ${sk}>${T(s,f.z,0,0,'fill="#fff"')}</g>${t.sub?`<g transform="translate(13 47) skewX(-7)">${T(t.sub,37,0,0,'fill="#fff" letter-spacing="1"')}</g>`:''}${bars(f.w+52,-f.cap*.28,f.cap*.44)}</g>`}}
 window.draw=async(style,name,fmt)=>{await ready();x.font='1000px Anton';CAP=x.measureText('H').actualBoundingBoxAscent/1000
   const st=fmt==='story',t=title(name),city=/-(warsaw|bremen|poznan|bern)$/.test(name),H=st?1920:1350
-  o.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}"><image href="base/${style}-${fmt}.png" width="1080" height="${H}"/>${S[style](t,st,city)}</svg>`
+  o.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" viewBox="0 0 1080 ${H}"><image href="base/${style}-${fmt}.png" width="1080" height="${H}"/><g transform="translate(0 ${st?570:0})">${S[style](t,false,city)}</g></svg>`
   await Promise.all([...o.querySelectorAll('image')].map(i=>{const q=new Image();q.src=i.getAttribute('href');return q.decode()}));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}
 </script>
