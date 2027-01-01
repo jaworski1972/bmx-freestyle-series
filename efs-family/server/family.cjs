@@ -51,6 +51,7 @@ function tell(a,first){
   if(a.views!==null)lines.push('Typowa rolka: '+a.views+' wyświetleń')
   lines.push('Przystanki: '+a.stops.map(s=>cities[s]).join(', '),'Pomysł: '+a.idea,'Wiek: '+(a.minor?'poniżej 18 lat, rodzic: '+a.parent:'18+'))
   if(!first)lines.push('Uwaga: z tego adresu było już wcześniejsze zgłoszenie.')
+  lines.push('','Przyjmij lub odrzuć: https://freestyleseries.com/panel')
   jobs.push(mail({to:['pjaworski@urbansports.foundation'],reply_to:a.email,subject:'Nowe zgłoszenie EFS '+level+': '+a.name,text:lines.join('\n'),...(a.stats?{attachments:[{filename:'statystyki.jpg',content:a.stats}]}:{})}))
   if(first){const [subject,body]=letters[a.language](level);jobs.push(mail({to:[a.email],reply_to:'kontakt@fsm.org.pl',subject,text:body}))}
   return Promise.allSettled(jobs)

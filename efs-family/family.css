@@ -50,12 +50,13 @@
 .problem{color:#ffc2cb;font-size:.94rem}
 .send{min-height:60px;width:100%}
 .first{padding:clamp(48px,4.6vw,76px) 0}
-.first h2{font:400 clamp(2.1rem,3.4vw,3.5rem)/1.15 var(--display);text-transform:uppercase;transform:skew(-7deg);transform-origin:left bottom;margin-bottom:32px}
+.first h2,.riders h2{font:400 clamp(2.1rem,3.4vw,3.5rem)/1.15 var(--display);text-transform:uppercase;transform:skew(-7deg);transform-origin:left bottom;margin-bottom:32px}
 .first ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 32px;color:#dbe1f0}
 .first li{counter-increment:s}
 .first li::before{content:counter(s);display:block;font:400 2.1rem/1.2 var(--display);color:#44ebf0;transform:skew(-7deg)}
 .first li:nth-child(2)::before{color:#50d0f8}.first li:nth-child(3)::before{color:#5abbff}.first li:nth-child(4)::before{color:#87abff}.first li:nth-child(5)::before{color:#b49aff}
 .first>p{margin-top:36px;max-width:760px;color:#cbd2e0}
+.riders{padding-bottom:clamp(48px,4.6vw,76px)}.riders ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 24px}.riders a{font-weight:700;text-decoration:underline;text-decoration-color:var(--a);text-underline-offset:4px}.riders span{display:block;color:#bfc7da;font-size:.875rem;margin-top:-8px}
 .fam footer{border-top:1px solid #ffffff1f}
 @media(hover:hover){.tabs button:hover{color:#fff}.pick:hover>span{border-color:var(--a)}.ghost:hover{border-color:var(--a)}.links a:hover{color:var(--a)}}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.first ol{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,99 @@
+'use strict'
+const crypto=require('node:crypto')
+const {waitUntil}=require('@vercel/functions')
+const {track,link,stops}=require('./rules.cjs')
+const {mail,write,won}=require('./mail.cjs')
+const sha=v=>crypto.createHash('sha256').update(v).digest('hex')
+const key=()=>crypto.randomBytes(32).toString('base64url')
+const mailOk=v=>typeof v==='string'&&v.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
+const id=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/.test(v)
+const hits=new Map()
+function tooMany(req,max){
+  const k=String(req.headers['x-vercel-forwarded-for']||req.headers['x-real-ip']||'').split(',')[0].trim(),now=Date.now()
+  if(!k)return false
+  if(hits.size>3000)hits.clear()
+  let e=hits.get(k);if(!e||e.end<=now){e={end:now+60000,n:0};hits.set(k,e)}
+  return ++e.n>max
+}
+async function rpc(p){
+  const {EFS_ALERTS_URL:url,EFS_ALERTS_KEY:k,EFS_ALERTS_WRITE:proof}=process.env
+  if(!url||!k||!proof||new URL(url).origin!=='https://htlkxbkxfjxxoyeymzte.supabase.co')throw Error('configuration')
+  const r=await fetch(new URL(url).origin+'/rest/v1/rpc/efs_family_panel_2027',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',apikey:k,'x-efs-enroll':proof},body:JSON.stringify({p:{...p,environment:process.env.VERCEL_ENV==='production'?'production':'preview'}})})
+  if(!r.ok)throw Error('database '+r.status)
+  return r.json()
+}
+const view=d=>({role:'rider',name:d.member.name,level:d.member.level,language:d.member.language,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
+const origin='https://freestyleseries.com'
+const later=p=>waitUntil(Promise.resolve(p).catch(e=>console.error('EFS panel mail',e.message)))
+module.exports=async function panel(req,res){
+  const send=(s,body)=>{res.setHeader('Cache-Control','private, no-store');res.setHeader('Content-Type','application/json; charset=utf-8');res.statusCode=s;res.end(JSON.stringify(body||{ok:s===200}))}
+  const cookie=(v,age)=>res.setHeader('Set-Cookie',`__Host-efs=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`)
+  try{
+    if(req.method==='GET'){
+      const list=await rpc({action:'riders'})
+      res.setHeader('Cache-Control','public, s-maxage=300');res.setHeader('Content-Type','application/json; charset=utf-8');res.statusCode=200
+      return res.end(JSON.stringify(list))
+    }
+    if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return send(405)}
+    if(req.headers['sec-fetch-site']==='cross-site')return send(403)
+    if(req.headers.origin&&req.headers.origin!=='https://'+req.headers.host)return send(403)
+    if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(415)
+    if(Number(req.headers['content-length']||0)>8192)return send(413)
+    let d;try{d=req.body;if(Buffer.isBuffer(d))d=d.toString('utf8');if(typeof d==='string')d=JSON.parse(d)}catch{return send(400)}
+    if(!d||typeof d!=='object')return send(400)
+    if(tooMany(req,d.action==='login'||d.action==='enter'?10:60))return send(429)
+    if(d.action==='login'){
+      if(!mailOk(d.email))return send(422)
+      const t=key(),to=d.email.trim().toLowerCase()
+      const r=await rpc({action:'login',email:to,hash:sha(t)})
+      if(r.send)later(mail({to:[to],reply_to:'kontakt@fsm.org.pl',...write('login',r.language,r.name,origin+'/panel#t='+t)}))
+      return send(200)
+    }
+    if(d.action==='enter'){
+      if(typeof d.token!=='string'||!/^[\w-]{43}$/.test(d.token))return send(422)
+      const s=key(),r=await rpc({action:'enter',hash:sha(d.token),session:sha(s)})
+      if(!r.ok)return send(410)
+      cookie(s,60*86400);return send(200)
+    }
+    const raw=/(?:^|;\s*)__Host-efs=([\w-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
+    if(!raw)return send(401)
+    const session=sha(raw)
+    if(d.action==='leave'){await rpc({action:'leave',session});cookie('',0);return send(200)}
+    const me=await rpc({action:'me',session})
+    if(!me.role){cookie('',0);return send(401)}
+    if(d.action==='me')return send(200,me.role==='admin'?me:view(me))
+    if(me.role==='rider'){
+      if(d.action!=='save')return send(400)
+      const url=link(d.url),t=track(me.member,me.posts)
+      if(!url)return send(422,{error:'link'})
+      if(me.posts.some(p=>p.url===url))return send(409,{error:'same'})
+      let step=t.step,stop=null
+      if(d.extra===true){if(me.member.level!=='flow'||me.posts.length>60)return send(409,{error:'closed'});step=0}
+      else if(!step||(t.state!=='open'&&t.state!=='checking'))return send(409,{error:'closed'})
+      if(step>=3)stop=t.stop
+      const r=await rpc({action:'save',session,step,stop,url})
+      later(mail({to:['pjaworski@urbansports.foundation'],subject:'EFS: publikacja do sprawdzenia, '+me.member.name,text:`${me.member.name} (EFS ${me.member.level==='flow'?'Flow':'Family'})\n${url}\n\nSprawdź: ${origin}/panel`}))
+      return send(200,view(r))
+    }
+    if(!id(d.id))return send(422)
+    if(d.action==='stats'){const r=await rpc({action:'stats',session,id:d.id});return send(200,{image:String(r.image||'').replace(/\s/g,'')})}
+    if(d.action==='application'&&['accept','reject'].includes(d.decision)){
+      const t=key(),r=await rpc({action:'application',session,id:d.id,decision:d.decision,...(d.decision==='accept'?{hash:sha(t)}:{})})
+      if(!r.ok)return send(409)
+      const a=r.application,n=a.level==='flow'?'Flow':'Family'
+      later(mail({to:[a.email],reply_to:'kontakt@fsm.org.pl',...(a.status==='accepted'?write('accept',a.language,a.name,origin+'/panel#t='+t,n):write('reject',a.language,a.name))}))
+      return send(200)
+    }
+    if(d.action==='post'&&['counts','fix'].includes(d.decision)){
+      const note=typeof d.note==='string'?d.note.trim().slice(0,400):''
+      if(d.decision==='fix'&&note.length<3)return send(422)
+      const r=await rpc({action:'post',session,id:d.id,decision:d.decision,note:d.decision==='fix'?note:null})
+      if(!r.ok)return send(409)
+      const m=r.member
+      later(mail({to:[m.email],reply_to:'kontakt@fsm.org.pl',...(r.post.status==='counts'?write('counts',m.language,m.name,won[m.language][r.post.step](m.entry_code)):write('fix',m.language,m.name,note))}))
+      return send(200)
+    }
+    if(d.action==='remove'){const r=await rpc({action:'remove',session,id:d.id});return send(r.ok?200:409)}
+    return send(400)
+  }catch(e){console.error('EFS panel',e.message);return send(503)}
+}
