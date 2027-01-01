@@ -15,12 +15,12 @@
 <label class="lang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><b id="langcode">EN</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option><option value="de">Deutsch</option></select></label></nav></header>
 <div class="wide fintro"><div class="eyebrow"><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="eyebrow">Riders 2027</span></div>
 <h1 id="headline" lang="en"><span>Join the</span> <span>EFS Family.</span></h1>
-<p class="lead" data-t="lead">Ride the 2027 tour and show it to your followers. Two posts before the contest and you ride for free.</p></div>
+<p class="lead" data-t="lead">Ride the 2027 tour and show it to your followers. Five posts before the contest and you ride for free.</p></div>
 </section>
 
 <section class="season apply" aria-labelledby="applyhead"><div class="wide">
 <div class="tabs" role="tablist" data-l="tabs" aria-label="Choose your level">
-<button type="button" role="tab" id="tab-family" aria-controls="panel" aria-selected="true"><strong>Family</strong><span data-t="minFamily">1,000+ followers</span></button>
+<button type="button" role="tab" id="tab-family" aria-controls="panel" aria-selected="true"><strong>Family</strong><span data-t="minFamily">Open to everyone</span></button>
 <button type="button" role="tab" id="tab-flow" aria-controls="panel" aria-selected="false" tabindex="-1"><strong>Flow</strong><span data-t="minFlow">5,000+ or 10k-view reels</span></button></div>
 <div class="cols" id="panel" role="tabpanel" aria-labelledby="tab-family">
 <div class="offer">
@@ -29,7 +29,7 @@
 <h2 class="label do" data-t="doHead">You do</h2><ul id="doList"></ul>
 </div>
 <div class="card">
-<div id="done" role="status" tabindex="-1" hidden><h2 data-t="doneHead">You’re on the list.</h2><p data-t="doneText">We’ve got your application. We read every one and we’ll write back to you by email.</p><button type="button" class="ghost" id="again" data-t="again">Send another application</button></div>
+<div id="done" role="status" tabindex="-1" hidden><h2 data-t="doneHead">Check your inbox.</h2><p data-t="doneText">Open the message we’ve just sent you and confirm your email. That’s when you’re in. The link works for 7 days. Nothing there? Check your spam folder.</p><button type="button" class="ghost" id="again" data-t="again">Use a different email</button></div>
 <form id="form" novalidate>
 <h2 id="applyhead"></h2>
 <div class="grid">
@@ -38,7 +38,7 @@
 <label class="f"><span data-t="country">Country</span><input name="country" type="text" autocomplete="country-name" maxlength="80" required></label>
 <fieldset class="f"><legend data-t="discipline">Discipline</legend><div class="two"><label class="pick"><input type="radio" name="discipline" value="bmx" required><span>BMX</span></label><label class="pick"><input type="radio" name="discipline" value="scooter"><span data-t="scooter">Scooter</span></label></div></fieldset>
 <label class="f"><span data-t="profile">Instagram or TikTok profile</span><input name="profile" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="300" data-p="profileHint" placeholder="Link to your public account" required></label>
-<label class="f"><span data-t="followers">Followers</span><input name="followers" type="text" inputmode="numeric" maxlength="12" required></label>
+<label class="f flowonly" hidden><span data-t="followers">Followers</span><input name="followers" type="text" inputmode="numeric" maxlength="12"></label>
 <label class="f flowonly" hidden><span data-t="views">Views on a typical reel</span><input name="views" type="text" inputmode="numeric" maxlength="12"></label>
 <label class="f flowonly" hidden><span data-t="stats">Screenshot of your last 30 days</span><input name="stats" type="file" accept="image/*"></label>
 </div>
@@ -48,19 +48,19 @@
 <label class="pick"><input type="checkbox" name="stops" value="poznan"><span><b>Poznań</b><small data-t="d3">23–25 Jul</small></span></label>
 <label class="pick"><input type="checkbox" name="stops" value="bern"><span><b data-t="bern">Bern</b><small data-t="d4">13–15 Aug</small></span></label></div>
 <p class="note" id="poznan" data-t="poznanNote" hidden>Scooter in Poznań is still being confirmed.</p></fieldset>
-<label class="f"><span data-t="idea">What do you want to show your followers?</span><textarea name="idea" rows="2" maxlength="600" data-p="ideaHint" placeholder="One sentence is enough" required></textarea></label>
+<label class="f flowonly" hidden><span data-t="idea">What do you want to show your followers?</span><textarea name="idea" rows="2" maxlength="600" data-p="ideaHint" placeholder="One sentence is enough"></textarea></label>
 <fieldset class="f"><legend data-t="age">Your age</legend><div class="two"><label class="pick"><input type="radio" name="age" value="adult" required><span data-t="adult">18 or over</span></label><label class="pick"><input type="radio" name="age" value="minor"><span data-t="minor">Under 18</span></label></div></fieldset>
-<label class="f" id="parent" hidden><span data-t="parent">Parent’s or guardian’s email</span><input name="parent" type="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254"><small data-t="parentNote">We contact them before we accept your application.</small></label>
+<label class="f" id="parent" hidden><span data-t="parent">Parent’s or guardian’s email</span><input name="parent" type="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254"><small data-t="parentNote">We ask them for consent before you join.</small></label>
 <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="agree"><input type="checkbox" name="consent" required><span data-t="consent">I agree that Urban Sports Foundation processes my data to handle this application.</span></label>
-<details><summary data-t="privacyHead">How we use your data</summary><p data-t="privacy">Your data is controlled by Urban Sports Foundation (Fundacja Sportów Miejskich), Aleja Wojska Polskiego 9, 01-524 Warsaw, Poland. We use it only to assess your application and contact you about it. We delete it by 31 December 2027, or sooner if you ask. If you join, we show your first name, profile link, discipline and stops on this site. You can see, correct or delete your data, withdraw your consent or complain to your data protection authority. Write to kontakt@fsm.org.pl.</p></details>
+<label class="agree"><input type="checkbox" name="consent" required><span data-t="consent">I agree that Urban Sports Foundation processes my data to run the programme.</span></label>
+<details><summary data-t="privacyHead">How we use your data</summary><p data-t="privacy">Your data is controlled by Urban Sports Foundation (Fundacja Sportów Miejskich), Aleja Wojska Polskiego 9, 01-524 Warsaw, Poland. We use it only to run the programme and contact you about it. We delete it by 31 December 2027, or sooner if you ask. If you join, we show your first name, profile link, discipline and stops on this site. You can see, correct or delete your data, withdraw your consent or complain to your data protection authority. Write to kontakt@fsm.org.pl.</p></details>
 <p class="problem" id="problem" role="alert" hidden></p>
 <button type="submit" class="notify send" id="send"></button>
 </form></div></div></div></section>
 
 <section class="wide first"><h2 data-t="firstHead">How it works</h2><ol>
-<li data-t="s1">Apply. It’s free.</li><li data-t="s2">Post that you’re in. You get your profile on this site.</li><li data-t="s3">Show your training or a new trick. You unlock free entry.</li><li data-t="s4">Invite people to your stop. You unlock the merch pack.</li><li data-t="s5">Ride and post 3 stories. You stay in for the next stop.</li></ol>
-<p data-t="after">You follow your progress in your own panel. Finish your three posts at least a week before your stop. Your free entry stays valid for every stop you ride in 2027. EFS Ambassadors are invited by the series.</p></section>
+<li data-t="s1">Sign up and confirm your email. It’s free.</li><li data-t="s2">Post that you’re in. You get your profile on this site.</li><li data-t="s3">Show your training, your tricks and your setup. The third post unlocks the merch pack.</li><li data-t="s4">Invite people to your stop. The fifth post unlocks free entry.</li><li data-t="s5">Ride and post 3 stories. You stay in for the next stop.</li></ol>
+<p data-t="after">You follow your progress in your own panel. Posts need to be at least a week apart, and the fifth one has to be in a week before your stop. To ride Warsaw for free, join by 16 April. Your free entry stays valid for every stop you ride in 2027. We read every Flow application, and you’re in the Family while you wait. EFS Ambassadors are invited by the series.</p></section>
 <section class="wide riders" id="ridersBox" hidden><h2 data-t="ridersHead">The Family</h2><ul id="riders"></ul></section>
 <footer class="wide"><a href="https://urbansports.foundation/en/" target="_blank" rel="noopener noreferrer" class="usf"><img src="/usf-white.webp" width="360" height="195" alt="Urban Sports Foundation"></a><div class="links"><a href="/panel" data-t="panel">Already in? Open your panel</a><a href="/" data-t="home">Home</a></div></footer>
 </main></body></html>

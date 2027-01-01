@@ -2,7 +2,7 @@
 const crypto=require('node:crypto')
 const {waitUntil}=require('@vercel/functions')
 const {track,link,stops}=require('./rules.cjs')
-const {mail,write,won}=require('./mail.cjs')
+const {send:mail,write,won}=require('./mail.cjs')
 const sha=v=>crypto.createHash('sha256').update(v).digest('hex')
 const key=()=>crypto.randomBytes(32).toString('base64url')
 const mailOk=v=>typeof v==='string'&&v.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
@@ -15,10 +15,10 @@ function tooMany(req,max){
   let e=hits.get(k);if(!e||e.end<=now){e={end:now+60000,n:0};hits.set(k,e)}
   return ++e.n>max
 }
-async function rpc(p){
+async function rpc(p,name='efs_family_panel_2027'){
   const {EFS_ALERTS_URL:url,EFS_ALERTS_KEY:k,EFS_ALERTS_WRITE:proof}=process.env
   if(!url||!k||!proof||new URL(url).origin!=='https://htlkxbkxfjxxoyeymzte.supabase.co')throw Error('configuration')
-  const r=await fetch(new URL(url).origin+'/rest/v1/rpc/efs_family_panel_2027',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',apikey:k,'x-efs-enroll':proof},body:JSON.stringify({p:{...p,environment:process.env.VERCEL_ENV==='production'?'production':'preview'}})})
+  const r=await fetch(new URL(url).origin+'/rest/v1/rpc/'+name,{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',apikey:k,'x-efs-enroll':proof},body:JSON.stringify({p:{...p,environment:process.env.VERCEL_ENV==='production'?'production':'preview'}})})
   if(!r.ok)throw Error('database '+r.status)
   return r.json()
 }
@@ -41,7 +41,7 @@ module.exports=async function panel(req,res){
     if(Number(req.headers['content-length']||0)>8192)return send(413)
     let d;try{d=req.body;if(Buffer.isBuffer(d))d=d.toString('utf8');if(typeof d==='string')d=JSON.parse(d)}catch{return send(400)}
     if(!d||typeof d!=='object')return send(400)
-    if(tooMany(req,d.action==='login'||d.action==='enter'?10:60))return send(429)
+    if(tooMany(req,['login','enter','peek','confirm','parent'].includes(d.action)?10:60))return send(429)
     if(d.action==='login'){
       if(!mailOk(d.email))return send(422)
       const t=key(),to=d.email.trim().toLowerCase()
@@ -54,6 +54,26 @@ module.exports=async function panel(req,res){
       const s=key(),r=await rpc({action:'enter',hash:sha(d.token),session:sha(s)})
       if(!r.ok)return send(410)
       cookie(s,60*86400);return send(200)
+    }
+    if(['peek','confirm','parent'].includes(d.action)){
+      if(typeof d.token!=='string'||!/^[\w-]{43}$/.test(d.token))return send(422)
+      const t=key(),r=await rpc({action:d.action,hash:sha(d.token),...(d.action==='peek'?{}:{next:sha(t)})},'efs_family_confirm_2027')
+      if(!r.ok)return send(410)
+      if(d.action==='peek')return send(200,{name:r.name})
+      const a=r.application,flow=a.level==='flow'
+      if(r.state==='parent'){
+        if(!await mail({to:[a.parent_email],reply_to:'kontakt@fsm.org.pl',...write('parent',a.language,'',origin+'/panel?lang='+a.language+'#g='+t,a.name)}))console.error('EFS panel: parent mail failed')
+        return send(200,{state:'parent'})
+      }
+      if(r.state!=='review'){
+        if(d.action==='confirm')cookie(t,60*86400)
+        else later(mail({to:[a.email],reply_to:'kontakt@fsm.org.pl',...write('welcome',a.language,a.name,origin+'/panel?lang='+a.language+'#t='+t)}))
+      }
+      const lines=['Imię i nazwisko: '+a.name,'E-mail: '+a.email,'Kraj: '+a.country,'Dyscyplina: '+(a.discipline==='bmx'?'BMX':'hulajnoga'),'Profil: '+a.profile,'Przystanki: '+a.stops.map(s=>stops[s].name.pl).join(', '),'Wiek: '+(a.minor?'poniżej 18 lat'+(r.state==='review'?'':', zgoda opiekuna potwierdzona: '+a.parent_email):'18+')]
+      if(flow)lines.push('Obserwujący: '+a.followers,'Typowa rolka: '+a.views+' wyświetleń','Pomysł: '+a.idea)
+      lines.push('',(r.state==='review'?'Ta osoba była wcześniej usunięta z programu. Zdecyduj w panelu: ':flow?'Jest już w Family i czeka na decyzję o Flow: ':'Nic nie musisz robić. Panel: ')+origin+'/panel')
+      later(mail({to:['pjaworski@urbansports.foundation'],reply_to:a.email,subject:(r.state==='review'?'EFS, prośba o powrót: ':flow?'Zgłoszenie do EFS Flow: ':r.state==='updated'?'EFS Family, zmiana danych: ':'Nowa osoba w EFS Family: ')+a.name,text:lines.join('\n')}))
+      return send(200,{state:r.state})
     }
     const raw=/(?:^|;\s*)__Host-efs=([\w-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
     if(!raw)return send(401)
@@ -70,7 +90,7 @@ module.exports=async function panel(req,res){
       let step=t.step,stop=null
       if(d.extra===true){if(me.member.level!=='flow'||me.posts.length>60)return send(409,{error:'closed'});step=0}
       else if(!step||(t.state!=='open'&&t.state!=='checking'))return send(409,{error:'closed'})
-      if(step>=3)stop=t.stop
+      if(step===6)stop=t.stop
       const r=await rpc({action:'save',session,step,stop,url})
       later(mail({to:['pjaworski@urbansports.foundation'],subject:'EFS: publikacja do sprawdzenia, '+me.member.name,text:`${me.member.name} (EFS ${me.member.level==='flow'?'Flow':'Family'})\n${url}\n\nSprawdź: ${origin}/panel`}))
       return send(200,view(r))
@@ -90,7 +110,7 @@ module.exports=async function panel(req,res){
       const r=await rpc({action:'post',session,id:d.id,decision:d.decision,note:d.decision==='fix'?note:null})
       if(!r.ok)return send(409)
       const m=r.member
-      later(mail({to:[m.email],reply_to:'kontakt@fsm.org.pl',...(r.post.status==='counts'?write('counts',m.language,m.name,won[m.language][r.post.step](m.entry_code)):write('fix',m.language,m.name,note))}))
+      later(mail({to:[m.email],reply_to:'kontakt@fsm.org.pl',...(r.post.status==='counts'?write('counts',m.language,m.name,won(m.language,m.level,r.post.step,m.entry_code)):write('fix',m.language,m.name,note))}))
       return send(200)
     }
     if(d.action==='remove'){const r=await rpc({action:'remove',session,id:d.id});return send(r.ok?200:409)}

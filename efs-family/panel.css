@@ -5,6 +5,7 @@
 .bar{height:10px;margin:clamp(32px,3.4vw,52px) 0 22px;border-radius:5px;background:#1b2030;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:5px;background:var(--gradient);transition:width .4s}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.steps.n6{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 22px}
 .steps b{font:400 2.1rem/1.2 var(--display);display:inline-block;transform:skew(-7deg);margin-right:12px;color:#9aa3b8}
 .steps em{font-style:normal;font-weight:700;font-size:.8125rem;color:#9aa3b8}
 .steps strong{display:block;margin-top:4px}.steps span{color:#bfc7da}
@@ -32,5 +33,11 @@
 .acts .yes{background:var(--a);border-color:var(--a);color:#05121a}
 .item form{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.item form input{flex:1 1 260px;min-height:48px;padding:0 14px;border:1px solid #ffffff50;border-radius:8px;background:#0e111c;color:#fff}
 .item img{grid-column:1/-1;max-width:min(360px,100%);border-radius:8px}
-@media(max-width:1000px){.two-col{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.two-col{grid-template-columns:minmax(0,1fr)}.steps,.steps.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps,.steps.n6{grid-template-columns:minmax(0,1fr)}}
+
+.overlay{display:flex;flex-direction:column;gap:14px;margin-top:32px;padding-top:4px;border-top:1px solid #aeb8db2e}.pan .overlay p{margin:0}.pan .overlay h3{margin-bottom:0}
+.overlay canvas{width:100%;max-width:360px;height:auto;border-radius:8px;touch-action:none;cursor:grab;background:#232a3a}
+.overlay .zoom{max-width:360px}.overlay input[type=range]{width:100%;min-height:32px;accent-color:var(--a);padding:0;border:0}
+.overlay .send{max-width:360px}.overlay .textbtn{align-self:flex-start;min-height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:44px;padding:0 14px;border:1px solid #ffffff50;border-radius:8px;font-weight:700;font-size:.875rem}.seg button[aria-pressed=true]{border-color:var(--a);background:#193440}
