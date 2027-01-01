@@ -109,8 +109,9 @@ module.exports=async function panel(req,res){
       const p=me.posts.find(x=>x.id===d.id),who=p?me.members.find(x=>x.id===p.member_id):me.applications.find(x=>x.id===d.id)||me.members.find(x=>x.id===d.id),name=ig.on()&&who&&ig.user(who.profile)
       if(!name)return send(200,{state:'off'})
       const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
+      // Instagram drops the @ from other accounts' captions, so only the name is checked.
       const m=p&&ig.code(p.url)?a.posts.find(x=>ig.code(x.url)===ig.code(p.url)):null
-      return send(200,{state:'ok',followers:a.followers,post:m?{at:m.at,likes:m.likes,comments:m.comments,views:m.views,tagged:/@freestyleseriescom\b/i.test(m.caption)}:null})
+      return send(200,{state:'ok',followers:a.followers,post:m?{at:m.at,likes:m.likes,comments:m.comments,views:m.views,tagged:/\bfreestyleseriescom\b/i.test(m.caption)}:null})
     }
     if(d.action==='stats'){const r=await rpc({action:'stats',session,id:d.id});return send(200,{image:String(r.image||'').replace(/\s/g,'')})}
     if(d.action==='application'&&['accept','family','reject'].includes(d.decision)){

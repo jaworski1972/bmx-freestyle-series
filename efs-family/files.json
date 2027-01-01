@@ -452,6 +452,6 @@
  "server/family.cjs": "eadf568b4ae7a92e97387aa102fcb74eda31f8da9a1ba1e20c2f41e898eb0326",
  "server/instagram.cjs": "df6a30cb44725d0c1449a59a646bced63cc777ae148b705e21e552d151e36e91",
  "server/mail.cjs": "dcff964fb0d4c55caef967338e886b09dfad4b7a7d116cca9072777f8fe5d509",
- "server/panel.cjs": "3b38392a84d222f8df1ec5e3263152e9b36a05ec5f6dbb7af6a6109cee45d822",
+ "server/panel.cjs": "05cd0f8506e6db447062f4ff312f65abd695271c9095c3157f89dab2ae3e353b",
  "server/rules.cjs": "c97b71c5a71919f5b4213a883eba9fd6988993f24c8ace41f3ebfe086d2de9b3"
 }
