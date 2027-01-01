@@ -1,6 +1,7 @@
 'use strict'
 const crypto=require('node:crypto')
 const {send:post,write}=require('./mail.cjs')
+const ig=require('./instagram.cjs')
 const hits=new Map()
 const mailOk=v=>typeof v==='string'&&v.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
 const text=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.trim().length<=max
@@ -40,7 +41,7 @@ async function save(a,hash){
   return r.json()
 }
 module.exports=async function family(req,res){
-  const send=s=>{res.setHeader('Cache-Control','private, no-store');res.setHeader('Content-Type','application/json; charset=utf-8');res.statusCode=s;res.end(JSON.stringify({accepted:s===200}))}
+  const send=(s,more)=>{res.setHeader('Cache-Control','private, no-store');res.setHeader('Content-Type','application/json; charset=utf-8');res.statusCode=s;res.end(JSON.stringify({accepted:s===200,...more}))}
   if(req.method!=='POST'){res.setHeader('Allow','POST');return send(405)}
   if(req.headers['sec-fetch-site']==='cross-site')return send(403)
   if(req.headers.origin&&req.headers.origin!=='https://'+req.headers.host)return send(403)
@@ -50,8 +51,11 @@ module.exports=async function family(req,res){
   let d
   try{d=req.body;if(Buffer.isBuffer(d))d=d.toString('utf8');if(typeof d==='string')d=JSON.parse(d)}catch{return send(400)}
   if(d&&d.website)return send(200)
+  // For Instagram creator and business accounts the real follower count replaces the typed one.
+  const name=ig.on()&&d&&typeof d.profile==='string'&&d.profile.length<=300&&ig.user(d.profile);let real=null
+  if(name){const p=await ig.look(name);if(p.state==='ok'&&Number.isInteger(p.followers))d.followers=real=p.followers}
   const a=clean(d)
-  if(!a)return send(422)
+  if(!a)return send(422,real===null?{}:{followers:real})
   try{
     const t=crypto.randomBytes(32).toString('base64url')
     if(await save(a,crypto.createHash('sha256').update(t).digest('hex'))==='limit')return send(429)

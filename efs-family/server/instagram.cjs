@@ -13,14 +13,22 @@ const kept=new Map()
 async function look(name){
   const old=kept.get(name);if(old&&old.end>Date.now())return old.data
   const url=new URL('https://graph.facebook.com/v26.0/'+process.env.EFS_IG_USER)
-  url.searchParams.set('fields',`business_discovery.username(${name}){username,followers_count,media.limit(30){permalink,caption,timestamp,media_product_type,like_count,comments_count,view_count}}`)
+  url.searchParams.set('fields',`business_discovery.username(${name}){username,followers_count,profile_picture_url,media.limit(30){permalink,caption,timestamp,media_product_type,like_count,comments_count,view_count}}`)
   let data
   try{
     const r=await fetch(url,{headers:{Authorization:'Bearer '+process.env.EFS_IG_TOKEN},redirect:'error',signal:AbortSignal.timeout(8000)}),j=await r.json(),b=j.business_discovery
-    if(b)data={state:'ok',user:b.username,followers:b.followers_count??null,posts:(b.media?.data||[]).filter(m=>code(m.permalink)).map(m=>({url:m.permalink,caption:String(m.caption||''),at:m.timestamp,reel:m.media_product_type==='REELS',likes:m.like_count??null,comments:m.comments_count??null,views:m.view_count??null}))}
+    if(b)data={state:'ok',user:b.username,followers:b.followers_count??null,picture:b.profile_picture_url||'',posts:(b.media?.data||[]).filter(m=>code(m.permalink)).map(m=>({url:m.permalink,caption:String(m.caption||''),at:m.timestamp,reel:m.media_product_type==='REELS',likes:m.like_count??null,comments:m.comments_count??null,views:m.view_count??null}))}
     else{const e=j.error||{};data={state:e.error_subcode===2207013||e.code===110?'none':'error'};if(data.state==='error')console.error('EFS Instagram',r.status,e.code,e.error_subcode)}
   }catch(e){console.error('EFS Instagram',e.name);data={state:'error'}}
   if(data.state!=='error'){if(kept.size>500)kept.clear();kept.set(name,{data,end:Date.now()+180000})}
   return data
 }
-module.exports={on,user,code,look}
+// The profile picture as base64, so the browser doesn't have to call Instagram's servers.
+async function face(v){
+  try{
+    const u=new URL(v);if(u.protocol!=='https:'||!/\.(cdninstagram\.com|fbcdn\.net)$/i.test(u.hostname))return ''
+    const r=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(5000)});if(!r.ok)return ''
+    const b=Buffer.from(await r.arrayBuffer());return b.length<400000&&b[0]===0xff&&b[1]===0xd8?b.toString('base64'):''
+  }catch{return ''}
+}
+module.exports={on,user,code,look,face}

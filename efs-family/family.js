@@ -8,7 +8,7 @@ gFamily:['Your profile on this site, after your first post','EFS merch pack, aft
 gFlow:['Free entry already after your second post','A clip of your runs from our crew at every stop','Paid promotion of your best reels, from day one','A welcome post on our channels','A riders’ area pass for one companion','Your own visitor link, with a prize for bringing the most people'],
 oFamily:['5 posts before your stop, at least a week apart','3 stories from the venue'],oFlow:['3 posts before your first stop','2 collab reels a month from the day you join','3 stories from the venue','1 collab reel within 48 hours after','Up to 30 minutes with the crowd or media'],
 headFamily:'Join the Family',headFlow:'Apply for Flow',sendFamily:'Join the EFS Family',sendFlow:'Apply for EFS Flow',sending:'Sending…',
-name:'Full name',email:'Email',country:'Country',discipline:'Discipline',scooter:'Scooter',profile:'Your name on Instagram or TikTok',profileHint:'yourname',followers:'Followers',views:'Views on a typical reel',stats:'Screenshot of your last 30 days',hintFlow:'5,000 or more',hintViews:'10,000 or more',
+name:'Full name',email:'Email',country:'Country',discipline:'Discipline',scooter:'Scooter',profile:'Your name on Instagram or TikTok',noface:'We can’t read this account. Check the name and type your followers below. This works for Instagram creator and business accounts.',profileHint:'yourname',followers:'Followers',views:'Views on a typical reel',stats:'Screenshot of your last 30 days',hintFlow:'5,000 or more',hintViews:'10,000 or more',
 stopsFamily:'Your stops',stopsFlow:'Your stops (at least 2)',warsaw:'Warsaw',bremen:'Bremen',bern:'Bern',d1:'21–23 May',d2:'9–11 Jul',d3:'23–25 Jul',d4:'13–15 Aug',poznanNote:'Scooter in Poznań is still being confirmed.',
 idea:'What do you want to show your followers?',ideaHint:'One sentence is enough',age:'Your age',adult:'18 or over',minor:'Under 18',parent:'Parent’s or guardian’s email',parentNote:'We ask them for consent before you join.',
 consent:'I agree that Urban Sports Foundation processes my data to run the programme.',privacyHead:'How we use your data',privacy:'Your data is controlled by Urban Sports Foundation (Fundacja Sportów Miejskich), Aleja Wojska Polskiego 9, 01-524 Warsaw, Poland. We use it only to run the programme and contact you about it. If you give us an Instagram creator or business account, we check its public follower count and recent posts through Instagram’s official service. We delete it by 31 December 2027, or sooner if you ask. If you join, we show your first name, profile link, discipline and stops on this site. You can see, correct or delete your data, withdraw your consent or complain to your data protection authority. Write to kontakt@fsm.org.pl.',
@@ -22,7 +22,7 @@ gFamily:['Swój profil na tej stronie, po pierwszej publikacji','Pakiet merchu E
 gFlow:['Darmowy start już po drugiej publikacji','Klip z Twoich przejazdów od naszej ekipy na każdym przystanku','Płatną promocję najlepszych rolek, od pierwszego dnia','Post powitalny na naszych kanałach','Wejściówkę do strefy riderów dla osoby towarzyszącej','Własny link dla widzów i nagrodę dla osoby, która zaprosi ich najwięcej'],
 oFamily:['5 publikacji przed swoim przystankiem, co najmniej tydzień od siebie','3 relacje z miejsca'],oFlow:['3 publikacje przed pierwszym przystankiem','2 rolki (collab) w miesiącu od dnia przyjęcia','3 relacje z miejsca','1 rolkę (collab) do 48 godzin po','Do 30 minut dla publiczności lub mediów'],
 headFamily:'Dołącz do Family',headFlow:'Zgłoś się do Flow',sendFamily:'Dołącz do EFS Family',sendFlow:'Zgłoś się do EFS Flow',sending:'Wysyłamy…',
-name:'Imię i nazwisko',email:'E-mail',country:'Kraj',discipline:'Dyscyplina',scooter:'Hulajnoga',profile:'Twoja nazwa na Instagramie lub TikToku',profileHint:'twojanazwa',followers:'Liczba obserwujących',views:'Wyświetlenia typowej rolki',stats:'Zrzut statystyk z 30 dni',hintFlow:'5000 lub więcej',hintViews:'10 000 lub więcej',
+name:'Imię i nazwisko',email:'E-mail',country:'Kraj',discipline:'Dyscyplina',scooter:'Hulajnoga',profile:'Twoja nazwa na Instagramie lub TikToku',noface:'Nie możemy odczytać tego konta. Sprawdź nazwę i wpisz liczbę obserwujących poniżej. Automatycznie działa to z kontem twórcy lub firmowym na Instagramie.',profileHint:'twojanazwa',followers:'Liczba obserwujących',views:'Wyświetlenia typowej rolki',stats:'Zrzut statystyk z 30 dni',hintFlow:'5000 lub więcej',hintViews:'10 000 lub więcej',
 stopsFamily:'Twoje przystanki',stopsFlow:'Twoje przystanki (co najmniej 2)',warsaw:'Warszawa',bremen:'Brema',bern:'Berno',d1:'21–23 maja',d2:'9–11 lipca',d3:'23–25 lipca',d4:'13–15 sierpnia',poznanNote:'Hulajnoga w Poznaniu nie jest jeszcze potwierdzona.',
 idea:'Co chcesz pokazać swoim widzom?',ideaHint:'Wystarczy jedno zdanie',age:'Twój wiek',adult:'18 lat lub więcej',minor:'Poniżej 18 lat',parent:'E-mail rodzica lub opiekuna',parentNote:'Zanim dołączysz, poprosimy go o zgodę.',
 consent:'Zgadzam się, aby Fundacja Sportów Miejskich przetwarzała moje dane w celu prowadzenia programu.',privacyHead:'Jak używamy Twoich danych',privacy:'Administratorem danych jest Fundacja Sportów Miejskich (Urban Sports Foundation), Aleja Wojska Polskiego 9, 01-524 Warszawa. Używamy ich tylko do prowadzenia programu i kontaktu w tej sprawie. Jeśli podasz na Instagramie konto twórcy lub firmowe, sprawdzamy przez oficjalną usługę Instagrama jego publiczną liczbę obserwujących i ostatnie publikacje. Usuwamy je do 31 grudnia 2027 albo wcześniej, jeśli o to poprosisz. Jeśli dołączysz, pokazujemy na tej stronie Twoje imię, link do profilu, dyscyplinę i przystanki. Możesz uzyskać dostęp do danych, poprawić je lub usunąć, wycofać zgodę oraz złożyć skargę do Prezesa UODO. Napisz na kontakt@fsm.org.pl.',
@@ -36,7 +36,7 @@ gFamily:['Dein Profil auf dieser Seite, nach deinem ersten Post','EFS-Merch-Pake
 gFlow:['Freier Start schon nach deinem zweiten Post','Einen Clip deiner Runs von unserer Crew bei jedem Stopp','Bezahlte Werbung für deine besten Reels, vom ersten Tag an','Einen Willkommenspost auf unseren Kanälen','Einen Pass für den Riderbereich für eine Begleitperson','Deinen eigenen Besucherlink, mit einem Preis für die meisten Besucher'],
 oFamily:['5 Posts vor deinem Stopp, mit mindestens einer Woche Abstand','3 Storys vom Event'],oFlow:['3 Posts vor deinem ersten Stopp','2 Collab-Reels im Monat ab dem Tag, an dem du dabei bist','3 Storys vom Event','1 Collab-Reel innerhalb von 48 Stunden danach','Bis zu 30 Minuten für Publikum oder Medien'],
 headFamily:'Komm in die Family',headFlow:'Für Flow bewerben',sendFamily:'Zur EFS Family',sendFlow:'Für EFS Flow bewerben',sending:'Wird gesendet…',
-name:'Vor- und Nachname',email:'E-Mail',country:'Land',discipline:'Disziplin',scooter:'Scooter',profile:'Dein Name auf Instagram oder TikTok',profileHint:'deinname',followers:'Follower',views:'Aufrufe eines typischen Reels',stats:'Screenshot der letzten 30 Tage',hintFlow:'5.000 oder mehr',hintViews:'10.000 oder mehr',
+name:'Vor- und Nachname',email:'E-Mail',country:'Land',discipline:'Disziplin',scooter:'Scooter',profile:'Dein Name auf Instagram oder TikTok',noface:'Wir können dieses Konto nicht lesen. Prüf den Namen und gib deine Follower unten ein. Automatisch klappt es mit Creator- und Business-Konten auf Instagram.',profileHint:'deinname',followers:'Follower',views:'Aufrufe eines typischen Reels',stats:'Screenshot der letzten 30 Tage',hintFlow:'5.000 oder mehr',hintViews:'10.000 oder mehr',
 stopsFamily:'Deine Stopps',stopsFlow:'Deine Stopps (mindestens 2)',warsaw:'Warschau',bremen:'Bremen',bern:'Bern',d1:'21.–23. Mai',d2:'9.–11. Juli',d3:'23.–25. Juli',d4:'13.–15. Aug.',poznanNote:'Scooter in Poznań ist noch nicht bestätigt.',
 idea:'Was willst du deinen Followern zeigen?',ideaHint:'Ein Satz reicht',age:'Dein Alter',adult:'18 oder älter',minor:'Unter 18',parent:'E-Mail eines Elternteils oder Vormunds',parentNote:'Wir bitten dort um Zustimmung, bevor du dabei bist.',
 consent:'Ich bin einverstanden, dass die Urban Sports Foundation meine Daten zur Durchführung des Programms verarbeitet.',privacyHead:'So nutzen wir deine Daten',privacy:'Verantwortlich ist die Urban Sports Foundation (Fundacja Sportów Miejskich), Aleja Wojska Polskiego 9, 01-524 Warschau, Polen. Wir nutzen deine Daten nur, um das Programm durchzuführen und dich dazu zu kontaktieren. Wenn du ein Creator- oder Business-Konto auf Instagram angibst, prüfen wir über den offiziellen Dienst von Instagram die öffentliche Followerzahl und die letzten Beiträge. Wir löschen sie bis zum 31. Dezember 2027 oder früher, wenn du es möchtest. Wenn du dabei bist, zeigen wir auf dieser Seite deinen Vornamen, deinen Profillink, deine Disziplin und deine Stopps. Du kannst deine Daten einsehen, berichtigen oder löschen lassen, deine Einwilligung widerrufen und dich bei deiner Datenschutzbehörde beschweren. Schreib an kontakt@fsm.org.pl.',
@@ -62,7 +62,7 @@ function paint(){
   $('applyhead').textContent=t['head'+L];$('stopsLabel').textContent=t['stops'+L];$('send').textContent=busy?t.sending:t['send'+L]
   form.followers.placeholder=t['hint'+L];form.views.placeholder=t.hintViews
   form.querySelectorAll('.flowonly').forEach(function(e){e.hidden=!flow})
-  form.followers.parentNode.style.gridColumn=flow?'':'1/-1'
+  form.followers.parentNode.style.gridColumn=flow?'':'1/-1';face()
   $('parent').hidden=form.age.value!=='minor'
   $('poznan').hidden=!(form.discipline.value==='scooter'&&form.querySelector('[value=poznan]').checked)
   if($('problem').dataset.key)$('problem').textContent=t[$('problem').dataset.key]
@@ -91,10 +91,25 @@ function seen(tidy){
   if(/[\/]/.test(f.profile.value))tidy=true;if(tidy){f.platform.value=a.app;f.profile.value=a.name}
   link.href=profile(a.name,a.app);link.textContent=link.href.replace('https://www.','').replace(/\/$/,'')
 }
-form.elements.profile.addEventListener('input',function(e){seen(e.inputType==='insertFromPaste')});form.elements.profile.addEventListener('blur',function(){seen(true)});form.elements.platform.addEventListener('change',function(){seen()})
+// Asks Instagram for the picture and follower count; then the rider doesn't type the number.
+var found=null,asked='',asking=null,wait=0
+function face(){
+  var t=T[lang],b=$('face');b.hidden=!found;form.elements.followers.parentNode.hidden=!!found;if(!found)return
+  var i=b.querySelector('img');i.hidden=!found.picture;if(found.picture)i.src='data:image/jpeg;base64,'+found.picture
+  b.querySelector('b').textContent='@'+found.name;b.querySelector('small').textContent=t.followers+': '+found.followers.toLocaleString(lang==='en'?'en-GB':lang)
+}
+function forget(){if(found)form.elements.followers.value='';found=null;$('noface').hidden=true;face()}
+function lookup(now){
+  var f=form.elements,link=profile(f.profile.value,f.platform.value),ask=/instagram/.test(link)?link:'';clearTimeout(wait)
+  if(ask===asked)return;forget();asked='';asking=null;if(!ask)return
+  var run=function(){asked=ask;var me=asking=fetch('/api/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'profile',profile:ask})}).then(function(r){return r.ok?r.json():{}},function(){return {}}).then(function(d){
+    if(asking!==me)return;asking=null;if(d.state==='ok'&&d.followers!=null){found=d;f.followers.value=String(d.followers);f.followers.closest('.f').classList.remove('bad')}else $('noface').hidden=d.state!=='none';face()})}
+  if(now)run();else wait=setTimeout(run,900)
+}
+form.elements.profile.addEventListener('input',function(e){seen(e.inputType==='insertFromPaste');lookup(e.inputType==='insertFromPaste')});form.elements.profile.addEventListener('blur',function(){seen(true);lookup(true)});form.elements.platform.addEventListener('change',function(){seen();lookup(true)})
 function shrink(file){return new Promise(function(ok,no){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){var s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);var d=c.toDataURL('image/jpeg',.8);if(d.length>9e5)d=c.toDataURL('image/jpeg',.5);d.length>9e5?no():ok(d.split(',')[1])};img.onerror=function(){URL.revokeObjectURL(url);no()};img.src=url})}
 form.onsubmit=async function(e){
-  e.preventDefault();if(busy)return;clear()
+  e.preventDefault();if(busy)return;clear();lookup(true);if(asking){busy=true;paint();await asking;busy=false;paint()}
   var f=form.elements,flow=level==='flow',v=function(n){return f[n].value.trim()},empty=null
   ;['name','email','country'].forEach(function(n){if(!v(n)){f[n].closest('.f').classList.add('bad');empty=empty||f[n]}})
   if(!f.discipline.value){var d=form.querySelector('[name=discipline]');d.closest('.f').classList.add('bad');empty=empty||d}
@@ -106,8 +121,9 @@ form.onsubmit=async function(e){
   var followers=num(v('followers')),views=flow?num(v('views')):null
   if(isNaN(followers))return problem('eFill',f.followers)
   if(flow&&isNaN(views))return problem('eFill',f.views)
-  if(!flow&&followers<1000)return problem('eFamily',f.followers)
-  if(flow&&followers<5000&&views<10000)return problem('eFlow',f.followers)
+  var count=found?f.profile:f.followers
+  if(!flow&&followers<1000)return problem('eFamily',count)
+  if(flow&&followers<5000&&views<10000)return problem('eFlow',found?f.profile:f.followers)
   if(flow&&!f.stats.files[0])return problem('eStats',f.stats)
   var stops=[].map.call(form.querySelectorAll('[name=stops]:checked'),function(x){return x.value}),first=form.querySelector('[name=stops]')
   if(!stops.length)return problem('eStops',first)
@@ -120,7 +136,7 @@ form.onsubmit=async function(e){
     var shot=null
     if(flow){try{shot=await shrink(f.stats.files[0])}catch(x){return problem('eImage',f.stats)}}
     var r=await fetch('/api/family',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level:level,language:lang,name:v('name'),email:v('email'),country:v('country'),discipline:f.discipline.value,size:f.size.value,profile:link,followers:followers,views:views,stops:stops,idea:flow?v('idea'):null,minor:minor,parent:minor?v('parent'):null,consent:true,stats:shot,website:f.website.value})})
-    if(r.status===429)return problem('eMany');if(!r.ok)return problem('eNet')
+    if(r.status===429)return problem('eMany');if(r.status===422){var no=await r.json().catch(function(){return {}});if(no.followers!=null&&(flow?no.followers<5000:no.followers<1000)){f.followers.value=String(no.followers);return problem(flow?'eFlow':'eFamily',count)}}if(!r.ok)return problem('eNet')
     form.hidden=true;$('done').hidden=false;$('done').focus()
   }catch(x){problem('eNet')}finally{busy=false;$('send').disabled=false;paint()}
 }

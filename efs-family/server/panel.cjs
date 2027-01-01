@@ -42,7 +42,13 @@ module.exports=async function panel(req,res){
     if(Number(req.headers['content-length']||0)>8192)return send(413)
     let d;try{d=req.body;if(Buffer.isBuffer(d))d=d.toString('utf8');if(typeof d==='string')d=JSON.parse(d)}catch{return send(400)}
     if(!d||typeof d!=='object')return send(400)
-    if(tooMany(req,['login','enter','peek','confirm','parent'].includes(d.action)?10:60))return send(429)
+    if(tooMany(req,['login','enter','peek','confirm','parent'].includes(d.action)?10:d.action==='profile'?20:60))return send(429)
+    // The sign-up form checks the account name before anyone is logged in: public data only, nothing is stored.
+    if(d.action==='profile'){
+      const name=ig.on()&&typeof d.profile==='string'&&d.profile.length<=300&&ig.user(d.profile);if(!name)return send(200,{state:'off'})
+      const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
+      return send(200,{state:'ok',name:a.user,followers:a.followers,picture:await ig.face(a.picture)})
+    }
     if(d.action==='login'){
       if(!mailOk(d.email))return send(422)
       const t=key(),to=d.email.trim().toLowerCase()
