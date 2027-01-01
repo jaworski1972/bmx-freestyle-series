@@ -1,0 +1,110 @@
+(function(){
+'use strict'
+var T={
+en:{title:'Join the EFS Family · European Freestyle Series 2027',eyebrow:'Riders 2027',lead:'Come and ride the 2027 tour, show it to your followers, and your entry fee is on us.',tabs:'Choose your level',minFamily:'1,000+ followers',minFlow:'5,000+ or 10k-view reels',
+pitchFamily:'You come, you ride and you show people you’re there. One stop is enough.',pitchFlow:'You make content people watch. We help it travel further. At least two stops.',
+getFamily:'You get',getFlow:'You get everything in Family, plus',doHead:'You do, per stop',
+gFamily:['Free entry. At your first stop you pay, then get it back','EFS merch pack','Photos of your runs','Your best content on our channels'],
+gFlow:['A clip of your runs from our crew at every stop','Paid promotion of your best reels, after your first completed stop','Your profile on this site and a welcome post','A riders’ area pass for one companion','Your own visitor link, with a prize for bringing the most people'],
+oFamily:['1 post or reel before, saying you’re riding','3 stories from the venue'],oFlow:['1 collab reel and 2 stories, 2–3 weeks before','3 stories from the venue','1 collab reel within 48 hours after','Up to 30 minutes with the crowd or media'],
+headFamily:'Apply for Family',headFlow:'Apply for Flow',sendFamily:'Join the EFS Family',sendFlow:'Apply for EFS Flow',sending:'Sending…',
+name:'Full name',email:'Email',country:'Country',discipline:'Discipline',scooter:'Scooter',profile:'Instagram or TikTok profile',profileHint:'Link to your public account',followers:'Followers',views:'Views on a typical reel',stats:'Screenshot of your last 30 days',hintFamily:'1,000 or more',hintFlow:'5,000 or more',hintViews:'10,000 or more',
+stopsFamily:'Your stops',stopsFlow:'Your stops (at least 2)',warsaw:'Warsaw',bremen:'Bremen',bern:'Bern',d1:'21–23 May',d2:'9–11 Jul',d3:'23–25 Jul',d4:'13–15 Aug',poznanNote:'Scooter in Poznań is still being confirmed.',
+idea:'What do you want to show your followers?',ideaHint:'One sentence is enough',age:'Your age',adult:'18 or over',minor:'Under 18',parent:'Parent’s or guardian’s email',parentNote:'We contact them before we accept your application.',
+consent:'I agree that Urban Sports Foundation processes my data to handle this application.',privacyHead:'How we use your data',privacy:'Your data is controlled by Urban Sports Foundation (Fundacja Sportów Miejskich), Aleja Wojska Polskiego 9, 01-524 Warsaw, Poland. We use it only to assess your application and contact you about it. We delete it by 31 December 2027, or sooner if you ask. You can see, correct or delete your data, withdraw your consent or complain to your data protection authority. Write to kontakt@fsm.org.pl.',
+doneHead:'You’re on the list.',doneText:'We’ve got your application. We read every one and we’ll write back to you by email.',again:'Send another application',
+firstHead:'Your first stop',s1:'Register for the contest and pay the entry fee.',s2:'Post what’s in your package before the stop.',s3:'Pick up your merch pack on site.',s4:'Send us your links within 10 days after the stop.',s5:'Get your entry fee back within 14 days.',after:'From your next stop on, you pay no entry fee at all. Reach the Flow minimum after one completed stop and you can move up. EFS Ambassadors are invited by the series.',home:'Home',
+eFill:'Please fill in the marked fields.',eEmail:'Check the email address.',eProfile:'Add a link to your Instagram or TikTok profile.',eFamily:'Family starts at 1,000 followers. You can still compete through regular registration.',eFlow:'Flow starts at 5,000 followers or 10,000 views on a typical reel. Try Family instead.',eStops:'Choose at least one stop.',eStops2:'Flow means at least two stops.',eStats:'Add a screenshot of your stats.',eImage:'We can’t read that image. Try a JPG or PNG screenshot.',eConsent:'We need your consent to handle the application.',eParent:'Add a parent’s or guardian’s email, different from yours.',eNet:'That didn’t go through. Please try again in a moment.',eMany:'Too many attempts. Please try again in a minute.'},
+pl:{title:'Dołącz do EFS Family · European Freestyle Series 2027',eyebrow:'Riderzy 2027',lead:'Przyjedź na zawody w 2027, pokaż je swoim widzom, a wpisowe bierzemy na siebie.',tabs:'Wybierz poziom',minFamily:'od 1000 obserwujących',minFlow:'od 5000 lub rolki od 10 tys.',
+pitchFamily:'Przyjeżdżasz, startujesz i pokazujesz, że tam jesteś. Wystarczy jeden przystanek.',pitchFlow:'Tworzysz content, który ludzie oglądają. Pomagamy mu dotrzeć dalej. Co najmniej dwa przystanki.',
+getFamily:'Dostajesz',getFlow:'Dostajesz wszystko z Family, a do tego',doHead:'Robisz na każdym przystanku',
+gFamily:['Start bez wpisowego. Na pierwszym przystanku płacisz i dostajesz zwrot','Pakiet merchu EFS','Zdjęcia ze swoich przejazdów','Twoje najlepsze materiały na naszych kanałach'],
+gFlow:['Klip z Twoich przejazdów od naszej ekipy na każdym przystanku','Płatną promocję najlepszych rolek, po pierwszym zrealizowanym przystanku','Swój profil na tej stronie i post powitalny','Wejściówkę do strefy riderów dla osoby towarzyszącej','Własny link dla widzów i nagrodę dla osoby, która zaprosi ich najwięcej'],
+oFamily:['1 post lub rolkę przed, z informacją, że startujesz','3 relacje z miejsca'],oFlow:['1 rolkę (collab) i 2 relacje na 2–3 tygodnie przed','3 relacje z miejsca','1 rolkę (collab) do 48 godzin po','Do 30 minut dla publiczności lub mediów'],
+headFamily:'Zgłoś się do Family',headFlow:'Zgłoś się do Flow',sendFamily:'Dołącz do EFS Family',sendFlow:'Zgłoś się do EFS Flow',sending:'Wysyłamy…',
+name:'Imię i nazwisko',email:'E-mail',country:'Kraj',discipline:'Dyscyplina',scooter:'Hulajnoga',profile:'Profil na Instagramie lub TikToku',profileHint:'Link do publicznego konta',followers:'Liczba obserwujących',views:'Wyświetlenia typowej rolki',stats:'Zrzut statystyk z 30 dni',hintFamily:'1000 lub więcej',hintFlow:'5000 lub więcej',hintViews:'10 000 lub więcej',
+stopsFamily:'Twoje przystanki',stopsFlow:'Twoje przystanki (co najmniej 2)',warsaw:'Warszawa',bremen:'Brema',bern:'Berno',d1:'21–23 maja',d2:'9–11 lipca',d3:'23–25 lipca',d4:'13–15 sierpnia',poznanNote:'Hulajnoga w Poznaniu nie jest jeszcze potwierdzona.',
+idea:'Co chcesz pokazać swoim widzom?',ideaHint:'Wystarczy jedno zdanie',age:'Twój wiek',adult:'18 lat lub więcej',minor:'Poniżej 18 lat',parent:'E-mail rodzica lub opiekuna',parentNote:'Skontaktujemy się z nim, zanim przyjmiemy zgłoszenie.',
+consent:'Zgadzam się, aby Fundacja Sportów Miejskich przetwarzała moje dane w celu obsługi zgłoszenia.',privacyHead:'Jak używamy Twoich danych',privacy:'Administratorem danych jest Fundacja Sportów Miejskich (Urban Sports Foundation), Aleja Wojska Polskiego 9, 01-524 Warszawa. Używamy ich tylko do oceny zgłoszenia i kontaktu w tej sprawie. Usuwamy je do 31 grudnia 2027 albo wcześniej, jeśli o to poprosisz. Możesz uzyskać dostęp do danych, poprawić je lub usunąć, wycofać zgodę oraz złożyć skargę do Prezesa UODO. Napisz na kontakt@fsm.org.pl.',
+doneHead:'Mamy Twoje zgłoszenie.',doneText:'Czytamy każde i odpiszemy Ci na podany adres e-mail.',again:'Wyślij kolejne zgłoszenie',
+firstHead:'Twój pierwszy przystanek',s1:'Zapisz się na zawody i wpłać wpisowe.',s2:'Przed przystankiem opublikuj materiały ze swojego pakietu.',s3:'Odbierz pakiet merchu na miejscu.',s4:'Wyślij nam linki w ciągu 10 dni po przystanku.',s5:'Odbierz zwrot wpisowego w ciągu 14 dni.',after:'Na kolejnych przystankach startujesz już bez wpisowego. Po jednym zrealizowanym przystanku i osiągnięciu progu Flow możesz wejść wyżej. EFS Ambassador jest tylko na zaproszenie.',home:'Strona główna',
+eFill:'Uzupełnij zaznaczone pola.',eEmail:'Sprawdź adres e-mail.',eProfile:'Podaj link do profilu na Instagramie lub TikToku.',eFamily:'Family zaczyna się od 1000 obserwujących. Nadal możesz wystartować przez zwykłą rejestrację.',eFlow:'Flow zaczyna się od 5000 obserwujących albo 10 000 wyświetleń typowej rolki. Spróbuj Family.',eStops:'Wybierz co najmniej jeden przystanek.',eStops2:'Flow to co najmniej dwa przystanki.',eStats:'Dodaj zrzut ekranu ze statystykami.',eImage:'Nie możemy odczytać tego obrazu. Spróbuj zrzutu w JPG lub PNG.',eConsent:'Potrzebujemy Twojej zgody, żeby zająć się zgłoszeniem.',eParent:'Podaj e-mail rodzica lub opiekuna, inny niż Twój.',eNet:'Nie udało się wysłać. Spróbuj ponownie za chwilę.',eMany:'Za dużo prób. Spróbuj ponownie za minutę.'},
+de:{title:'Werde Teil der EFS Family · European Freestyle Series 2027',eyebrow:'Rider 2027',lead:'Fahr 2027 bei der Tour mit, zeig sie deinen Followern, und wir übernehmen dein Startgeld.',tabs:'Wähle dein Level',minFamily:'ab 1.000 Followern',minFlow:'ab 5.000 oder Reels ab 10.000',
+pitchFamily:'Du kommst, du fährst und du zeigst, dass du dabei bist. Ein Stopp reicht.',pitchFlow:'Du machst Content, den Leute sehen wollen. Wir bringen ihn weiter. Mindestens zwei Stopps.',
+getFamily:'Du bekommst',getFlow:'Du bekommst alles aus Family und dazu',doHead:'Du machst pro Stopp',
+gFamily:['Freier Start. Beim ersten Stopp zahlst du und bekommst es zurück','EFS-Merch-Paket','Fotos von deinen Runs','Deine besten Inhalte auf unseren Kanälen'],
+gFlow:['Einen Clip deiner Runs von unserer Crew bei jedem Stopp','Bezahlte Werbung für deine besten Reels, nach deinem ersten abgeschlossenen Stopp','Dein Profil auf dieser Seite und einen Willkommenspost','Einen Pass für den Riderbereich für eine Begleitperson','Deinen eigenen Besucherlink, mit einem Preis für die meisten Besucher'],
+oFamily:['1 Post oder Reel vorher, dass du startest','3 Storys vom Event'],oFlow:['1 Collab-Reel und 2 Storys, 2–3 Wochen vorher','3 Storys vom Event','1 Collab-Reel innerhalb von 48 Stunden danach','Bis zu 30 Minuten für Publikum oder Medien'],
+headFamily:'Für Family bewerben',headFlow:'Für Flow bewerben',sendFamily:'Zur EFS Family',sendFlow:'Für EFS Flow bewerben',sending:'Wird gesendet…',
+name:'Vor- und Nachname',email:'E-Mail',country:'Land',discipline:'Disziplin',scooter:'Scooter',profile:'Instagram- oder TikTok-Profil',profileHint:'Link zu deinem öffentlichen Konto',followers:'Follower',views:'Aufrufe eines typischen Reels',stats:'Screenshot der letzten 30 Tage',hintFamily:'1.000 oder mehr',hintFlow:'5.000 oder mehr',hintViews:'10.000 oder mehr',
+stopsFamily:'Deine Stopps',stopsFlow:'Deine Stopps (mindestens 2)',warsaw:'Warschau',bremen:'Bremen',bern:'Bern',d1:'21.–23. Mai',d2:'9.–11. Juli',d3:'23.–25. Juli',d4:'13.–15. Aug.',poznanNote:'Scooter in Poznań ist noch nicht bestätigt.',
+idea:'Was willst du deinen Followern zeigen?',ideaHint:'Ein Satz reicht',age:'Dein Alter',adult:'18 oder älter',minor:'Unter 18',parent:'E-Mail eines Elternteils oder Vormunds',parentNote:'Wir melden uns dort, bevor wir deine Bewerbung annehmen.',
+consent:'Ich bin einverstanden, dass die Urban Sports Foundation meine Daten zur Bearbeitung der Bewerbung verarbeitet.',privacyHead:'So nutzen wir deine Daten',privacy:'Verantwortlich ist die Urban Sports Foundation (Fundacja Sportów Miejskich), Aleja Wojska Polskiego 9, 01-524 Warschau, Polen. Wir nutzen deine Daten nur, um deine Bewerbung zu prüfen und dich dazu zu kontaktieren. Wir löschen sie bis zum 31. Dezember 2027 oder früher, wenn du es möchtest. Du kannst deine Daten einsehen, berichtigen oder löschen lassen, deine Einwilligung widerrufen und dich bei deiner Datenschutzbehörde beschweren. Schreib an kontakt@fsm.org.pl.',
+doneHead:'Du stehst auf der Liste.',doneText:'Deine Bewerbung ist da. Wir lesen jede und antworten dir per E-Mail.',again:'Weitere Bewerbung senden',
+firstHead:'Dein erster Stopp',s1:'Melde dich zum Contest an und zahle das Startgeld.',s2:'Poste vor dem Stopp die Inhalte aus deinem Paket.',s3:'Hol dir dein Merch-Paket vor Ort ab.',s4:'Schick uns deine Links innerhalb von 10 Tagen nach dem Stopp.',s5:'Du bekommst dein Startgeld innerhalb von 14 Tagen zurück.',after:'Ab dem nächsten Stopp zahlst du kein Startgeld mehr. Wenn du nach einem abgeschlossenen Stopp das Flow-Minimum erreichst, kannst du aufsteigen. EFS Ambassadors werden von der Serie eingeladen.',home:'Startseite',
+eFill:'Bitte fülle die markierten Felder aus.',eEmail:'Prüfe die E-Mail-Adresse.',eProfile:'Gib einen Link zu deinem Instagram- oder TikTok-Profil an.',eFamily:'Family beginnt bei 1.000 Followern. Du kannst trotzdem über die normale Anmeldung starten.',eFlow:'Flow beginnt bei 5.000 Followern oder 10.000 Aufrufen pro Reel. Versuch es mit Family.',eStops:'Wähle mindestens einen Stopp.',eStops2:'Flow heißt mindestens zwei Stopps.',eStats:'Füge einen Screenshot deiner Statistik hinzu.',eImage:'Wir können das Bild nicht lesen. Versuch einen Screenshot als JPG oder PNG.',eConsent:'Wir brauchen deine Einwilligung, um die Bewerbung zu bearbeiten.',eParent:'Gib die E-Mail eines Elternteils oder Vormunds an, nicht deine eigene.',eNet:'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',eMany:'Zu viele Versuche. Bitte versuch es in einer Minute noch einmal.'}}
+var $=function(id){return document.getElementById(id)},form=$('form'),q=new URLSearchParams(location.search)
+var lang=q.get('lang')||(navigator.language||'en').slice(0,2);if(!T[lang])lang='en'
+var level=q.get('level')==='flow'||location.hash==='#flow'?'flow':'family',busy=false
+function fill(el,items){el.replaceChildren.apply(el,items.map(function(x){var li=document.createElement('li');li.textContent=x;return li}))}
+function problem(key,el){var p=$('problem');p.hidden=!key;p.textContent=key?T[lang][key]:'';p.dataset.key=key||'';if(el){var box=el.closest('.f,.agree');if(box)box.classList.add('bad');el.focus()}}
+function clear(){form.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')});problem('')}
+function paint(){
+  var t=T[lang],L=level==='flow'?'Flow':'Family',flow=level==='flow'
+  document.documentElement.lang=lang;document.title=t.title;$('langcode').textContent=lang.toUpperCase();$('lang').value=lang
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]})
+  document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=t[e.dataset.p]})
+  document.querySelector('.tabs').setAttribute('aria-label',t.tabs)
+  ;['family','flow'].forEach(function(k){var b=$('tab-'+k),on=k===level;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})
+  $('panel').setAttribute('aria-labelledby','tab-'+level)
+  $('pitch').textContent=t['pitch'+L];$('getHead').textContent=t['get'+L];fill($('getList'),t['g'+L]);fill($('doList'),t['o'+L])
+  $('applyhead').textContent=t['head'+L];$('stopsLabel').textContent=t['stops'+L];$('send').textContent=busy?t.sending:t['send'+L]
+  form.followers.placeholder=t['hint'+L];form.views.placeholder=t.hintViews
+  form.querySelectorAll('.flowonly').forEach(function(e){e.hidden=!flow})
+  $('parent').hidden=form.age.value!=='minor'
+  $('poznan').hidden=!(form.discipline.value==='scooter'&&form.querySelector('[value=poznan]').checked)
+  if($('problem').dataset.key)$('problem').textContent=t[$('problem').dataset.key]
+}
+function setLevel(k,focus){if(busy)return;level=k;clear();$('done').hidden=true;form.hidden=false;paint();if(focus)$('tab-'+k).focus()}
+;['family','flow'].forEach(function(k){$('tab-'+k).onclick=function(){setLevel(k)};$('tab-'+k).onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setLevel(level==='flow'?'family':'flow',true)}}})
+$('lang').onchange=function(){lang=this.value;var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);paint()}
+form.addEventListener('change',paint)
+form.addEventListener('input',function(e){var b=e.target.closest('.bad');if(b)b.classList.remove('bad')})
+$('again').onclick=function(){form.reset();$('done').hidden=true;form.hidden=false;paint();form.elements.name.focus()}
+function num(v){v=v.trim().toLowerCase();var m=v.match(/^(\d+(?:[.,]\d+)?)\s*(k|tys\.?|tsd\.?|m)$/);if(m)return Math.round(parseFloat(m[1].replace(',','.'))*(m[2]==='m'?1e6:1e3));v=v.replace(/[\s.,\u00a0']/g,'');return /^\d+$/.test(v)?+v:NaN}
+function mail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
+function profile(v){v=v.trim();if(/^@?[\w.]{2,30}$/.test(v)&&!/\.(com|net)$/i.test(v))return 'https://www.instagram.com/'+v.replace('@','')+'/';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);return /(^|\.)(instagram|tiktok)\.com$/i.test(u.hostname)&&u.pathname.length>1?'https://'+u.hostname+u.pathname:''}catch(e){return ''}}
+function shrink(file){return new Promise(function(ok,no){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){var s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);var d=c.toDataURL('image/jpeg',.8);if(d.length>9e5)d=c.toDataURL('image/jpeg',.5);d.length>9e5?no():ok(d.split(',')[1])};img.onerror=function(){URL.revokeObjectURL(url);no()};img.src=url})}
+form.onsubmit=async function(e){
+  e.preventDefault();if(busy)return;clear()
+  var f=form.elements,flow=level==='flow',v=function(n){return f[n].value.trim()},empty=null
+  ;['name','email','country'].forEach(function(n){if(!v(n)){f[n].closest('.f').classList.add('bad');empty=empty||f[n]}})
+  if(!f.discipline.value){var d=form.querySelector('[name=discipline]');d.closest('.f').classList.add('bad');empty=empty||d}
+  ;['profile','followers'].concat(flow?['views']:[],['idea']).forEach(function(n){if(!v(n)){f[n].closest('.f').classList.add('bad');empty=empty||f[n]}})
+  if(!f.age.value){var a=form.querySelector('[name=age]');a.closest('.f').classList.add('bad');empty=empty||a}
+  if(empty)return problem('eFill',empty)
+  if(!mail(v('email')))return problem('eEmail',f.email)
+  var link=profile(v('profile'));if(!link)return problem('eProfile',f.profile)
+  var followers=num(v('followers')),views=flow?num(v('views')):null
+  if(isNaN(followers))return problem('eFill',f.followers)
+  if(flow&&isNaN(views))return problem('eFill',f.views)
+  if(!flow&&followers<1000)return problem('eFamily',f.followers)
+  if(flow&&followers<5000&&views<10000)return problem('eFlow',f.followers)
+  if(flow&&!f.stats.files[0])return problem('eStats',f.stats)
+  var stops=[].map.call(form.querySelectorAll('[name=stops]:checked'),function(x){return x.value}),first=form.querySelector('[name=stops]')
+  if(!stops.length)return problem('eStops',first)
+  if(flow&&stops.length<2)return problem('eStops2',first)
+  var minor=f.age.value==='minor'
+  if(minor&&(!mail(v('parent'))||v('parent').toLowerCase()===v('email').toLowerCase()))return problem('eParent',f.parent)
+  if(!f.consent.checked)return problem('eConsent',f.consent)
+  busy=true;$('send').disabled=true;paint()
+  try{
+    var shot=null
+    if(flow){try{shot=await shrink(f.stats.files[0])}catch(x){return problem('eImage',f.stats)}}
+    var r=await fetch('/api/family',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level:level,language:lang,name:v('name'),email:v('email'),country:v('country'),discipline:f.discipline.value,profile:link,followers:followers,views:views,stops:stops,idea:v('idea'),minor:minor,parent:minor?v('parent'):null,consent:true,stats:shot,website:f.website.value})})
+    if(r.status===429)return problem('eMany');if(!r.ok)return problem('eNet')
+    form.reset();form.hidden=true;$('done').hidden=false;$('done').focus()
+  }catch(x){problem('eNet')}finally{busy=false;$('send').disabled=false;paint()}
+}
+paint()
+})()
