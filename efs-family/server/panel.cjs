@@ -23,7 +23,8 @@ async function rpc(p,name='efs_family_panel_2027'){
   if(!r.ok)throw Error('database '+r.status)
   return r.json()
 }
-const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,discipline:d.member.discipline,country:d.member.country,language:d.member.language,insta:ig.on()&&!!ig.user(d.member.profile),track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
+const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,discipline:d.member.discipline,country:d.member.country,language:d.member.language,insta:ig.on()&&ig.user(d.member.profile)||false,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
+const latest=(posts,used=new Set())=>posts.filter(p=>!used.has(ig.code(p.url))&&Date.now()-Date.parse(p.at)<30*864e5).slice(0,5).map(p=>({url:p.url,caption:p.caption.slice(0,90),at:p.at,reel:p.reel}))
 const origin='https://freestyleseries.com'
 const later=p=>waitUntil(Promise.resolve(p).catch(e=>console.error('EFS panel mail',e.message)))
 module.exports=async function panel(req,res){
@@ -47,6 +48,7 @@ module.exports=async function panel(req,res){
     if(d.action==='profile'){
       const name=ig.on()&&typeof d.profile==='string'&&d.profile.length<=300&&ig.user(d.profile);if(!name)return send(200,{state:'off'})
       const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
+      if(d.posts===true)return send(200,{state:'ok',name:a.user,posts:latest(a.posts)})
       return send(200,{state:'ok',name:a.user,followers:a.followers,picture:await ig.face(a.picture)})
     }
     if(d.action==='login'){
@@ -96,7 +98,7 @@ module.exports=async function panel(req,res){
         const name=ig.on()&&ig.user(me.member.profile);if(!name)return send(200,{state:'none'})
         const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
         const used=new Set(me.posts.map(p=>ig.code(p.url)))
-        return send(200,{state:'ok',posts:a.posts.filter(p=>!used.has(ig.code(p.url))&&Date.now()-Date.parse(p.at)<30*864e5).slice(0,5).map(p=>({url:p.url,caption:p.caption.slice(0,90),at:p.at,reel:p.reel}))})
+        return send(200,{state:'ok',posts:latest(a.posts,used)})
       }
       if(d.action!=='save')return send(400)
       const url=link(d.url),t=track(me.member,me.posts)
