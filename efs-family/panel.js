@@ -131,7 +131,7 @@ function admin(){
   return out
 }
 // The admin walks through the rider's panel with made-up data. Nothing is sent or saved.
-var demoSet={stage:'1',stop:'warsaw',level:'family',lang:'pl'},guest=q.has('try')
+var stay=false,demoSet={stage:'1',stop:'warsaw',level:'family',lang:'pl'},guest=q.has('try')
 var D={en:{note:'Test version. Nothing is saved.',lab:['Stage','City','Level','Language'],st:['Just signed up','Post 1','Post 2','Post 3','Post 4','Post 5','Stories from the contest','7-day wait','Checking','Needs a change','Finished']},
 pl:{note:'Wersja testowa. Nic się nie zapisuje.',lab:['Etap','Miasto','Poziom','Język'],st:['Zaraz po zgłoszeniu','Publikacja 1','Publikacja 2','Publikacja 3','Publikacja 4','Publikacja 5','Relacje z zawodów','Czeka 7 dni','Sprawdzamy','Do poprawy','Koniec']},
 de:{note:'Testversion. Nichts wird gespeichert.',lab:['Phase','Stadt','Level','Sprache'],st:['Gerade angemeldet','Post 1','Post 2','Post 3','Post 4','Post 5','Storys vom Contest','7 Tage Pause','In Prüfung','Bitte ändern','Fertig']}}
@@ -144,12 +144,12 @@ function demoData(){
   return {name:'Alex Nowak',level:q.level,approved:q.stage!=='new',size:'L',discipline:'bmx',country:'Polska',language:q.lang,posts:posts,track:{stop:q.stop,start:start,plan:plan,step:step,state:state,done:plan.map(has),count:gone.length,from:state==='wait'?new Date(Date.now()+4*864e5).toISOString():null,until:new Date(Date.parse(start)+(step===6?12:-14)*864e5).toISOString(),fix:q.stage==='fix',note:q.stage==='fix'?'Zaproś @freestyleseriescom jako współautora.':null,entry:has(flow?2:5)?'FAMILY-4K7Q2A':null,merch:has(3),month:1}}
 }
 function demo(){
-  var spot=h('div'),pick=function(name,key,items){var x=h('select',{'aria-label':name,onchange:function(){demoSet[key]=x.value;if(guest&&key==='lang')return draw();start(true)}},items.map(function(v){return h('option',{value:v[0],selected:v[0]===demoSet[key]},v[1])}));return x}
+  var spot=h('div'),pick=function(name,key,items){var x=h('select',{'aria-label':name,onchange:function(){demoSet[key]=x.value;start(false)}},items.map(function(v){return h('option',{value:v[0],selected:v[0]===demoSet[key]},v[1])}));return x}
   function start(reset){var d=demoData();if(demoSet.stage==='new'){d.track.step=1;d.posts=[];d.track.done=d.track.done.map(function(){return false})}show(d,reset)}
-  function show(d,reset){document.documentElement.lang=demoSet.lang;EFSRider.mount(spot,{data:d,lang:demoSet.lang,reset:reset,save:async function(url,extra){if(!/(instagram|tiktok)\.com\/.{3,}/i.test(url))return {error:T[demoSet.lang].eLink};var n=JSON.parse(JSON.stringify(d));if(extra){n.posts.push({step:0,stop:null,url:url,status:'checking',added:new Date().toISOString()});n.track.month++}else{n.posts=n.posts.filter(function(p){return !(p.step===n.track.step&&p.status!=='counts')});n.posts.push({step:n.track.step,stop:n.track.step===6?n.track.stop:null,url:url,status:'checking',added:new Date().toISOString()});n.track.state='checking';n.track.fix=false}d=n;return {data:n}}})}
+  function show(d,reset){document.documentElement.lang=demoSet.lang;EFSRider.mount(spot,{data:d,lang:demoSet.lang,reset:reset,setLang:function(l){demoSet.lang=l;if(guest){stay=true;return draw()}show(d)},save:async function(url,extra){if(!/(instagram|tiktok)\.com\/.{3,}/i.test(url))return {error:T[demoSet.lang].eLink};var n=JSON.parse(JSON.stringify(d));if(extra){n.posts.push({step:0,stop:null,url:url,status:'checking',added:new Date().toISOString()});n.track.month++}else{n.posts=n.posts.filter(function(p){return !(p.step===n.track.step&&p.status!=='counts')});n.posts.push({step:n.track.step,stop:n.track.step===6?n.track.stop:null,url:url,status:'checking',added:new Date().toISOString()});n.track.state='checking';n.track.fix=false}d=n;return {data:n}}})}
   var w=D[guest?demoSet.lang:'pl'],cl=guest?demoSet.lang:'pl'
-  var bar=h('div',{class:'demo'},h('div',{},guest?h('strong',{},w.note):h('button',{type:'button',onclick:function(){EFSRider.leave();mode='admin';draw()}},'Wyjdź z próby'),pick(w.lab[0],'stage',['new','1','2','3','4','5','6','wait','check','fix','end'].map(function(x,i){return [x,w.st[i]]})),pick(w.lab[1],'stop',['warsaw','bremen','poznan','bern'].map(function(x){return [x,city[x][cl]]})),pick(w.lab[2],'level',[['family','Family'],['flow','Flow']]),pick(w.lab[3],'lang',[['pl','Polski'],['en','English'],['de','Deutsch']])))
-  setTimeout(function(){start(true)},0);return h('div',{},bar,spot)
+  var bar=h('div',{class:'demo'},h('div',{},guest?h('strong',{},w.note):h('button',{type:'button',onclick:function(){EFSRider.leave();mode='admin';draw()}},'Wyjdź z próby'),pick(w.lab[0],'stage',['new','1','2','3','4','5','6','wait','check','fix','end'].map(function(x,i){return [x,w.st[i]]})),pick(w.lab[1],'stop',['warsaw','bremen','poznan','bern'].map(function(x){return [x,city[x][cl]]})),pick(w.lab[2],'level',[['family','Family'],['flow','Flow']])))
+  var fresh=!stay;stay=false;setTimeout(function(){start(fresh)},0);return h('div',{},bar,spot)
 }
 function draw(){
   var inside=mode==='rider'||mode==='admin'||mode==='demo'
