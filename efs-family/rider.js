@@ -6,21 +6,21 @@ var T={
 en:{post:'Post {n} of {m}',t:['I’m in','Road to {e}','Trick time','My setup','See you in {e}','Live from {e}'],why:['Show that you’re riding {c}.','Show your training before the contest.','Show a trick you’re working on or one you’ve just landed.','Show what you ride.','Invite people to {c}.','Post 3 stories from the contest.'],until:'Add it by {d}.',start:'Start with a photo',startT:'We’ll put the EFS graphic on it. The photo stays on your phone.',pick:'Choose a photo',reel:'I’d rather post a reel',bad:'We can’t read that photo. Try a JPG or PNG.',
 wait:'You can add your next post from {d}. Prepare the graphic now if you like.',chk:'Checking',chkT:'We’re looking at your post “{t}”. You’ll get an email when it counts.',next:'You can add the next one from {d}.',change:'Change the link',fix:'Please change this:',again:'Add the link again',prof:'We’re checking your profile. Get your first post ready; rewards unlock once you’re accepted.',
 unlock:'You’ll unlock',after:'{r}, after post {n}',all:'All rewards',code:'Your free entry code',copy:'Copy',copied:'Copied',month:'This month: {m} of 2 reels',more:'Add a reel',
-other:'Another photo',feed:'Post',story:'Story',own:'Customise',save:'Save',cancel:'Cancel',ok:'Done',tabs:['Stickers','Name','Style'],hint:'Tap a sticker to add it. Drag it with one finger, resize and turn it with two.',remove:'Remove',full:'Six is the limit. Remove one to add another.',color:'Colour',nick:'Your name or nickname',line:'Rider number or team (optional)',show:'Show my name',canvas:'Your graphic. In Customise, arrow keys move the selected element, plus and minus resize it, R turns it.',style:'Style {n}',head:'Headline',dice:'Surprise me',
+other:'Another photo',feed:'Post',story:'Story',save:'Save',tabs:['Style','Headline','Stickers','Name'],photo:'Photo',hint:'Drag with one finger, resize and turn with two.',remove:'Remove',full:'Six is the limit. Remove one first.',color:'Colour',nick:'Name',line:'Number or team',show:'Show',canvas:'Your graphic. Arrow keys move the selected element, plus and minus resize it, R turns it.',style:'Style {n}',head:'Headline',dice:'Surprise me',
 pub:'Now publish it',reelH:'Post a reel',vid:'Save the graphic for your video',cap:'Caption',tips:['Invite <b>@freestyleseriescom</b> as a collaborator','Turn on the paid partnership label'],stips:['Tag <b>@freestyleseriescom</b> in every story','Copy the link to one of them'],ig:'Open Instagram',link:'Link to your post',linkS:'Link to one of your stories',paste:'Paste',add:'Add my post',later:'You can add the link from {d}.',back:'Back',
 rew:'Your rewards',r:['Profile on the series website','Merch pack','Free entry','Your place at the next stop'],on:'Unlocked',off:'After post {n}',at:['You’re on freestyleseries.com/family','Pick it up at the riders’ desk. Size: {z}','Your code: {k}'],hist:'Your posts',none:'Nothing here yet.',st:{counts:'Counts',checking:'Checking',fix:'Needs a change'},extra:'Extra reel',end:'You’re all set',endT:'There’s nothing to post right now. We’ll email you when that changes.',
 in:{warsaw:'Warsaw',bremen:'Bremen',poznan:'Poznań',bern:'Bern'},caps:['I’m in! Riding the European Freestyle Series in {i}, {w}.','Road to {i}. Getting ready for the European Freestyle Series, {w}.','Trick time. Working on this one for the European Freestyle Series in {i}.','My setup for the European Freestyle Series in {i}, {w}.','See you in {i}, {w}! Everything about the contest: freestyleseries.com']},
 pl:{post:'Publikacja {n} z {m}',t:['I’m in','Road to {e}','Trick time','My setup','See you in {e}','Live from {e}'],why:['Pokaż, że startujesz. Twój przystanek: {c}.','Pokaż, jak trenujesz przed zawodami.','Pokaż trik, nad którym pracujesz albo który właśnie Ci wyszedł.','Pokaż, na czym jeździsz.','Zaproś ludzi na zawody. Twój przystanek: {c}.','Wrzuć 3 relacje z zawodów.'],until:'Dodaj najpóźniej {d}.',start:'Zacznij od zdjęcia',startT:'Dodamy do niego grafikę EFS. Zdjęcie zostaje w Twoim telefonie.',pick:'Wybierz zdjęcie',reel:'Wolę wrzucić rolkę',bad:'Nie możemy odczytać tego zdjęcia. Spróbuj JPG lub PNG.',
 wait:'Następną publikację dodasz od {d}. Grafikę możesz przygotować już teraz.',chk:'Sprawdzamy',chkT:'Patrzymy na Twoją publikację „{t}”. Dostaniesz maila, gdy ją zaliczymy.',next:'Następną dodasz od {d}.',change:'Zmień link',fix:'Popraw to:',again:'Dodaj link ponownie',prof:'Sprawdzamy Twój profil. Pierwszą publikację możesz przygotować już teraz, a nagrody odblokujesz po przyjęciu.',
 unlock:'Odblokujesz',after:'{r}, po publikacji {n}',all:'Wszystkie nagrody',code:'Twój kod na darmowy start',copy:'Kopiuj',copied:'Skopiowane',month:'W tym miesiącu: {m} z 2 rolek',more:'Dodaj rolkę',
-other:'Inne zdjęcie',feed:'Post',story:'Relacja',own:'Personalizuj',save:'Zapisz',cancel:'Anuluj',ok:'Gotowe',tabs:['Naklejki','Ksywka','Styl'],hint:'Dotknij naklejki, żeby ją dodać. Przesuwaj jednym palcem, a dwoma powiększaj i obracaj.',remove:'Usuń',full:'Więcej niż sześć się nie zmieści. Usuń jedną, żeby dodać nową.',color:'Kolor',nick:'Imię lub ksywka',line:'Numer startowy albo team (opcjonalnie)',show:'Pokaż moją ksywkę',canvas:'Twoja grafika. W trybie Personalizuj strzałki przesuwają wybrany element, plus i minus zmieniają wielkość, R obraca.',style:'Styl {n}',head:'Hasło',dice:'Losuj',
+other:'Inne zdjęcie',feed:'Post',story:'Relacja',save:'Zapisz',tabs:['Styl','Hasło','Naklejki','Ksywka'],photo:'Zdjęcie',hint:'Przesuwaj jednym palcem, powiększaj i obracaj dwoma.',remove:'Usuń',full:'Limit to sześć. Najpierw usuń jedną.',color:'Kolor',nick:'Ksywka',line:'Numer lub team',show:'Pokaż',canvas:'Twoja grafika. Strzałki przesuwają wybrany element, plus i minus zmieniają wielkość, R obraca.',style:'Styl {n}',head:'Hasło',dice:'Losuj',
 pub:'Teraz opublikuj',reelH:'Wrzuć rolkę',vid:'Zapisz grafikę do wideo',cap:'Gotowy opis',tips:['Zaproś <b>@freestyleseriescom</b> jako współautora','Włącz etykietę płatnej współpracy'],stips:['Oznacz <b>@freestyleseriescom</b> w każdej relacji','Skopiuj link do jednej z nich'],ig:'Otwórz Instagram',link:'Link do publikacji',linkS:'Link do jednej z relacji',paste:'Wklej',add:'Dodaj publikację',later:'Link dodasz od {d}.',back:'Wróć',
 rew:'Twoje nagrody',r:['Twój profil na stronie serii','Pakiet merchu','Darmowy start','Miejsce na kolejnym przystanku'],on:'Odblokowane',off:'Po publikacji {n}',at:['Jesteś na freestyleseries.com/family','Do odbioru w biurze zawodów. Rozmiar: {z}','Twój kod: {k}'],hist:'Twoje publikacje',none:'Jeszcze nic tu nie ma.',st:{counts:'Zaliczona',checking:'Sprawdzamy',fix:'Do poprawy'},extra:'Dodatkowa rolka',end:'Wszystko gotowe',endT:'Teraz nie musisz nic publikować. Napiszemy, gdy to się zmieni.',
 in:{warsaw:'Warszawie',bremen:'Bremie',poznan:'Poznaniu',bern:'Bernie'},caps:['I’m in! Startuję w European Freestyle Series. Widzimy się w {i}, {w}.','Road to {e}. Przygotowania do European Freestyle Series, {w}.','Trick time. Ten szykuję na European Freestyle Series w {i}.','My setup na European Freestyle Series w {i}, {w}.','Widzimy się w {i}, {w}! Wszystko o zawodach: freestyleseries.com']},
 de:{post:'Post {n} von {m}',t:['I’m in','Road to {e}','Trick time','My setup','See you in {e}','Live from {e}'],why:['Zeig, dass du in {c} fährst.','Zeig, wie du vor dem Contest trainierst.','Zeig einen Trick, an dem du arbeitest oder der gerade geklappt hat.','Zeig, was du fährst.','Lade Leute nach {c} ein.','Poste 3 Storys vom Contest.'],until:'Füge ihn bis {d} hinzu.',start:'Fang mit einem Foto an',startT:'Wir legen die EFS-Grafik darauf. Das Foto bleibt auf deinem Handy.',pick:'Foto auswählen',reel:'Lieber ein Reel posten',bad:'Wir können das Foto nicht lesen. Versuch es mit JPG oder PNG.',
 wait:'Den nächsten Post kannst du ab {d} hinzufügen. Die Grafik kannst du schon jetzt machen.',chk:'Wir prüfen',chkT:'Wir schauen uns deinen Post „{t}“ an. Du bekommst eine E-Mail, sobald er zählt.',next:'Den nächsten kannst du ab {d} hinzufügen.',change:'Link ändern',fix:'Bitte ändere das:',again:'Link noch einmal hinzufügen',prof:'Wir prüfen dein Profil. Deinen ersten Post kannst du schon vorbereiten, Belohnungen gibt es nach der Zusage.',
 unlock:'Du schaltest frei',after:'{r}, nach Post {n}',all:'Alle Belohnungen',code:'Dein Code für den freien Start',copy:'Kopieren',copied:'Kopiert',month:'Diesen Monat: {m} von 2 Reels',more:'Reel hinzufügen',
-other:'Anderes Foto',feed:'Post',story:'Story',own:'Anpassen',save:'Speichern',cancel:'Abbrechen',ok:'Fertig',tabs:['Sticker','Name','Stil'],hint:'Tippe auf einen Sticker, um ihn hinzuzufügen. Mit einem Finger verschieben, mit zwei vergrößern und drehen.',remove:'Entfernen',full:'Mehr als sechs passen nicht. Entferne einen, um einen neuen hinzuzufügen.',color:'Farbe',nick:'Dein Name oder Spitzname',line:'Startnummer oder Team (optional)',show:'Meinen Namen zeigen',canvas:'Deine Grafik. Unter Anpassen verschieben die Pfeiltasten das ausgewählte Element, Plus und Minus ändern die Größe, R dreht.',style:'Stil {n}',head:'Spruch',dice:'Zufall',
+other:'Anderes Foto',feed:'Post',story:'Story',save:'Speichern',tabs:['Stil','Spruch','Sticker','Name'],photo:'Foto',hint:'Mit einem Finger verschieben, mit zwei vergrößern und drehen.',remove:'Entfernen',full:'Maximal sechs. Entferne zuerst einen.',color:'Farbe',nick:'Name',line:'Nummer oder Team',show:'Zeigen',canvas:'Deine Grafik. Die Pfeiltasten verschieben das ausgewählte Element, Plus und Minus ändern die Größe, R dreht.',style:'Stil {n}',head:'Spruch',dice:'Zufall',
 pub:'Jetzt posten',reelH:'Reel posten',vid:'Grafik für dein Video speichern',cap:'Fertiger Text',tips:['Lade <b>@freestyleseriescom</b> als Collab-Partner ein','Schalte das Label für bezahlte Partnerschaft ein'],stips:['Markiere <b>@freestyleseriescom</b> in jeder Story','Kopiere den Link zu einer davon'],ig:'Instagram öffnen',link:'Link zu deinem Post',linkS:'Link zu einer deiner Storys',paste:'Einfügen',add:'Post hinzufügen',later:'Den Link kannst du ab {d} hinzufügen.',back:'Zurück',
 rew:'Deine Belohnungen',r:['Dein Profil auf der Website','Merch-Paket','Freier Start','Dein Platz beim nächsten Stopp'],on:'Freigeschaltet',off:'Nach Post {n}',at:['Du bist auf freestyleseries.com/family','Abholung am Rider-Desk. Größe: {z}','Dein Code: {k}'],hist:'Deine Posts',none:'Noch nichts da.',st:{counts:'Zählt',checking:'In Prüfung',fix:'Bitte ändern'},extra:'Extra-Reel',end:'Alles bereit',endT:'Gerade gibt es nichts zu posten. Wir schreiben dir, wenn sich das ändert.',
 in:{warsaw:'Warschau',bremen:'Bremen',poznan:'Poznań',bern:'Bern'},caps:['I’m in! Ich fahre bei der European Freestyle Series in {i}, {w}.','Road to {i}. Vorbereitung auf die European Freestyle Series, {w}.','Trick time. Den übe ich für die European Freestyle Series in {i}.','My setup für die European Freestyle Series in {i}, {w}.','Wir sehen uns in {i}, {w}! Alles zum Contest: freestyleseries.com']}}
@@ -67,41 +67,41 @@ async function paint(g,withPhoto){var over=await img(src(S.style));place();if(wi
 async function blob(withPhoto){var c=document.createElement('canvas');c.width=W;c.height=H();await paint(c.getContext('2d'),withPhoto);return new Promise(function(ok){c.toBlob(ok,withPhoto?'image/jpeg':'image/png',.93)})}
 // Phones get the share sheet (save to Photos, straight to Instagram), computers a download. False when the rider closed the sheet.
 async function give(b,name){var fl=new File([b],name,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl]});return true}catch(e){if(e&&e.name==='AbortError')return false}}var a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);return true}
-function stage(edit,changed){
-  var t=T[o.lang],can=h('canvas',{role:'img',tabindex:edit?'0':null,'aria-label':t.canvas,class:'stage'}),x=can.getContext('2d'),over=null,key='',queued=false,touch=new Map(),act=null
+function stage(changed){
+  var t=T[o.lang],can=h('canvas',{role:'img',tabindex:'0','aria-label':t.canvas,class:'stage'}),x=can.getContext('2d'),over=null,key='',queued=false,touch=new Map(),act=null
   function unit(){return W/(can.clientWidth||340)}
   function corner(i){var z=size(i),a=z[0]*i.k/2+10,b=z[1]*i.k/2+10;return [i.x+a*Math.cos(i.r)-b*Math.sin(i.r),i.y+a*Math.sin(i.r)+b*Math.cos(i.r)]}
   function frame(){
     queued=false;var k=src(S.style);if(k!==key){key=k;img(k).then(function(i){if(k===key){over=i;later()}},function(){})}
     if(can.height!==H()||can.width!==W){can.width=W;can.height=H()}
     place();base(x,W,H());all().forEach(function(i){drawItem(x,i)});if(over)x.drawImage(over,0,0,W,H())
-    var i=edit&&S.sel;if(!i||all().indexOf(i)<0)return
+    var i=S.sel;if(!i||all().indexOf(i)<0)return
     var z=size(i),u=unit(),c=corner(i);x.save();x.translate(i.x,i.y);x.rotate(i.r);x.strokeStyle='#53e2f5';x.lineWidth=2*u;x.setLineDash([7*u,5*u]);x.strokeRect(-z[0]*i.k/2-10,-z[1]*i.k/2-10,z[0]*i.k+20,z[1]*i.k+20);x.restore();x.beginPath();x.arc(c[0],c[1],11*u,0,7);x.fillStyle='#53e2f5';x.fill();x.lineWidth=2*u;x.strokeStyle=INK;x.stroke()}
   function later(){if(!queued){queued=true;requestAnimationFrame(frame)}}
   function at(e){var b=can.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H()/b.height]}
-  function hit(p){var pad=12*unit();return edit?all().reverse().find(function(i){var z=size(i),dx=p[0]-i.x,dy=p[1]-i.y,a=dx*Math.cos(i.r)+dy*Math.sin(i.r),b=-dx*Math.sin(i.r)+dy*Math.cos(i.r);return Math.abs(a)<=z[0]*i.k/2+pad&&Math.abs(b)<=z[1]*i.k/2+pad})||null:null}
+  function hit(p){var pad=12*unit();return all().reverse().find(function(i){var z=size(i),dx=p[0]-i.x,dy=p[1]-i.y,a=dx*Math.cos(i.r)+dy*Math.sin(i.r),b=-dx*Math.sin(i.r)+dy*Math.cos(i.r);return Math.abs(a)<=z[0]*i.k/2+pad&&Math.abs(b)<=z[1]*i.k/2+pad})||null}
   function resize(i,k){i.k=i.t==='nick'?clamp(k,.5,2):clamp(k,.25,3.6)}
   function snap(i){i.r=Math.atan2(Math.sin(i.r),Math.cos(i.r));if(Math.abs(i.r)<.05)i.r=0}
   function move(i,dx,dy){i.x=clamp(i.x+dx,0,W);i.y=clamp(i.y+dy,0,H());i.moved=true}
   function pan(dx,dy){if(!photo)return;var s=Math.max(W/photo.width,H()/photo.height)*S.z,a=W-photo.width*s,b=H()-photo.height*s;if(a<-1)S.x=clamp(S.x+dx/a,0,1);if(b<-1)S.y=clamp(S.y+dy/b,0,1)}
   function pair(){var a=Array.from(touch.values());return {d:Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1])||1,r:Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]),x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2}}
   can.onpointerdown=function(e){if(touch.size>1)return;var p=at(e);touch.set(e.pointerId,p);can.setPointerCapture(e.pointerId);if(touch.size===2){act={two:pair()};return}
-    var i=edit&&S.sel,c=i&&all().indexOf(i)>=0&&corner(i);if(c&&Math.hypot(p[0]-c[0],p[1]-c[1])<24*unit()){act={turn:i,d:Math.hypot(p[0]-i.x,p[1]-i.y)||1,a:Math.atan2(p[1]-i.y,p[0]-i.x),k:i.k,r:i.r};return}
-    act={move:hit(p)};if(edit&&act.move!==S.sel){S.sel=act.move;changed()}later()}
+    var i=S.sel,c=i&&all().indexOf(i)>=0&&corner(i);if(c&&Math.hypot(p[0]-c[0],p[1]-c[1])<24*unit()){act={turn:i,d:Math.hypot(p[0]-i.x,p[1]-i.y)||1,a:Math.atan2(p[1]-i.y,p[0]-i.x),k:i.k,r:i.r};return}
+    act={move:hit(p)};if(act.move!==S.sel){S.sel=act.move;changed(true)}later()}
   can.onpointermove=function(e){if(!touch.has(e.pointerId)||!act)return;var p=at(e),q=touch.get(e.pointerId),i;touch.set(e.pointerId,p)
-    if(act.two){if(touch.size<2)return;var n=pair(),b=act.two;i=edit&&S.sel;if(i){resize(i,i.k*n.d/b.d);i.r+=n.r-b.r;move(i,n.x-b.x,n.y-b.y)}else{S.z=clamp(S.z*n.d/b.d,1,4);pan(n.x-b.x,n.y-b.y)}act.two=n}
+    if(act.two){if(touch.size<2)return;var n=pair(),b=act.two;i=S.sel;if(i){resize(i,i.k*n.d/b.d);i.r+=n.r-b.r;move(i,n.x-b.x,n.y-b.y)}else{S.z=clamp(S.z*n.d/b.d,1,4);pan(n.x-b.x,n.y-b.y)}act.two=n}
     else if(act.turn){i=act.turn;resize(i,act.k*Math.hypot(p[0]-i.x,p[1]-i.y)/act.d);i.r=act.r+Math.atan2(p[1]-i.y,p[0]-i.x)-act.a;snap(i);i.moved=true}
     else if(act.move)move(act.move,p[0]-q[0],p[1]-q[1])
     else pan(p[0]-q[0],p[1]-q[1])
     later()}
-  can.onpointerup=can.onpointercancel=function(e){touch.delete(e.pointerId);if(act&&act.two&&edit&&S.sel)snap(S.sel);var had=act;act=null;later();if(had&&!edit)changed()}
-  can.onwheel=function(e){if(!photo)return;e.preventDefault();if(edit&&S.sel)resize(S.sel,S.sel.k*(e.deltaY<0?1.06:.94));else S.z=clamp(S.z*(e.deltaY<0?1.06:.94),1,4);later()}
-  can.onkeydown=function(e){var i=edit&&S.sel,d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!i)return;if(d)move(i,d[0],d[1]);else if(e.key==='+'||e.key==='=')resize(i,i.k*1.08);else if(e.key==='-')resize(i,i.k*.92);else if(e.key==='r'||e.key==='R')i.r+=(e.shiftKey?-1:1)*Math.PI/24;else return;e.preventDefault();later()}
+  can.onpointerup=can.onpointercancel=function(e){touch.delete(e.pointerId);if(act&&act.two&&S.sel)snap(S.sel);var had=act;act=null;later();if(had&&!S.sel)changed(false)}
+  can.onwheel=function(e){if(!photo)return;e.preventDefault();if(S.sel)resize(S.sel,S.sel.k*(e.deltaY<0?1.06:.94));else S.z=clamp(S.z*(e.deltaY<0?1.06:.94),1,4);later()}
+  can.onkeydown=function(e){var i=S.sel,d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!i)return;if(d)move(i,d[0],d[1]);else if(e.key==='+'||e.key==='=')resize(i,i.k*1.08);else if(e.key==='-')resize(i,i.k*.92);else if(e.key==='r'||e.key==='R')i.r+=(e.shiftKey?-1:1)*Math.PI/24;else return;e.preventDefault();later()}
   can.redraw=later;frame();requestAnimationFrame(later);return can
 }
 // Small pictures of the rider's own photo in every style. Each one loads its graphic when it scrolls into view.
 function thumbs(K,can,dice){
-  var t=T[o.lang],box=h('div',{class:'thumbs',role:'group','aria-label':t.tabs[2]}),eye=null
+  var t=T[o.lang],box=h('div',{class:'thumbs',role:'group','aria-label':t.tabs[0]}),eye=null
   function mark(){box.querySelectorAll('[data-style]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.style===S.style))})}
   function load(c){var g=c.getContext('2d');img(src(c.parentNode.dataset.style)).then(function(i){g.drawImage(i,0,0,c.width,c.height)},function(){})}
   box.refresh=function(){
@@ -114,6 +114,8 @@ function thumbs(K,can,dice){
   function show(){var b=box.querySelector('[aria-pressed=true]');if(b)box.scrollTo({left:b.offsetLeft-box.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
   box.refresh();requestAnimationFrame(show);return box
 }
+// The emptiest of six spots, so a new sticker doesn't land on another one.
+function room(){return [[.22,.32],[.78,.32],[.22,.54],[.78,.54],[.5,.43],[.5,.62]].map(function(p){return [p[0]*W,p[1]*H()]}).map(function(p){return [p,Math.min.apply(null,all().map(function(i){return Math.hypot(i.x-p[0],i.y-p[1])}).concat(9999))]}).sort(function(a,b){return b[1]-a[1]})[0][0]}
 // A new style and a few stickers around the edges. Stickers the rider added by hand stay.
 function shuffle(K){
   var r=Math.random,pick=function(a){return a[Math.floor(r()*a.length)]},rest=K.styles.filter(function(s){return s.id!==S.style});S.style=mine.style=pick(rest).id;keep()
@@ -123,14 +125,14 @@ function shuffle(K){
 
 /* ---------- screens ---------- */
 function go(v,swap){view=v;note='';history[swap?'replaceState':'pushState']({efs:v},'');draw();scrollTo(0,0)}
-addEventListener('popstate',function(e){if(!o)return;var v=e.state&&e.state.efs||'home';if((v==='edit'||v==='own')&&!photo)v='home';view=v;note='';draw();scrollTo(0,0)})
+addEventListener('popstate',function(e){if(!o)return;var v=e.state&&e.state.efs||'home';if(v==='edit'&&!photo)v='home';view=v;note='';draw();scrollTo(0,0)})
 function back(){history.back()}
 function ctx(){var k=o.data.track,n=k.step||k.plan[k.plan.length-1];return {k:k,c:{c:city[k.stop][o.lang],e:city[k.stop].en,i:T[o.lang].in[k.stop],w:span(k.stop)},posts:k.plan.filter(function(p){return p<6}),n:n}}
 function top(left,mid,right){return h('div',{class:'rtop'},left||h('span'),mid||h('span'),right||h('span'))}
 function btn(label,run,cls){return h('button',{type:'button',class:cls||'big',onclick:run},label)}
 function warn(){return note?h('p',{class:'problem',role:'alert'},note):null}
 function picker(label,cls){
-  var inp=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async function(){var fl=inp.files[0];if(!fl)return;inp.value='';try{var p=await read(fl),K=await kit(),k=ctx();photo=p;if(!S||S.step!==k.n||S.stop!==k.k.stop)fresh(K,k.n,k.k.stop);S.z=1;S.x=S.y=.5;reel=extra=false;if(view==='edit')draw();else go('edit')}catch(e){note=T[o.lang].bad;draw()}}})
+  var inp=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async function(){var fl=inp.files[0];if(!fl)return;inp.value='';try{var p=await read(fl),K=await kit(),k=ctx();photo=p;tab=0;if(!S||S.step!==k.n||S.stop!==k.k.stop)fresh(K,k.n,k.k.stop);S.z=1;S.x=S.y=.5;reel=extra=false;if(view==='edit')draw();else go('edit')}catch(e){note=T[o.lang].bad;draw()}}})
   return [btn(label,function(){inp.click()},cls),inp]}
 function copy(text,el){var t=T[o.lang],ok=function(){el.textContent=t.copied;setTimeout(function(){el.textContent=t.copy},1800)};if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,function(){});}
 function copier(text){var b=btn(T[o.lang].copy,function(){copy(text,b)},'lnk');return b}
@@ -154,36 +156,38 @@ function home(){
   foot.append(h('div',{},h('div',{},end?null:h('strong',{},t.unlock),end?null:h('span',{},reward(x))),btn(t.all,function(){go('rewards')},'lnk')))
   out.append(foot);return out
 }
+// The editor fills the screen and never scrolls: the picture stays in sight, tools change on one shelf below it.
 function edit(K){
-  var t=T[o.lang],out=h('div',{class:'rider fit'}),strip,can=stage(false,function(){strip.refresh()}),p=picker(t.other,'lnk'),seg
-  strip=thumbs(K,can,true)
+  var t=T[o.lang],out=h('div',{class:'rider editor'}),shelf=h('div',{class:'shelf',role:'tabpanel'}),tabs=h('div',{class:'tabs4',role:'tablist'}),can,seg,strip=null,was='feed'
   function shape(v){if(S.shape===v)return;var q=H();S.shape=v;S.items.forEach(function(i){i.y*=H()/q});if(S.nick.moved)S.nick.y*=H()/q}
-  function marks(){seg.hidden=S.head===6;seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===S.shape))});heads.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===S.head))});can.redraw();strip.refresh()}
-  seg=h('div',{class:'seg2',role:'group'},[['feed',t.feed],['story',t.story]].map(function(v){return h('button',{type:'button','data-v':v[0],onclick:function(){shape(v[0]);marks()}},v[1])}))
-  var was='feed',heads=h('div',{class:'heads',role:'group','aria-label':t.head},t.t.map(function(n,i){return h('button',{type:'button','data-v':String(i+1),onclick:function(){if(i===5&&S.head!==6){was=S.shape;shape('story')}else if(i<5&&S.head===6)shape(was);S.head=i+1;marks()}},f(n,ctx().c))}))
-  requestAnimationFrame(function(){var b=heads.querySelector('[aria-pressed=true]');if(b)heads.scrollLeft=b.offsetLeft-heads.clientWidth/2+b.offsetWidth/2})
-  var save=btn(t.save,async function(){if(busy)return;busy=true;save.disabled=true;try{if(await give(await blob(true),'efs-'+file(S.stop)+'-'+S.shape+'.jpg'))go('publish')}finally{busy=false;save.disabled=false}})
-  marks();out.append(h('div',{class:'rtop'},h('span',{},p),seg),can,heads,strip,h('div',{class:'two'},btn(t.own,function(){undo=JSON.stringify(mine);undoS=copyS();S.sel=null;tab=0;go('own')},'big line'),save));return out
-}
-var undo='',undoS=null
-function copyS(){return Object.assign({},S,{items:S.items.map(function(i){return Object.assign({},i)}),nick:Object.assign({},S.nick)})}
-function own(K){
-  var t=T[o.lang],out=h('div',{class:'rider fit'}),pane=h('div',{class:'pane'}),tabs=h('div',{class:'tabs3',role:'tablist'}),can
+  function marks(){seg.style.visibility=S.head===6?'hidden':'';seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===S.shape))});can.redraw();if(strip)strip.refresh()}
   function colors(now,set){return h('div',{class:'dots',role:'group','aria-label':t.color},K.colors.map(function(c,n){return h('button',{type:'button','aria-label':t.color+' '+(n+1),'aria-pressed':String(now===c),style:'--c:'+c,onclick:function(){set(c);can.redraw();side()}})}))}
   function side(){
-    tabs.replaceChildren.apply(tabs,t.tabs.map(function(n,i){return h('button',{type:'button',role:'tab','aria-selected':String(i===tab),onclick:function(){tab=i;side();can.redraw()}},n)}))
-    if(tab===2)return pane.replaceChildren(thumbs(K,can))
-    if(tab===1){
-      var name=h('input',{type:'text',maxlength:'16',autocomplete:'off',oninput:function(){mine.name=name.value;if(!mine.show&&name.value.trim()){mine.show=true;show.checked=true}keep();can.redraw()}}),line=h('input',{type:'text',maxlength:'22',autocomplete:'off',oninput:function(){mine.line=line.value;keep();can.redraw()}}),show=h('input',{type:'checkbox',onchange:function(){mine.show=show.checked;keep();can.redraw()}})
-      if(mine.name==null)mine.name=o.data.name.split(' ')[0].slice(0,16);name.value=mine.name;line.value=mine.line||'';show.checked=!!mine.show
-      return pane.replaceChildren(h('label',{class:'tick'},show,h('span',{},t.show)),h('label',{class:'f'},t.nick,name),h('label',{class:'f'},t.line,line),colors(S.nick.c,function(c){S.nick.c=mine.color=c;keep()}))
+    var old=shelf.querySelector('.tray5'),left=old?old.scrollLeft:0;strip=null
+    tabs.replaceChildren.apply(tabs,t.tabs.map(function(n,i){return h('button',{type:'button',role:'tab','aria-selected':String(i===tab),onclick:function(){tab=i;note='';if(i!==2&&S.sel&&S.sel.t!=='nick')S.sel=null;side();can.redraw()}},n)}))
+    if(tab===0){strip=thumbs(K,can,true);return shelf.replaceChildren(strip)}
+    if(tab===1)return shelf.replaceChildren(h('div',{class:'heads',role:'group','aria-label':t.head},t.t.map(function(n,i){return h('button',{type:'button','aria-pressed':String(S.head===i+1),onclick:function(){if(i===5&&S.head!==6){was=S.shape;shape('story')}else if(i<5&&S.head===6)shape(was);S.head=i+1;marks();side()}},f(n,ctx().c))})))
+    if(tab===3){
+      if(mine.name==null)mine.name=o.data.name.split(' ')[0].slice(0,16)
+      var name=h('input',{type:'text',maxlength:'16',autocomplete:'off',oninput:function(){mine.name=name.value;if(!mine.show&&name.value.trim())mine.show=show.checked=true;keep();can.redraw()}}),line=h('input',{type:'text',maxlength:'22',autocomplete:'off',oninput:function(){mine.line=line.value;keep();can.redraw()}}),show=h('input',{type:'checkbox',onchange:function(){mine.show=show.checked;keep();can.redraw()}})
+      name.value=mine.name;line.value=mine.line||'';show.checked=!!mine.show
+      return shelf.replaceChildren(h('div',{class:'pair'},h('label',{class:'f'},t.nick,name),h('label',{class:'f'},t.line,line)),h('div',{class:'tune'},h('label',{class:'tick'},show,h('span',{},t.show)),colors(S.nick.c,function(c){S.nick.c=mine.color=c;keep()})))
     }
-    var i=S.sel&&S.sel.t!=='nick'?S.sel:null,tray=h('div',{class:'tray5',role:'group','aria-label':t.tabs[0]},K.stickers.map(function(s,n){var c=h('canvas',{width:'112',height:'112'}),a=art(s,'#ffffff'),m=92/Math.max(a.width,a.height);c.getContext('2d').drawImage(a,56-a.width*m/2,56-a.height*m/2,a.width*m,a.height*m)
-      return h('button',{type:'button','aria-label':s.name[o.lang]||s.name.en,onclick:function(){if(S.items.length>=MAX){note=t.full;return side()}note='';var q=S.items.length,e={t:'img',s:s,k:1,r:0,c:K.colors[q%4],x:W*[.24,.76,.24,.76,.5,.5][q],y:H()*[.32,.5,.58,.3,.44,.62][q]};S.items.push(e);S.sel=e;side();can.redraw()}},c)}))
-    pane.replaceChildren(tray,h('div',{class:'tune'},i?[i.s.tint?colors(i.c,function(c){i.c=c}):h('span'),btn(t.remove,function(){S.items.splice(S.items.indexOf(i),1);S.sel=null;note='';side();can.redraw()},'lnk')]:h('p',{},note||t.hint)),i&&note?h('p',{class:'problem',role:'alert'},note):'')
+    var i=S.sel&&S.sel.t!=='nick'?S.sel:null,tray=h('div',{class:'tray5',role:'group','aria-label':t.tabs[2]},K.stickers.map(function(s){var c=h('canvas',{width:'112',height:'112'}),a=art(s,'#ffffff'),m=100/Math.max(a.width,a.height);c.getContext('2d').drawImage(a,56-a.width*m/2,56-a.height*m/2,a.width*m,a.height*m)
+      return h('button',{type:'button','aria-label':s.name[o.lang]||s.name.en,onclick:function(){if(S.items.length>=MAX){note=t.full;return side()}note='';var q=S.items.length,e={t:'img',s:s,k:1,r:0,c:K.colors[q%4],x:0,y:0},at=room();e.x=at[0];e.y=at[1];S.items.push(e);S.sel=e;side();can.redraw()}},c)}))
+    shelf.replaceChildren(tray,h('div',{class:'tune'},note?h('p',{class:'problem',role:'alert'},note):i&&i.s.tint?colors(i.c,function(c){i.c=c}):h('p',{},t.hint),i?btn(t.remove,function(){S.items.splice(S.items.indexOf(i),1);S.sel=null;note='';side();can.redraw()},'lnk'):null));tray.scrollLeft=left
   }
-  can=stage(true,function(){note='';if(S.sel)tab=S.sel.t==='nick'?1:0;side()});side()
-  out.append(top(btn(t.cancel,function(){mine=JSON.parse(undo);keep();S=undoS;back()},'lnk'),h('strong',{},t.own),btn(t.ok,function(){S.sel=null;back()},'lnk')),can,tabs,pane);return out
+  can=stage(function(picked){note='';if(picked){if(S.sel)tab=S.sel.t==='nick'?3:2;if(tab>1)side()}else if(strip)strip.refresh()})
+  seg=h('div',{class:'seg2',role:'group'},[['feed',t.feed],['story',t.story]].map(function(v){return h('button',{type:'button','data-v':v[0],onclick:function(){shape(v[0]);marks()}},v[1])}))
+  var save=btn(t.save,async function(){if(busy)return;busy=true;save.disabled=true;try{if(await give(await blob(true),'efs-'+file(S.stop)+'-'+S.shape+'.jpg')){S.sel=null;go('publish')}}finally{busy=false;save.disabled=false}},'big small')
+  // A mouse wheel moves the strip sideways.
+  shelf.addEventListener('wheel',function(e){var r=e.target.closest('.thumbs,.tray5');if(!r||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();r.scrollLeft+=e.deltaY},{passive:false})
+  var p=picker(t.photo,'lnk');p[0].setAttribute('aria-label',t.other);marks();side()
+  out.append(h('div',{class:'rtop'},h('span',{},p),seg,save),h('div',{class:'view'},can),tabs,shelf)
+  // With the keyboard open the editor shrinks to what is left, so the picture stays visible while typing.
+  var vv=window.visualViewport,fit=function(){if(!out.isConnected&&out.dataset.on){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit);return}out.style.height=vv.height+'px';out.style.top=vv.offsetTop+'px';out.classList.toggle('typing',vv.height<430);if(out.isConnected)out.dataset.on='1'}
+  if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+  return out
 }
 function publish(K){
   var t=T[o.lang],x=ctx(),k=x.k,stories=x.n===6&&!extra,out=h('div',{class:'rider'}),text=f(t.caps[clamp(S?S.head:x.n,1,5)-1],x.c)+' @freestyleseriescom',wait=k.state==='wait'&&!extra
@@ -202,14 +206,14 @@ function rewards(){
 }
 var turn=0
 function draw(){
-  var me=++turn;if((view==='edit'||view==='own')&&(!photo||!S))view='home'
-  document.querySelector('.pan').classList.toggle('focus',view!=='home')
+  var me=++turn;if(view==='edit'&&(!photo||!S))view='home'
+  document.querySelector('.pan').classList.toggle('focus',view!=='home');document.documentElement.classList.toggle('editing',view==='edit')
   if(view==='home'||view==='rewards')return root.replaceChildren(view==='home'?home():rewards())
-  kit().then(function(K){if(me!==turn)return;root.replaceChildren(view==='edit'?edit(K):view==='own'?own(K):publish(K))},function(){view='home';if(me===turn)draw()})
+  kit().then(function(K){if(me!==turn)return;root.replaceChildren(view==='edit'?edit(K):publish(K))},function(){view='home';if(me===turn)draw()})
 }
 return {
   // opts: data, lang, save(url,extra) -> {data}|{error}
   mount:function(el,opts){var first=!o||o.data!==opts.data;root=el;o=opts;if(first||!history.state||!history.state.efs){if(opts.reset){view='home';S=null;photo=null}history.replaceState({efs:view},'')}draw();kit().catch(function(){})},
-  leave:function(){o=null;document.querySelector('.pan').classList.remove('focus')}
+  leave:function(){o=null;document.querySelector('.pan').classList.remove('focus');document.documentElement.classList.remove('editing')}
 }
 })()
