@@ -19,18 +19,18 @@ function clean(d){
   const flow=d.level==='flow'
   if(!flow&&d.level!=='family')return null
   if(!['en','pl','de'].includes(d.language)||!['bmx','scooter'].includes(d.discipline)||d.consent!==true||!sizes.includes(d.size)||typeof d.minor!=='boolean')return null
-  if(!text(d.name,2,120)||/[\/@:<>\d]|www\.|\.(com|net|org|pl|de|io|co|xyz|ru|info)\b/i.test(d.name)||!text(d.country,2,80)||!mailOk(d.email))return null
+  if(!text(d.name,2,120)||/[\/@:<>\d]|www\.|\.(com|net|org|pl|de|io|co|xyz|ru|info)\b/i.test(d.name)||!text(d.country,2,80)||!mailOk(d.email)||!whole(d.followers))return null
   if(!text(d.profile,12,300)||!/^https:\/\/([a-z0-9-]+\.)*(instagram|tiktok)\.com\/.+/.test(d.profile)||/[\s<>"]/.test(d.profile))return null
   const stops=Array.isArray(d.stops)?[...new Set(d.stops)]:[]
   if(!stops.length||stops.some(s=>!cities.includes(s)))return null
   if(d.minor&&(!mailOk(d.parent)||d.parent.trim().toLowerCase()===d.email.trim().toLowerCase()))return null
   let stats=null
   if(flow){
-    if(stops.length<2||!text(d.idea,1,600)||!whole(d.followers)||!whole(d.views)||(d.followers<5000&&d.views<10000))return null
+    if(stops.length<2||!text(d.idea,1,600)||!whole(d.views)||(d.followers<5000&&d.views<10000))return null
     if(typeof d.stats!=='string'||d.stats.length>930000||!/^\/9j\/[A-Za-z0-9+/]+=*$/.test(d.stats))return null
     stats=d.stats
-  }
-  return {level:d.level,language:d.language,name:d.name.trim().replace(/\s+/g,' '),email:d.email.trim().toLowerCase(),country:d.country.trim(),discipline:d.discipline,size:d.size,profile:d.profile,followers:flow?d.followers:null,views:flow?d.views:null,stops,idea:flow?d.idea.trim():null,minor:d.minor,parent:d.minor?d.parent.trim().toLowerCase():null,stats}
+  }else if(d.followers<1000)return null
+  return {level:d.level,language:d.language,name:d.name.trim().replace(/\s+/g,' '),email:d.email.trim().toLowerCase(),country:d.country.trim(),discipline:d.discipline,size:d.size,profile:d.profile,followers:d.followers,views:flow?d.views:null,stops,idea:flow?d.idea.trim():null,minor:d.minor,parent:d.minor?d.parent.trim().toLowerCase():null,stats}
 }
 async function save(a,hash){
   const {EFS_ALERTS_URL:url,EFS_ALERTS_KEY:key,EFS_ALERTS_WRITE:proof}=process.env

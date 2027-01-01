@@ -22,7 +22,7 @@ async function rpc(p,name='efs_family_panel_2027'){
   if(!r.ok)throw Error('database '+r.status)
   return r.json()
 }
-const view=d=>({role:'rider',name:d.member.name,level:d.member.level,size:d.member.size||null,language:d.member.language,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
+const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,language:d.member.language,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
 const origin='https://freestyleseries.com'
 const later=p=>waitUntil(Promise.resolve(p).catch(e=>console.error('EFS panel mail',e.message)))
 module.exports=async function panel(req,res){
@@ -70,9 +70,10 @@ module.exports=async function panel(req,res){
         else later(mail({to:[a.email],reply_to:'kontakt@fsm.org.pl',...write('welcome',a.language,a.name,origin+'/panel?lang='+a.language+'#t='+t)}))
       }
       const lines=['Imię i nazwisko: '+a.name,'E-mail: '+a.email,'Kraj: '+a.country,'Dyscyplina: '+(a.discipline==='bmx'?'BMX':'hulajnoga'),'Profil: '+a.profile,'Rozmiar: '+(a.size||'brak'),'Przystanki: '+a.stops.map(s=>stops[s].name.pl).join(', '),'Wiek: '+(a.minor?'poniżej 18 lat'+(r.state==='review'?'':', zgoda opiekuna potwierdzona: '+a.parent_email):'18+')]
-      if(flow)lines.push('Obserwujący: '+a.followers,'Typowa rolka: '+a.views+' wyświetleń','Pomysł: '+a.idea)
-      lines.push('',(r.state==='review'?'Ta osoba była wcześniej usunięta z programu. Zdecyduj w panelu: ':flow?'Jest już w Family i czeka na decyzję o Flow: ':'Nic nie musisz robić. Panel: ')+origin+'/panel')
-      later(mail({to:['pjaworski@urbansports.foundation'],reply_to:a.email,subject:(r.state==='review'?'EFS, prośba o powrót: ':flow?'Zgłoszenie do EFS Flow: ':r.state==='updated'?'EFS Family, zmiana danych: ':'Nowa osoba w EFS Family: ')+a.name,text:lines.join('\n')}))
+      lines.push('Obserwujący: '+a.followers)
+      if(flow)lines.push('Typowa rolka: '+a.views+' wyświetleń','Pomysł: '+a.idea)
+      lines.push('',(r.state==='review'?'Ta osoba była wcześniej usunięta z programu. Zdecyduj w panelu: ':'Sprawdź profil i zdecyduj w panelu: ')+origin+'/panel')
+      later(mail({to:['pjaworski@urbansports.foundation'],reply_to:a.email,subject:(r.state==='review'?'EFS, prośba o powrót: ':flow?'Zgłoszenie do EFS Flow: ':r.state==='updated'?'EFS Family, zmiana danych: ':'Zgłoszenie do EFS Family: ')+a.name,text:lines.join('\n')}))
       return send(200,{state:r.state})
     }
     const raw=/(?:^|;\s*)__Host-efs=([\w-]{43})(?:;|$)/.exec(req.headers.cookie||'')?.[1]
@@ -97,11 +98,11 @@ module.exports=async function panel(req,res){
     }
     if(!id(d.id))return send(422)
     if(d.action==='stats'){const r=await rpc({action:'stats',session,id:d.id});return send(200,{image:String(r.image||'').replace(/\s/g,'')})}
-    if(d.action==='application'&&['accept','reject'].includes(d.decision)){
-      const t=key(),r=await rpc({action:'application',session,id:d.id,decision:d.decision,...(d.decision==='accept'?{hash:sha(t)}:{})})
+    if(d.action==='application'&&['accept','family','reject'].includes(d.decision)){
+      const t=key(),r=await rpc({action:'application',session,id:d.id,decision:d.decision,...(d.decision!=='reject'?{hash:sha(t)}:{})})
       if(!r.ok)return send(409)
       const a=r.application,n=a.level==='flow'?'Flow':'Family'
-      later(mail({to:[a.email],reply_to:'kontakt@fsm.org.pl',...(a.status==='accepted'?write('accept',a.language,a.name,origin+'/panel#t='+t,n):write('reject',a.language,a.name))}))
+      later(mail({to:[a.email],reply_to:'kontakt@fsm.org.pl',...(a.status==='accepted'?write('accept',a.language,a.name,origin+'/panel?lang='+a.language+'#t='+t,n):write(r.stays?'onlyFamily':'reject',a.language,a.name))}))
       return send(200)
     }
     if(d.action==='post'&&['counts','fix'].includes(d.decision)){

@@ -20,7 +20,7 @@
 
 <section class="season apply" aria-labelledby="applyhead"><div class="wide">
 <div class="tabs" role="tablist" data-l="tabs" aria-label="Choose your level">
-<button type="button" role="tab" id="tab-family" aria-controls="panel" aria-selected="true"><strong>Family</strong><span data-t="minFamily">Open to everyone</span></button>
+<button type="button" role="tab" id="tab-family" aria-controls="panel" aria-selected="true"><strong>Family</strong><span data-t="minFamily">1,000+ followers</span></button>
 <button type="button" role="tab" id="tab-flow" aria-controls="panel" aria-selected="false" tabindex="-1"><strong>Flow</strong><span data-t="minFlow">5,000+ or 10k-view reels</span></button></div>
 <div class="cols" id="panel" role="tabpanel" aria-labelledby="tab-family">
 <div class="offer">
@@ -29,7 +29,7 @@
 <h2 class="label do" data-t="doHead">You do</h2><ul id="doList"></ul>
 </div>
 <div class="card">
-<div id="done" role="status" tabindex="-1" hidden><h2 data-t="doneHead">Check your inbox.</h2><p data-t="doneText">Open the message we’ve just sent you and confirm your email. That’s when you’re in. The link works for 7 days. Nothing there? Check your spam folder.</p><button type="button" class="ghost" id="again" data-t="again">Use a different email</button></div>
+<div id="done" role="status" tabindex="-1" hidden><h2 data-t="doneHead">Check your inbox.</h2><p data-t="doneText">Open the message we’ve just sent you and confirm your email. Then we check your profile and email you our decision. The link works for 7 days. Nothing there? Check your spam folder.</p><button type="button" class="ghost" id="again" data-t="again">Use a different email</button></div>
 <form id="form" novalidate>
 <h2 id="applyhead"></h2>
 <div class="grid">
@@ -39,7 +39,7 @@
 <fieldset class="f"><legend data-t="discipline">Discipline</legend><div class="two"><label class="pick"><input type="radio" name="discipline" value="bmx" required><span>BMX</span></label><label class="pick"><input type="radio" name="discipline" value="scooter"><span data-t="scooter">Scooter</span></label></div></fieldset>
 <label class="f"><span data-t="profile">Instagram or TikTok profile</span><input name="profile" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="300" data-p="profileHint" placeholder="Link to your public account" required></label>
 <label class="f"><span data-t="size">Merch size</span><select name="size" required><option value="" data-t="sizePick">Choose your size</option><optgroup data-g="sizeKids" label="Kids (cm)"><option>128</option><option>140</option><option>152</option><option>164</option></optgroup><optgroup data-g="sizeAdults" label="Adults"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></optgroup></select></label>
-<label class="f flowonly" hidden><span data-t="followers">Followers</span><input name="followers" type="text" inputmode="numeric" maxlength="12"></label>
+<label class="f"><span data-t="followers">Followers</span><input name="followers" type="text" inputmode="numeric" maxlength="12" required></label>
 <label class="f flowonly" hidden><span data-t="views">Views on a typical reel</span><input name="views" type="text" inputmode="numeric" maxlength="12"></label>
 <label class="f flowonly" hidden><span data-t="stats">Screenshot of your last 30 days</span><input name="stats" type="file" accept="image/*"></label>
 </div>
@@ -61,7 +61,7 @@
 
 <section class="wide first"><h2 data-t="firstHead">How it works</h2><ol>
 <li data-t="s1">Sign up and confirm your email. It’s free.</li><li data-t="s2">Post that you’re in. You get your profile on this site.</li><li data-t="s3">Show your training, your tricks and your setup. The third post unlocks the merch pack.</li><li data-t="s4">Invite people to your stop. The fifth post unlocks free entry.</li><li data-t="s5">Ride and post 3 stories. You stay in for the next stop.</li></ol>
-<p data-t="after">You follow your progress in your own panel. Posts need to be at least a week apart, and the fifth one has to be in a week before your stop. To ride Warsaw for free, join by 16 April. Your free entry stays valid for every stop you ride in 2027. We read every Flow application, and you’re in the Family while you wait. EFS Ambassadors are invited by the series.</p></section>
+<p data-t="after">You follow your progress in your own panel. Posts need to be at least a week apart, and the fifth one has to be in a week before your stop. Join by 16 April to ride Warsaw for free and pick up your merch pack there. Your free entry stays valid for every stop you ride in 2027. We check every application and reply by email. EFS Ambassadors are invited by the series.</p></section>
 <section class="wide riders" id="ridersBox" hidden><h2 data-t="ridersHead">The Family</h2><ul id="riders"></ul></section>
 <footer class="wide"><a href="https://urbansports.foundation/en/" target="_blank" rel="noopener noreferrer" class="usf"><img src="/usf-white.webp" width="360" height="195" alt="Urban Sports Foundation"></a><div class="links"><a href="/panel" data-t="panel">Already in? Open your panel</a><a href="/" data-t="home">Home</a></div></footer>
 </main></body></html>
