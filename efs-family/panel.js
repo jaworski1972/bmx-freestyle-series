@@ -127,16 +127,31 @@ function admin(){
   out.append(h('h2',{class:'count'},'Merch do zamówienia'),h('p',{class:'sub'},'Tylko przyjęci. Każda osoba liczy się raz, na pierwszym wybranym przystanku.'),h('div',{class:'table'},h('table',{},h('thead',{},h('tr',{},h('th',{scope:'col'},'Przystanek'),sizes.map(function(z){return h('th',{scope:'col'},z||'Brak')}),h('th',{scope:'col'},'Razem'))),h('tbody',{},order.map(function(x){return line(city[x].pl,members.filter(function(m){return firstStop(m)===x}))}),line('Wszyscy przyjęci',members),line('W tym odblokowany merch',members.filter(won))))))
   out.append(h('h2',{class:'count'},'W programie: '+members.length))
   members.forEach(function(m){var c=function(s){return m.posts.filter(function(p){return p.step===s&&p.status==='counts'}).length};out.append(h('article',{class:'item'},h('div',{},h('strong',{},m.name),h('small',{},L(m.level)+' · '+D(m.discipline)+' · '+S(m.stops)+' · rozmiar: '+(m.size||'brak'))),h('div',{},h('a',{href:m.profile,target:'_blank',rel:'noopener noreferrer'},'Otwórz profil'),h('small',{},'Zaliczone: '+m.posts.filter(function(p){return p.status==='counts'&&p.step>0&&p.step<(m.level==='flow'?4:6)}).length+' z '+(m.level==='flow'?3:5)+' · merch: '+(c(3)?'tak':'nie')+' · darmowy start: '+(m.entry_code||'nie'))),h('div',{class:'acts'},h('button',{type:'button',onclick:function(e){var b=e.currentTarget;if(b.dataset.sure)act({action:'remove',id:m.id});else{b.dataset.sure=1;b.textContent='Na pewno usunąć?'}}},'Usuń'))))})
-  var spot=h('div'),where='warsaw',stage=0,trial=function(){var was=lang;lang='pl';try{spot.replaceChildren(studio(stage,where,{admin:true,name:'Alex',info:'BMX · POLSKA'}))}finally{lang=was}}
-  var pickOne=function(name,items,now,set){return h('div',{class:'seg',role:'group','aria-label':name},items.map(function(v){return h('button',{type:'button','aria-pressed':String(v[0]===now),onclick:function(e){e.currentTarget.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===e.currentTarget))});set(v[0]);trial()}},v[1])}))}
-  out.append(h('h2',{class:'count'},'Nakładki: podgląd'),h('p',{},'Tak widzą je riderzy w swoich panelach.'),h('div',{class:'trial'},pickOne('Miasto',order.map(function(x){return [x,city[x].pl]}),where,function(v){where=v}),pickOne('Etap',[[0,'Publikacje przed zawodami'],[5,'Relacje z zawodów']],stage,function(v){stage=v})),spot);trial()
+  out.append(h('h2',{class:'count'},'Nowy panel riderów: próba'),h('p',{},'Przeklikaj go jak rider, najlepiej na telefonie. Nic się nie zapisuje, a riderzy widzą na razie obecny panel.'),h('button',{type:'button',class:'notify send',style:'max-width:360px;margin-top:16px',onclick:function(){mode='demo';draw();scrollTo(0,0)}},'Otwórz nowy panel'))
   return out
 }
+// The admin walks through the rider's panel with made-up data. Nothing is sent or saved.
+var demoSet={stage:'1',stop:'warsaw',level:'family',lang:'pl'}
+function demoData(){
+  var q=demoSet,start={warsaw:'2027-05-21',bremen:'2027-07-09',poznan:'2027-07-23',bern:'2027-08-13'}[q.stop],flow=q.level==='flow',plan=flow?[1,2,3,6]:[1,2,3,4,5,6],state='open',step=+q.stage||2
+  if(q.stage==='check')state='checking';if(q.stage==='wait')state='wait';if(q.stage==='end'){state='finished';step=null}if(flow&&step>3&&step<6)step=3
+  var now=new Date().toISOString(),ago=function(n){return new Date(Date.now()-n*864e5).toISOString()},gone=plan.filter(function(p){return !step||p<step})
+  var posts=gone.map(function(p,i){return {step:p,stop:p===6?q.stop:null,url:'#',status:'counts',added:ago((gone.length-i)*8)}});if(state==='checking')posts.push({step:step,stop:null,url:'#',status:'checking',added:now})
+  var has=function(p){return gone.indexOf(p)>=0}
+  return {name:'Alex Nowak',level:q.level,approved:q.stage!=='new',size:'L',discipline:'bmx',country:'Polska',language:q.lang,posts:posts,track:{stop:q.stop,start:start,plan:plan,step:step,state:state,done:plan.map(has),count:gone.length,from:state==='wait'?new Date(Date.now()+4*864e5).toISOString():null,until:new Date(Date.parse(start)+(step===6?12:-14)*864e5).toISOString(),fix:q.stage==='fix',note:q.stage==='fix'?'Zaproś @freestyleseriescom jako współautora.':null,entry:has(flow?2:5)?'FAMILY-4K7Q2A':null,merch:has(3),month:1}}
+}
+function demo(){
+  var spot=h('div'),pick=function(name,key,items){var x=h('select',{'aria-label':name,onchange:function(){demoSet[key]=x.value;if(key==='stage'&&x.value==='new')demoSet.stage='new';start(true)}},items.map(function(v){return h('option',{value:v[0],selected:v[0]===demoSet[key]},v[1])}));return x}
+  function start(reset){var d=demoData();if(demoSet.stage==='new'){d.track.step=1;d.posts=[];d.track.done=d.track.done.map(function(){return false})}show(d,reset)}
+  function show(d,reset){document.documentElement.lang=demoSet.lang;EFSRider.mount(spot,{data:d,lang:demoSet.lang,reset:reset,save:async function(url,extra){if(!/(instagram|tiktok)\.com\/.{3,}/i.test(url))return {error:T[demoSet.lang].eLink};var n=JSON.parse(JSON.stringify(d));if(extra){n.posts.push({step:0,stop:null,url:url,status:'checking',added:new Date().toISOString()});n.track.month++}else{n.posts=n.posts.filter(function(p){return !(p.step===n.track.step&&p.status!=='counts')});n.posts.push({step:n.track.step,stop:n.track.step===6?n.track.stop:null,url:url,status:'checking',added:new Date().toISOString()});n.track.state='checking';n.track.fix=false}d=n;return {data:n}}})}
+  var bar=h('div',{class:'demo'},h('div',{},h('button',{type:'button',onclick:function(){EFSRider.leave();mode='admin';draw()}},'Wyjdź z próby'),pick('Etap','stage',[['new','Zaraz po zgłoszeniu'],['1','Publikacja 1'],['2','Publikacja 2'],['3','Publikacja 3'],['4','Publikacja 4'],['5','Publikacja 5'],['6','Relacje z zawodów'],['wait','Czeka 7 dni'],['check','Sprawdzamy'],['fix','Do poprawy'],['end','Koniec']]),pick('Miasto','stop',['warsaw','bremen','poznan','bern'].map(function(x){return [x,city[x].pl]})),pick('Poziom','level',[['family','Family'],['flow','Flow']]),pick('Język','lang',[['pl','Polski'],['en','English'],['de','Deutsch']])))
+  setTimeout(function(){start(true)},0);return h('div',{},bar,spot)
+}
 function draw(){
-  var inside=mode==='rider'||mode==='admin'
-  document.documentElement.lang=mode==='admin'?'pl':lang;document.getElementById('langcode').textContent=lang.toUpperCase();document.getElementById('lang').value=lang;document.querySelector('.lang').hidden=mode==='admin'
-  var b=document.getElementById('leave');b.hidden=!inside;b.textContent=mode==='admin'?T.pl.out:T[lang].out
-  app.replaceChildren(mode==='load'?'':mode==='rider'?rider():mode==='admin'?admin():login())
+  var inside=mode==='rider'||mode==='admin'||mode==='demo'
+  document.documentElement.lang=mode==='admin'?'pl':lang;document.getElementById('langcode').textContent=lang.toUpperCase();document.getElementById('lang').value=lang;document.querySelector('.lang').hidden=mode==='admin'||mode==='demo'
+  var b=document.getElementById('leave');b.hidden=!inside||mode==='demo';b.textContent=mode==='admin'?T.pl.out:T[lang].out
+  app.replaceChildren(mode==='load'?'':mode==='rider'?rider():mode==='admin'?admin():mode==='demo'?demo():login())
 }
 document.getElementById('lang').onchange=function(){lang=this.value;msg='';draw()}
 document.getElementById('leave').onclick=async function(){await call({action:'leave'});data=null;mode='login';msg='';draw()}

@@ -1,0 +1,196 @@
+// The rider's panel: one screen, one job. Photo -> graphic -> publish -> link.
+// Photos never leave the device; only the link to the post is sent.
+window.EFSRider=(function(){
+'use strict'
+var T={
+en:{post:'Post {n} of {m}',t:['I’m in','Road to {e}','Trick time','My setup','See you in {e}','Live from {e}'],why:['Show that you’re riding {c}.','Show your training before the contest.','Show a trick you’re working on or one you’ve just landed.','Show what you ride.','Invite people to {c}.','Post 3 stories from the contest.'],until:'Add it by {d}.',start:'Start with a photo',startT:'We’ll put the EFS graphic on it. The photo stays on your phone.',pick:'Choose a photo',reel:'I’d rather post a reel',bad:'We can’t read that photo. Try a JPG or PNG.',
+wait:'You can add your next post from {d}. Prepare the graphic now if you like.',chk:'Checking',chkT:'We’re looking at your post “{t}”. You’ll get an email when it counts.',next:'You can add the next one from {d}.',change:'Change the link',fix:'Please change this:',again:'Add the link again',prof:'We’re checking your profile. Get your first post ready; rewards unlock once you’re accepted.',
+unlock:'You’ll unlock',after:'{r}, after post {n}',all:'All rewards',code:'Your free entry code',copy:'Copy',copied:'Copied',month:'This month: {m} of 2 reels',more:'Add a reel',
+other:'Another photo',feed:'Post',story:'Story',own:'Customise',save:'Save',cancel:'Cancel',ok:'Done',tabs:['Stickers','Name','Style'],hint:'Tap a sticker to add it. Drag it with one finger, resize and turn it with two.',remove:'Remove',full:'Six is the limit. Remove one to add another.',color:'Colour',nick:'Your name or nickname',line:'Rider number or team (optional)',show:'Show my name',canvas:'Your graphic. In Customise, arrow keys move the selected element, plus and minus resize it, R turns it.',style:'Style {n}',
+pub:'Now publish it',reelH:'Post a reel',vid:'Save the graphic for your video',cap:'Caption',tips:['Invite <b>@freestyleseriescom</b> as a collaborator','Turn on the paid partnership label'],stips:['Tag <b>@freestyleseriescom</b> in every story','Copy the link to one of them'],ig:'Open Instagram',link:'Link to your post',linkS:'Link to one of your stories',paste:'Paste',add:'Add my post',later:'You can add the link from {d}.',back:'Back',
+rew:'Your rewards',r:['Profile on the series website','Merch pack','Free entry','Your place at the next stop'],on:'Unlocked',off:'After post {n}',at:['You’re on freestyleseries.com/family','Pick it up at the riders’ desk. Size: {z}','Your code: {k}'],hist:'Your posts',none:'Nothing here yet.',st:{counts:'Counts',checking:'Checking',fix:'Needs a change'},extra:'Extra reel',end:'You’re all set',endT:'There’s nothing to post right now. We’ll email you when that changes.',
+in:{warsaw:'Warsaw',bremen:'Bremen',poznan:'Poznań',bern:'Bern'},caps:['I’m in! Riding the European Freestyle Series in {i}, {w}.','Road to {i}. Getting ready for the European Freestyle Series, {w}.','Trick time. Working on this one for the European Freestyle Series in {i}.','My setup for the European Freestyle Series in {i}, {w}.','See you in {i}, {w}! Everything about the contest: freestyleseries.com']},
+pl:{post:'Publikacja {n} z {m}',t:['I’m in','Road to {e}','Trick time','My setup','See you in {e}','Live from {e}'],why:['Pokaż, że startujesz. Twój przystanek: {c}.','Pokaż, jak trenujesz przed zawodami.','Pokaż trik, nad którym pracujesz albo który właśnie Ci wyszedł.','Pokaż, na czym jeździsz.','Zaproś ludzi na zawody. Twój przystanek: {c}.','Wrzuć 3 relacje z zawodów.'],until:'Dodaj najpóźniej {d}.',start:'Zacznij od zdjęcia',startT:'Dodamy do niego grafikę EFS. Zdjęcie zostaje w Twoim telefonie.',pick:'Wybierz zdjęcie',reel:'Wolę wrzucić rolkę',bad:'Nie możemy odczytać tego zdjęcia. Spróbuj JPG lub PNG.',
+wait:'Następną publikację dodasz od {d}. Grafikę możesz przygotować już teraz.',chk:'Sprawdzamy',chkT:'Patrzymy na Twoją publikację „{t}”. Dostaniesz maila, gdy ją zaliczymy.',next:'Następną dodasz od {d}.',change:'Zmień link',fix:'Popraw to:',again:'Dodaj link ponownie',prof:'Sprawdzamy Twój profil. Pierwszą publikację możesz przygotować już teraz, a nagrody odblokujesz po przyjęciu.',
+unlock:'Odblokujesz',after:'{r}, po publikacji {n}',all:'Wszystkie nagrody',code:'Twój kod na darmowy start',copy:'Kopiuj',copied:'Skopiowane',month:'W tym miesiącu: {m} z 2 rolek',more:'Dodaj rolkę',
+other:'Inne zdjęcie',feed:'Post',story:'Relacja',own:'Personalizuj',save:'Zapisz',cancel:'Anuluj',ok:'Gotowe',tabs:['Naklejki','Ksywka','Styl'],hint:'Dotknij naklejki, żeby ją dodać. Przesuwaj jednym palcem, a dwoma powiększaj i obracaj.',remove:'Usuń',full:'Więcej niż sześć się nie zmieści. Usuń jedną, żeby dodać nową.',color:'Kolor',nick:'Imię lub ksywka',line:'Numer startowy albo team (opcjonalnie)',show:'Pokaż moją ksywkę',canvas:'Twoja grafika. W trybie Personalizuj strzałki przesuwają wybrany element, plus i minus zmieniają wielkość, R obraca.',style:'Styl {n}',
+pub:'Teraz opublikuj',reelH:'Wrzuć rolkę',vid:'Zapisz grafikę do wideo',cap:'Gotowy opis',tips:['Zaproś <b>@freestyleseriescom</b> jako współautora','Włącz etykietę płatnej współpracy'],stips:['Oznacz <b>@freestyleseriescom</b> w każdej relacji','Skopiuj link do jednej z nich'],ig:'Otwórz Instagram',link:'Link do publikacji',linkS:'Link do jednej z relacji',paste:'Wklej',add:'Dodaj publikację',later:'Link dodasz od {d}.',back:'Wróć',
+rew:'Twoje nagrody',r:['Twój profil na stronie serii','Pakiet merchu','Darmowy start','Miejsce na kolejnym przystanku'],on:'Odblokowane',off:'Po publikacji {n}',at:['Jesteś na freestyleseries.com/family','Do odbioru w biurze zawodów. Rozmiar: {z}','Twój kod: {k}'],hist:'Twoje publikacje',none:'Jeszcze nic tu nie ma.',st:{counts:'Zaliczona',checking:'Sprawdzamy',fix:'Do poprawy'},extra:'Dodatkowa rolka',end:'Wszystko gotowe',endT:'Teraz nie musisz nic publikować. Napiszemy, gdy to się zmieni.',
+in:{warsaw:'Warszawie',bremen:'Bremie',poznan:'Poznaniu',bern:'Bernie'},caps:['I’m in! Startuję w European Freestyle Series. Widzimy się w {i}, {w}.','Road to {e}. Przygotowania do European Freestyle Series, {w}.','Trick time. Ten szykuję na European Freestyle Series w {i}.','My setup na European Freestyle Series w {i}, {w}.','Widzimy się w {i}, {w}! Wszystko o zawodach: freestyleseries.com']},
+de:{post:'Post {n} von {m}',t:['I’m in','Road to {e}','Trick time','My setup','See you in {e}','Live from {e}'],why:['Zeig, dass du in {c} fährst.','Zeig, wie du vor dem Contest trainierst.','Zeig einen Trick, an dem du arbeitest oder der gerade geklappt hat.','Zeig, was du fährst.','Lade Leute nach {c} ein.','Poste 3 Storys vom Contest.'],until:'Füge ihn bis {d} hinzu.',start:'Fang mit einem Foto an',startT:'Wir legen die EFS-Grafik darauf. Das Foto bleibt auf deinem Handy.',pick:'Foto auswählen',reel:'Lieber ein Reel posten',bad:'Wir können das Foto nicht lesen. Versuch es mit JPG oder PNG.',
+wait:'Den nächsten Post kannst du ab {d} hinzufügen. Die Grafik kannst du schon jetzt machen.',chk:'Wir prüfen',chkT:'Wir schauen uns deinen Post „{t}“ an. Du bekommst eine E-Mail, sobald er zählt.',next:'Den nächsten kannst du ab {d} hinzufügen.',change:'Link ändern',fix:'Bitte ändere das:',again:'Link noch einmal hinzufügen',prof:'Wir prüfen dein Profil. Deinen ersten Post kannst du schon vorbereiten, Belohnungen gibt es nach der Zusage.',
+unlock:'Du schaltest frei',after:'{r}, nach Post {n}',all:'Alle Belohnungen',code:'Dein Code für den freien Start',copy:'Kopieren',copied:'Kopiert',month:'Diesen Monat: {m} von 2 Reels',more:'Reel hinzufügen',
+other:'Anderes Foto',feed:'Post',story:'Story',own:'Anpassen',save:'Speichern',cancel:'Abbrechen',ok:'Fertig',tabs:['Sticker','Name','Stil'],hint:'Tippe auf einen Sticker, um ihn hinzuzufügen. Mit einem Finger verschieben, mit zwei vergrößern und drehen.',remove:'Entfernen',full:'Mehr als sechs passen nicht. Entferne einen, um einen neuen hinzuzufügen.',color:'Farbe',nick:'Dein Name oder Spitzname',line:'Startnummer oder Team (optional)',show:'Meinen Namen zeigen',canvas:'Deine Grafik. Unter Anpassen verschieben die Pfeiltasten das ausgewählte Element, Plus und Minus ändern die Größe, R dreht.',style:'Stil {n}',
+pub:'Jetzt posten',reelH:'Reel posten',vid:'Grafik für dein Video speichern',cap:'Fertiger Text',tips:['Lade <b>@freestyleseriescom</b> als Collab-Partner ein','Schalte das Label für bezahlte Partnerschaft ein'],stips:['Markiere <b>@freestyleseriescom</b> in jeder Story','Kopiere den Link zu einer davon'],ig:'Instagram öffnen',link:'Link zu deinem Post',linkS:'Link zu einer deiner Storys',paste:'Einfügen',add:'Post hinzufügen',later:'Den Link kannst du ab {d} hinzufügen.',back:'Zurück',
+rew:'Deine Belohnungen',r:['Dein Profil auf der Website','Merch-Paket','Freier Start','Dein Platz beim nächsten Stopp'],on:'Freigeschaltet',off:'Nach Post {n}',at:['Du bist auf freestyleseries.com/family','Abholung am Rider-Desk. Größe: {z}','Dein Code: {k}'],hist:'Deine Posts',none:'Noch nichts da.',st:{counts:'Zählt',checking:'In Prüfung',fix:'Bitte ändern'},extra:'Extra-Reel',end:'Alles bereit',endT:'Gerade gibt es nichts zu posten. Wir schreiben dir, wenn sich das ändert.',
+in:{warsaw:'Warschau',bremen:'Bremen',poznan:'Poznań',bern:'Bern'},caps:['I’m in! Ich fahre bei der European Freestyle Series in {i}, {w}.','Road to {i}. Vorbereitung auf die European Freestyle Series, {w}.','Trick time. Den übe ich für die European Freestyle Series in {i}.','My setup für die European Freestyle Series in {i}, {w}.','Wir sehen uns in {i}, {w}! Alles zum Contest: freestyleseries.com']}}
+var city={warsaw:{en:'Warsaw',pl:'Warszawa',de:'Warschau'},bremen:{en:'Bremen',pl:'Brema',de:'Bremen'},poznan:{en:'Poznań',pl:'Poznań',de:'Poznań'},bern:{en:'Bern',pl:'Berno',de:'Bern'}}
+var ends={warsaw:'2027-05-23',bremen:'2027-07-11',poznan:'2027-07-25',bern:'2027-08-15'},INK='#05070c',W=1080,MAX=6
+var images={},kitp=null,photo=null,S=null,view='home',extra=false,reel=false,tab=0,note='',busy=false,o=null,root=null,mine={}
+try{mine=JSON.parse(localStorage.getItem('efs-look'))||{}}catch(e){}
+function keep(){try{localStorage.setItem('efs-look',JSON.stringify(mine))}catch(e){}}
+function h(tag,attrs){var e=document.createElement(tag);attrs=attrs||{};Object.keys(attrs).forEach(function(k){var v=attrs[k];if(v===false||v==null)return;if(k.slice(0,2)==='on')e[k]=v;else if(k==='html')e.innerHTML=v;else if(k==='style')e.style.cssText=v;else e.setAttribute(k,v===true?'':v)});for(var i=2;i<arguments.length;i++)[].concat(arguments[i]).forEach(function(c){if(c!=null&&c!==false&&c!=='')e.append(c)});return e}
+function f(s,x){return s.replace(/\{(\w)\}/g,function(_,k){return x[k]})}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function loc(){return o.lang==='en'?'en-GB':o.lang}
+function day(d){return new Intl.DateTimeFormat(loc(),{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d.slice(0,10)+'T12:00:00Z'))}
+function span(stop){var a=new Date(o.data.track.start+'T12:00:00Z'),b=new Date(ends[stop]+'T12:00:00Z');return a.getUTCDate()+'–'+day(ends[stop])}
+function plus(d,n){var x=new Date(d.slice(0,10)+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString()}
+function img(src){return images[src]=images[src]||new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){delete images[src];no()};i.src=src})}
+function kit(){return kitp=kitp||fetch('/overlays/kit.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(K){return Promise.all(K.stickers.map(function(s){return img('/overlays/'+s.src).then(function(i){s.im=i},function(){})})).then(function(){K.stickers=K.stickers.filter(function(s){return s.im});return document.fonts.load('400 90px Anton','AŃ')}).then(function(){return K})}).catch(function(e){kitp=null;throw e})}
+// Phone photos are huge. A smaller copy keeps dragging smooth.
+async function read(file){var u=URL.createObjectURL(file);try{var i=await new Promise(function(ok,no){var x=new Image();x.onload=function(){ok(x)};x.onerror=no;x.src=u}),k=Math.min(1,2600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+
+/* ---------- the graphic ---------- */
+function file(stop){return ['im-in','road-to-'+stop,'trick-time','my-setup','see-you-in-'+stop,'live-from-'+stop][S.step-1]}
+function src(style){return '/overlays/'+style+'/'+file(S.stop)+'-'+S.shape+'.webp'}
+function H(){return S.shape==='feed'?1350:1920}
+function fresh(K,step,stop){S={step:step,stop:stop,shape:step===6?'story':'feed',style:K.styles.some(function(s){return s.id===mine.style})?mine.style:K.styles[0].id,z:1,x:.5,y:.5,items:[],nick:{t:'nick',k:1,r:0,c:mine.color||K.colors[1]},sel:null}}
+var meter=document.createElement('canvas').getContext('2d')
+function tw(font,s){meter.font=font;return meter.measureText(s).width}
+function info(){var n=(o.data.country||'').trim();return (o.data.discipline==='scooter'?'SCOOTER':'BMX')+(n&&n.length<=20?' · '+n.toUpperCase():'')}
+function nickOn(){return !!mine.show&&!!(mine.name||'').trim()}
+function bars(){return [info()].concat((mine.line||'').trim()?[mine.line.trim().toUpperCase()]:[])}
+function art(s,color){s.made=s.made||{};var k=s.tint?color:'-';if(s.made[k])return s.made[k];var i=s.im,w=i.naturalWidth||400,q=i.naturalHeight||400,m=900/Math.max(w,q),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*m));c.height=Math.max(1,Math.round(q*m));var g=c.getContext('2d');g.drawImage(i,0,0,c.width,c.height);if(s.tint){g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(0,0,c.width,c.height)}return s.made[k]=c}
+function size(i){if(i.t==='nick')return [Math.max(tw('400 104px Anton',mine.name.trim().toUpperCase())+24,Math.max.apply(null,bars().map(function(b){return tw('700 32px Inter',b)+44}))),112+bars().length*54];var c=art(i.s,i.c),m=300/Math.max(c.width,c.height);return [c.width*m,c.height*m]}
+function place(){var i=S.nick;if(!nickOn())return;if(!i.moved){var z=size(i);i.x=W-60-z[0]*i.k/2;i.y=H()-(S.shape==='feed'?340:360)-z[1]*i.k/2}}
+function all(){return S.items.concat(nickOn()?[S.nick]:[])}
+function drawItem(g,i){
+  var z=size(i);g.save();g.translate(i.x,i.y);g.rotate(i.r);g.scale(i.k,i.k)
+  if(i.t==='nick'){g.translate(-z[0]/2,-z[1]/2);g.save();g.transform(1,0,-.12,1,0,100);g.font='400 104px Anton';g.lineJoin='round';g.lineWidth=18;g.strokeStyle=i.c===INK?'#fff':INK;var n=mine.name.trim().toUpperCase();g.strokeText(n,10,0);g.fillStyle=i.c;g.fillText(n,10,0);g.restore()
+    bars().forEach(function(b,k){var w=tw('700 32px Inter',b)+40,y=112+k*54;g.fillStyle=INK;g.beginPath();g.moveTo(12,y);g.lineTo(w+12,y);g.lineTo(w,y+50);g.lineTo(0,y+50);g.fill();g.font='700 32px Inter';g.fillStyle='#fff';g.fillText(b,24,y+37)})}
+  else g.drawImage(art(i.s,i.c),-z[0]/2,-z[1]/2,z[0],z[1])
+  g.restore()}
+function base(g,w,q){if(!photo){g.fillStyle='#232a3a';g.fillRect(0,0,w,q);return}var s=Math.max(w/photo.width,q/photo.height)*S.z;g.drawImage(photo,(w-photo.width*s)*S.x,(q-photo.height*s)*S.y,photo.width*s,photo.height*s)}
+// Stickers sit under the ready-made graphic, so the logo and headline always stay visible.
+async function paint(g,withPhoto){var over=await img(src(S.style));place();if(withPhoto)base(g,W,H());all().forEach(function(i){drawItem(g,i)});g.drawImage(over,0,0,W,H())}
+async function blob(withPhoto){var c=document.createElement('canvas');c.width=W;c.height=H();await paint(c.getContext('2d'),withPhoto);return new Promise(function(ok){c.toBlob(ok,withPhoto?'image/jpeg':'image/png',.93)})}
+// Phones get the share sheet (save to Photos, straight to Instagram), computers a download. False when the rider closed the sheet.
+async function give(b,name){var fl=new File([b],name,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl]});return true}catch(e){if(e&&e.name==='AbortError')return false}}var a=h('a',{href:URL.createObjectURL(b),download:name});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);return true}
+function stage(edit,changed){
+  var t=T[o.lang],can=h('canvas',{role:'img',tabindex:edit?'0':null,'aria-label':t.canvas,class:'stage'}),x=can.getContext('2d'),over=null,key='',queued=false,touch=new Map(),act=null
+  function unit(){return W/(can.clientWidth||340)}
+  function corner(i){var z=size(i),a=z[0]*i.k/2+10,b=z[1]*i.k/2+10;return [i.x+a*Math.cos(i.r)-b*Math.sin(i.r),i.y+a*Math.sin(i.r)+b*Math.cos(i.r)]}
+  function frame(){
+    queued=false;var k=src(S.style);if(k!==key){key=k;img(k).then(function(i){if(k===key){over=i;later()}},function(){})}
+    if(can.height!==H()||can.width!==W){can.width=W;can.height=H()}
+    place();base(x,W,H());all().forEach(function(i){drawItem(x,i)});if(over)x.drawImage(over,0,0,W,H())
+    var i=edit&&S.sel;if(!i||all().indexOf(i)<0)return
+    var z=size(i),u=unit(),c=corner(i);x.save();x.translate(i.x,i.y);x.rotate(i.r);x.strokeStyle='#53e2f5';x.lineWidth=2*u;x.setLineDash([7*u,5*u]);x.strokeRect(-z[0]*i.k/2-10,-z[1]*i.k/2-10,z[0]*i.k+20,z[1]*i.k+20);x.restore();x.beginPath();x.arc(c[0],c[1],11*u,0,7);x.fillStyle='#53e2f5';x.fill();x.lineWidth=2*u;x.strokeStyle=INK;x.stroke()}
+  function later(){if(!queued){queued=true;requestAnimationFrame(frame)}}
+  function at(e){var b=can.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H()/b.height]}
+  function hit(p){var pad=12*unit();return edit?all().reverse().find(function(i){var z=size(i),dx=p[0]-i.x,dy=p[1]-i.y,a=dx*Math.cos(i.r)+dy*Math.sin(i.r),b=-dx*Math.sin(i.r)+dy*Math.cos(i.r);return Math.abs(a)<=z[0]*i.k/2+pad&&Math.abs(b)<=z[1]*i.k/2+pad})||null:null}
+  function resize(i,k){i.k=i.t==='nick'?clamp(k,.5,2):clamp(k,.25,3.6)}
+  function snap(i){i.r=Math.atan2(Math.sin(i.r),Math.cos(i.r));if(Math.abs(i.r)<.05)i.r=0}
+  function move(i,dx,dy){i.x=clamp(i.x+dx,0,W);i.y=clamp(i.y+dy,0,H());i.moved=true}
+  function pan(dx,dy){if(!photo)return;var s=Math.max(W/photo.width,H()/photo.height)*S.z,a=W-photo.width*s,b=H()-photo.height*s;if(a<-1)S.x=clamp(S.x+dx/a,0,1);if(b<-1)S.y=clamp(S.y+dy/b,0,1)}
+  function pair(){var a=Array.from(touch.values());return {d:Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1])||1,r:Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]),x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2}}
+  can.onpointerdown=function(e){if(touch.size>1)return;var p=at(e);touch.set(e.pointerId,p);can.setPointerCapture(e.pointerId);if(touch.size===2){act={two:pair()};return}
+    var i=edit&&S.sel,c=i&&all().indexOf(i)>=0&&corner(i);if(c&&Math.hypot(p[0]-c[0],p[1]-c[1])<24*unit()){act={turn:i,d:Math.hypot(p[0]-i.x,p[1]-i.y)||1,a:Math.atan2(p[1]-i.y,p[0]-i.x),k:i.k,r:i.r};return}
+    act={move:hit(p)};if(edit&&act.move!==S.sel){S.sel=act.move;changed()}later()}
+  can.onpointermove=function(e){if(!touch.has(e.pointerId)||!act)return;var p=at(e),q=touch.get(e.pointerId),i;touch.set(e.pointerId,p)
+    if(act.two){if(touch.size<2)return;var n=pair(),b=act.two;i=edit&&S.sel;if(i){resize(i,i.k*n.d/b.d);i.r+=n.r-b.r;move(i,n.x-b.x,n.y-b.y)}else{S.z=clamp(S.z*n.d/b.d,1,4);pan(n.x-b.x,n.y-b.y)}act.two=n}
+    else if(act.turn){i=act.turn;resize(i,act.k*Math.hypot(p[0]-i.x,p[1]-i.y)/act.d);i.r=act.r+Math.atan2(p[1]-i.y,p[0]-i.x)-act.a;snap(i);i.moved=true}
+    else if(act.move)move(act.move,p[0]-q[0],p[1]-q[1])
+    else pan(p[0]-q[0],p[1]-q[1])
+    later()}
+  can.onpointerup=can.onpointercancel=function(e){touch.delete(e.pointerId);if(act&&act.two&&edit&&S.sel)snap(S.sel);var had=act;act=null;later();if(had&&!edit)changed()}
+  can.onwheel=function(e){if(!photo)return;e.preventDefault();if(edit&&S.sel)resize(S.sel,S.sel.k*(e.deltaY<0?1.06:.94));else S.z=clamp(S.z*(e.deltaY<0?1.06:.94),1,4);later()}
+  can.onkeydown=function(e){var i=edit&&S.sel,d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!i)return;if(d)move(i,d[0],d[1]);else if(e.key==='+'||e.key==='=')resize(i,i.k*1.08);else if(e.key==='-')resize(i,i.k*.92);else if(e.key==='r'||e.key==='R')i.r+=(e.shiftKey?-1:1)*Math.PI/24;else return;e.preventDefault();later()}
+  can.redraw=later;frame();requestAnimationFrame(later);return can
+}
+// Small pictures of the rider's own photo in every style.
+function thumbs(K,can){
+  var t=T[o.lang],box=h('div',{class:'thumbs',role:'group','aria-label':t.tabs[2]})
+  box.refresh=function(){box.classList.toggle('tall',S.shape==='story');box.replaceChildren.apply(box,K.styles.map(function(s,n){var c=h('canvas',{width:'216',height:String(H()/5)}),g=c.getContext('2d');base(g,216,H()/5);img(src(s.id)).then(function(i){g.drawImage(i,0,0,216,H()/5)},function(){});return h('button',{type:'button','aria-pressed':String(s.id===S.style),'aria-label':f(t.style,{n:s.name[o.lang]||s.name.en}),onclick:function(){S.style=mine.style=s.id;keep();can.redraw();box.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',String(k===n))})}},c)}))}
+  box.refresh();return box
+}
+
+/* ---------- screens ---------- */
+function go(v,swap){view=v;note='';history[swap?'replaceState':'pushState']({efs:v},'');draw();scrollTo(0,0)}
+addEventListener('popstate',function(e){if(!o)return;var v=e.state&&e.state.efs||'home';if((v==='edit'||v==='own')&&!photo)v='home';view=v;note='';draw();scrollTo(0,0)})
+function back(){history.back()}
+function ctx(){var k=o.data.track,n=k.step||k.plan[k.plan.length-1];return {k:k,c:{c:city[k.stop][o.lang],e:city[k.stop].en,i:T[o.lang].in[k.stop],w:span(k.stop)},posts:k.plan.filter(function(p){return p<6}),n:n}}
+function top(left,mid,right){return h('div',{class:'rtop'},left||h('span'),mid||h('span'),right||h('span'))}
+function btn(label,run,cls){return h('button',{type:'button',class:cls||'big',onclick:run},label)}
+function warn(){return note?h('p',{class:'problem',role:'alert'},note):null}
+function picker(label,cls){
+  var inp=h('input',{type:'file',accept:'image/*',hidden:true,onchange:async function(){var fl=inp.files[0];if(!fl)return;inp.value='';try{var p=await read(fl),K=await kit(),k=ctx();photo=p;if(!S||S.step!==k.n||S.stop!==k.k.stop)fresh(K,k.n,k.k.stop);S.z=1;S.x=S.y=.5;reel=extra=false;if(view==='edit')draw();else go('edit')}catch(e){note=T[o.lang].bad;draw()}}})
+  return [btn(label,function(){inp.click()},cls),inp]}
+function copy(text,el){var t=T[o.lang],ok=function(){el.textContent=t.copied;setTimeout(function(){el.textContent=t.copy},1800)};if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,function(){});}
+function copier(text){var b=btn(T[o.lang].copy,function(){copy(text,b)},'lnk');return b}
+function reward(x){var t=T[o.lang],flow=o.data.level==='flow',at=flow?[1,3,2]:[1,3,5];if(x.n===6)return t.r[3];var left=[0,1,2].filter(function(i){return at[i]>=x.n}).sort(function(a,b){return at[a]-at[b]})[0];return at[left]===x.n?t.r[left]:f(t.after,{r:t.r[left],n:x.posts.indexOf(at[left])+1})}
+function home(){
+  var t=T[o.lang],d=o.data,x=ctx(),k=x.k,end=k.state==='finished',check=k.state==='checking',title=f(t.t[x.n-1],x.c),box,out=h('div',{class:'rider'})
+  out.append(h('div',{class:'rhead'},h('p',{},x.n===6||end?'EFS '+(d.level==='flow'?'Flow':'Family')+' · '+x.c.c:f(t.post,{n:x.posts.indexOf(x.n)+1,m:x.posts.length})),h('div',{class:'dots5','aria-hidden':'true'},x.posts.map(function(p,i){return h('i',{class:k.done[i]?'ok':p===k.step?'now':''})}))))
+  if(!d.approved)out.append(h('p',{class:'info',role:'status'},t.prof))
+  if(end)out.append(h('h1',{},t.end),h('p',{class:'rsub'},t.endT))
+  else if(check){
+    var last=x.posts.indexOf(x.n)===x.posts.length-1||x.n===6,sent=d.posts.filter(function(p){return p.step===x.n}).map(function(p){return p.added}).sort().pop()
+    out.append(h('h1',{},t.chk),h('p',{class:'rsub'},f(t.chkT,{t:title})),!last&&sent?h('p',{class:'rsub'},f(t.next,{d:day(plus(sent,7))})):null,btn(t.change,function(){reel=extra=false;go('publish')},'lnk'))
+  }else{
+    out.append(h('h1',{},title),h('p',{class:'rsub'},k.fix?'':k.state==='wait'?f(t.wait,{d:day(k.from)}):f(t.why[x.n-1],x.c)+' '+f(t.until,{d:day(k.until)})))
+    if(k.fix)out.append(h('div',{class:'info warn'},h('strong',{},t.fix),h('span',{},k.note)),btn(t.again,function(){reel=extra=false;go('publish')}))
+    box=h('div',{class:'drop'},h('strong',{},t.start),h('p',{},t.startT),picker(t.pick,k.fix?'big line':'big'),warn(),x.n===6?null:btn(t.reel,function(){reel=true;extra=false;go('publish')},'lnk'));out.append(box)
+  }
+  var foot=h('div',{class:'rfoot'})
+  if(k.entry)foot.append(h('div',{},h('div',{},h('strong',{},t.code),h('span',{class:'code'},k.entry)),copier(k.entry)))
+  if(d.level==='flow'&&k.done[0])foot.append(h('div',{},h('div',{},h('strong',{},f(t.month,{m:k.month}))),btn(t.more,function(){extra=reel=true;go('publish')},'lnk')))
+  foot.append(h('div',{},h('div',{},end?null:h('strong',{},t.unlock),end?null:h('span',{},reward(x))),btn(t.all,function(){go('rewards')},'lnk')))
+  out.append(foot);return out
+}
+function edit(K){
+  var t=T[o.lang],out=h('div',{class:'rider fit'}),strip,can=stage(false,function(){strip.refresh()}),p=picker(t.other,'lnk'),seg
+  strip=thumbs(K,can)
+  seg=S.step===6?h('span'):h('div',{class:'seg2',role:'group'},[['feed',t.feed],['story',t.story]].map(function(v){return h('button',{type:'button','aria-pressed':String(S.shape===v[0]),onclick:function(e){if(S.shape===v[0])return;var q=H();S.shape=v[0];S.items.forEach(function(i){i.y*=H()/q});S.nick.y*=H()/q;e.currentTarget.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===e.currentTarget))});can.redraw();strip.refresh()}},v[1])}))
+  var save=btn(t.save,async function(){if(busy)return;busy=true;save.disabled=true;try{if(await give(await blob(true),'efs-'+file(S.stop)+'-'+S.shape+'.jpg'))go('publish')}finally{busy=false;save.disabled=false}})
+  out.append(h('div',{class:'rtop'},h('span',{},p),seg),can,strip,h('div',{class:'two'},btn(t.own,function(){undo=JSON.stringify(mine);undoS=copyS();S.sel=null;tab=0;go('own')},'big line'),save));return out
+}
+var undo='',undoS=null
+function copyS(){return Object.assign({},S,{items:S.items.map(function(i){return Object.assign({},i)}),nick:Object.assign({},S.nick)})}
+function own(K){
+  var t=T[o.lang],out=h('div',{class:'rider fit'}),pane=h('div',{class:'pane'}),tabs=h('div',{class:'tabs3',role:'tablist'}),can
+  function colors(now,set){return h('div',{class:'dots',role:'group','aria-label':t.color},K.colors.map(function(c,n){return h('button',{type:'button','aria-label':t.color+' '+(n+1),'aria-pressed':String(now===c),style:'--c:'+c,onclick:function(){set(c);can.redraw();side()}})}))}
+  function side(){
+    tabs.replaceChildren.apply(tabs,t.tabs.map(function(n,i){return h('button',{type:'button',role:'tab','aria-selected':String(i===tab),onclick:function(){tab=i;side();can.redraw()}},n)}))
+    if(tab===2)return pane.replaceChildren(thumbs(K,can))
+    if(tab===1){
+      var name=h('input',{type:'text',maxlength:'16',autocomplete:'off',oninput:function(){mine.name=name.value;if(!mine.show&&name.value.trim()){mine.show=true;show.checked=true}keep();can.redraw()}}),line=h('input',{type:'text',maxlength:'22',autocomplete:'off',oninput:function(){mine.line=line.value;keep();can.redraw()}}),show=h('input',{type:'checkbox',onchange:function(){mine.show=show.checked;keep();can.redraw()}})
+      if(mine.name==null)mine.name=o.data.name.split(' ')[0].slice(0,16);name.value=mine.name;line.value=mine.line||'';show.checked=!!mine.show
+      return pane.replaceChildren(h('label',{class:'tick'},show,h('span',{},t.show)),h('label',{class:'f'},t.nick,name),h('label',{class:'f'},t.line,line),colors(S.nick.c,function(c){S.nick.c=mine.color=c;keep()}))
+    }
+    var i=S.sel&&S.sel.t!=='nick'?S.sel:null,tray=h('div',{class:'tray5',role:'group','aria-label':t.tabs[0]},K.stickers.map(function(s,n){var c=h('canvas',{width:'112',height:'112'}),a=art(s,'#ffffff'),m=92/Math.max(a.width,a.height);c.getContext('2d').drawImage(a,56-a.width*m/2,56-a.height*m/2,a.width*m,a.height*m)
+      return h('button',{type:'button','aria-label':s.name[o.lang]||s.name.en,onclick:function(){if(S.items.length>=MAX){note=t.full;return side()}note='';var q=S.items.length,e={t:'img',s:s,k:1,r:0,c:K.colors[q%4],x:W*[.24,.76,.24,.76,.5,.5][q],y:H()*[.32,.5,.58,.3,.44,.62][q]};S.items.push(e);S.sel=e;side();can.redraw()}},c)}))
+    pane.replaceChildren(tray,h('div',{class:'tune'},i?[i.s.tint?colors(i.c,function(c){i.c=c}):h('span'),btn(t.remove,function(){S.items.splice(S.items.indexOf(i),1);S.sel=null;note='';side();can.redraw()},'lnk')]:h('p',{},note||t.hint)),i&&note?h('p',{class:'problem',role:'alert'},note):'')
+  }
+  can=stage(true,function(){note='';if(S.sel)tab=S.sel.t==='nick'?1:0;side()});side()
+  out.append(top(btn(t.cancel,function(){mine=JSON.parse(undo);keep();S=undoS;back()},'lnk'),h('strong',{},t.own),btn(t.ok,function(){S.sel=null;back()},'lnk')),can,tabs,pane);return out
+}
+function publish(K){
+  var t=T[o.lang],x=ctx(),k=x.k,stories=x.n===6&&!extra,out=h('div',{class:'rider'}),text=f(t.caps[clamp(x.n,1,5)-1],x.c)+' @freestyleseriescom',wait=k.state==='wait'&&!extra
+  out.append(top(btn(t.back,back,'lnk')),h('h1',{},reel?t.reelH:t.pub))
+  if(reel&&!extra)out.append(btn(t.vid,async function(){if(busy)return;busy=true;try{if(!S||S.step!==x.n||S.stop!==k.stop)fresh(K,x.n,k.stop);var was=S.shape;S.shape='story';var b=await blob(false);S.shape=was;await give(b,'efs-'+file(S.stop)+'-video.png')}finally{busy=false}},'big line'))
+  if(!stories&&!extra)out.append(h('div',{class:'capt'},h('div',{},h('strong',{},t.cap),copier(text)),h('p',{},text)))
+  out.append(h('div',{class:'ticks'},(stories?t.stips:t.tips).map(function(s){return h('label',{class:'tick'},h('input',{type:'checkbox'}),h('span',{html:s}))})),h('a',{class:'big line',href:'https://www.instagram.com/',target:'_blank',rel:'noopener noreferrer'},t.ig))
+  if(wait){out.append(h('p',{class:'info'},f(t.later,{d:day(k.from)})));return out}
+  var inp=h('input',{type:'text',inputmode:'url',autocapitalize:'none',spellcheck:'false',autocomplete:'off',maxlength:'400',placeholder:'instagram.com/…',required:true}),send=h('button',{class:'big',type:'submit'},t.add)
+  out.append(h('form',{class:'linkf',onsubmit:async function(e){e.preventDefault();if(busy)return;busy=true;send.disabled=true;var r=await o.save(inp.value,extra);busy=false;send.disabled=false;if(r.data){o.data=r.data;extra=reel=false;if(S)S=null;photo=null;go('home',true)}else{note=r.error;var v=inp.value;draw();var n=root.querySelector('.linkf input');n.value=v;n.focus()}}},h('label',{class:'f'},stories?t.linkS:t.link,h('div',{class:'pastebox'},inp,navigator.clipboard&&navigator.clipboard.readText?h('button',{type:'button',onclick:function(){navigator.clipboard.readText().then(function(v){inp.value=v.trim()},function(){inp.focus()})}},t.paste):null)),warn(),send))
+  return out
+}
+function rewards(){
+  var t=T[o.lang],d=o.data,x=ctx(),k=x.k,flow=d.level==='flow',on=[d.posts.some(function(p){return p.step===1&&p.status==='counts'}),k.merch,!!k.entry],at=flow?[1,3,2]:[1,3,5],order=[0,1,2].sort(function(a,b){return at[a]-at[b]})
+  return h('div',{class:'rider'},top(btn(t.back,back,'lnk')),h('h1',{},t.rew),h('ul',{class:'rows'},order.map(function(i){return h('li',{class:on[i]?'on':''},h('div',{},h('strong',{},t.r[i]),on[i]?h('small',{},f(t.at[i],{z:d.size||'–',k:k.entry})):null),h('em',{},on[i]?t.on:f(t.off,{n:x.posts.indexOf(at[i])+1})))})),h('h2',{class:'rh2'},t.hist),d.posts.length?h('ul',{class:'rows'},d.posts.slice().reverse().map(function(p){return h('li',{class:p.status==='counts'?'on':''},h('div',{},h('strong',{},p.step?f(t.t[p.step-1],{e:city[p.stop||k.stop].en}):t.extra),h('small',{},day(p.added))),h('em',{},t.st[p.status]))})):h('p',{class:'rsub'},t.none))
+}
+var turn=0
+function draw(){
+  var me=++turn;if((view==='edit'||view==='own')&&(!photo||!S))view='home'
+  document.querySelector('.pan').classList.toggle('focus',view!=='home')
+  if(view==='home'||view==='rewards')return root.replaceChildren(view==='home'?home():rewards())
+  kit().then(function(K){if(me!==turn)return;root.replaceChildren(view==='edit'?edit(K):view==='own'?own(K):publish(K))},function(){view='home';if(me===turn)draw()})
+}
+return {
+  // opts: data, lang, save(url,extra) -> {data}|{error}
+  mount:function(el,opts){var first=!o||o.data!==opts.data;root=el;o=opts;if(first||!history.state||!history.state.efs){if(opts.reset){view='home';S=null;photo=null}history.replaceState({efs:view},'')}draw();kit().catch(function(){})},
+  leave:function(){o=null;document.querySelector('.pan').classList.remove('focus')}
+}
+})()
