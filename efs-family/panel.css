@@ -41,3 +41,4 @@
 .overlay .zoom{max-width:360px}.overlay input[type=range]{width:100%;min-height:32px;accent-color:var(--a);padding:0;border:0}
 .overlay .send{max-width:360px}.overlay .textbtn{align-self:flex-start;min-height:44px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:44px;padding:0 14px;border:1px solid #ffffff50;border-radius:8px;font-weight:700;font-size:.875rem}.seg button[aria-pressed=true]{border-color:var(--a);background:#193440}
+.table{overflow-x:auto;margin-top:18px}.table table{border-collapse:collapse;min-width:760px;width:100%;font-variant-numeric:tabular-nums}.table th,.table td{padding:12px 10px;border-top:1px solid #aeb8db2e;text-align:right}.table th:first-child{text-align:left}.table thead th{border:0;font-size:.875rem;color:#bfc7da}.table .zero{color:#8c95aa}.table .sum{font-weight:700}.table tr:nth-last-child(2)>*{border-top-color:var(--a);font-weight:700}

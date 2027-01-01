@@ -1,7 +1,7 @@
 (function(){
 'use strict'
 var T={
-en:{title:'Join the EFS Family · European Freestyle Series 2027',eyebrow:'Riders 2027',lead:'Ride the 2027 tour and show it to your followers. Five posts before the contest and you ride for free.',tabs:'Choose your level',minFamily:'Open to everyone',minFlow:'5,000+ or 10k-view reels',
+en:{size:'Merch size',sizePick:'Choose your size',sizeKids:'Kids (height in cm)',sizeAdults:'Adults',title:'Join the EFS Family · European Freestyle Series 2027',eyebrow:'Riders 2027',lead:'Ride the 2027 tour and show it to your followers. Five posts before the contest and you ride for free.',tabs:'Choose your level',minFamily:'Open to everyone',minFlow:'5,000+ or 10k-view reels',
 pitchFamily:'You come, you ride and you show people you’re there. One stop is enough.',pitchFlow:'You make content people watch. We help it travel further. At least two stops.',
 getFamily:'You get',getFlow:'You get everything in Family, plus',doHead:'You do',
 gFamily:['Your profile on this site, after your first post','EFS merch pack, after your third post','Free entry, after your fifth post','Photos of your runs','Your best content on our channels'],
@@ -15,7 +15,7 @@ consent:'I agree that Urban Sports Foundation processes my data to run the progr
 doneHead:'Check your inbox.',doneText:'Open the message we’ve just sent you and confirm your email. That’s when you’re in. The link works for 7 days. Nothing there? Check your spam folder.',again:'Use a different email',
 firstHead:'How it works',s1:'Sign up and confirm your email. It’s free.',s2:'Post that you’re in. You get your profile on this site.',s3:'Show your training, your tricks and your setup. The third post unlocks the merch pack.',s4:'Invite people to your stop. The fifth post unlocks free entry.',s5:'Ride and post 3 stories. You stay in for the next stop.',after:'You follow your progress in your own panel. Posts need to be at least a week apart, and the fifth one has to be in a week before your stop. To ride Warsaw for free, join by 16 April. Your free entry stays valid for every stop you ride in 2027. We read every Flow application, and you’re in the Family while you wait. EFS Ambassadors are invited by the series.',panel:'Already in? Open your panel',ridersHead:'The Family',home:'Home',
 eFill:'Please fill in the marked fields.',eEmail:'Check the email address.',eProfile:'Add a link to your Instagram or TikTok profile.',eFlow:'Flow starts at 5,000 followers or 10,000 views on a typical reel. Try Family instead.',eStops:'Choose at least one stop.',eStops2:'Flow means at least two stops.',eStats:'Add a screenshot of your stats.',eImage:'We can’t read that image. Try a JPG or PNG screenshot.',eConsent:'We need your consent to handle the application.',eParent:'Add a parent’s or guardian’s email, different from yours.',eNet:'That didn’t go through. Please try again in a moment.',eMany:'Too many attempts. Please try again in a minute.'},
-pl:{title:'Dołącz do EFS Family · European Freestyle Series 2027',eyebrow:'Riderzy 2027',lead:'Jedź z nami sezon 2027 i pokaż go swoim widzom. Pięć publikacji przed zawodami i startujesz za darmo.',tabs:'Wybierz poziom',minFamily:'dla każdego',minFlow:'od 5000 lub rolki od 10 tys.',
+pl:{size:'Rozmiar merchu',sizePick:'Wybierz rozmiar',sizeKids:'Dziecięce (wzrost w cm)',sizeAdults:'Dorosłe',title:'Dołącz do EFS Family · European Freestyle Series 2027',eyebrow:'Riderzy 2027',lead:'Jedź z nami sezon 2027 i pokaż go swoim widzom. Pięć publikacji przed zawodami i startujesz za darmo.',tabs:'Wybierz poziom',minFamily:'dla każdego',minFlow:'od 5000 lub rolki od 10 tys.',
 pitchFamily:'Przyjeżdżasz, startujesz i pokazujesz, że tam jesteś. Wystarczy jeden przystanek.',pitchFlow:'Tworzysz content, który ludzie oglądają. Pomagamy mu dotrzeć dalej. Co najmniej dwa przystanki.',
 getFamily:'Dostajesz',getFlow:'Dostajesz wszystko z Family, a do tego',doHead:'Robisz',
 gFamily:['Swój profil na tej stronie, po pierwszej publikacji','Pakiet merchu EFS, po trzeciej publikacji','Darmowy start, po piątej publikacji','Zdjęcia ze swoich przejazdów','Twoje najlepsze materiały na naszych kanałach'],
@@ -29,7 +29,7 @@ consent:'Zgadzam się, aby Fundacja Sportów Miejskich przetwarzała moje dane w
 doneHead:'Sprawdź skrzynkę.',doneText:'Otwórz wiadomość, którą właśnie wysłaliśmy, i potwierdź swój e-mail. Wtedy jesteś z nami. Link działa przez 7 dni. Nic nie przyszło? Zajrzyj do spamu.',again:'Podaj inny e-mail',
 firstHead:'Jak to działa',s1:'Zgłoś się i potwierdź e-mail. To nic nie kosztuje.',s2:'Ogłoś, że jesteś z nami. Dostajesz profil na tej stronie.',s3:'Pokaż trening, triki i swój sprzęt. Trzecia publikacja odblokowuje pakiet merchu.',s4:'Zaproś ludzi na swój przystanek. Piąta publikacja odblokowuje darmowy start.',s5:'Wystartuj i opublikuj 3 relacje. Zostajesz na kolejny przystanek.',after:'Swoje postępy śledzisz we własnym panelu. Między publikacjami musi minąć co najmniej tydzień, a piątą dodaj najpóźniej tydzień przed swoim przystankiem. Chcesz wystartować za darmo w Warszawie? Dołącz do 16 kwietnia. Darmowy start obowiązuje na każdym przystanku, na którym startujesz w 2027. Każde zgłoszenie do Flow czytamy, a na czas oczekiwania jesteś w Family. EFS Ambassador jest tylko na zaproszenie.',panel:'Jesteś już z nami? Otwórz panel',ridersHead:'The Family',home:'Strona główna',
 eFill:'Uzupełnij zaznaczone pola.',eEmail:'Sprawdź adres e-mail.',eProfile:'Podaj link do profilu na Instagramie lub TikToku.',eFlow:'Flow zaczyna się od 5000 obserwujących albo 10 000 wyświetleń typowej rolki. Spróbuj Family.',eStops:'Wybierz co najmniej jeden przystanek.',eStops2:'Flow to co najmniej dwa przystanki.',eStats:'Dodaj zrzut ekranu ze statystykami.',eImage:'Nie możemy odczytać tego obrazu. Spróbuj zrzutu w JPG lub PNG.',eConsent:'Potrzebujemy Twojej zgody, żeby zająć się zgłoszeniem.',eParent:'Podaj e-mail rodzica lub opiekuna, inny niż Twój.',eNet:'Nie udało się wysłać. Spróbuj ponownie za chwilę.',eMany:'Za dużo prób. Spróbuj ponownie za minutę.'},
-de:{title:'Werde Teil der EFS Family · European Freestyle Series 2027',eyebrow:'Rider 2027',lead:'Fahr 2027 bei der Tour mit und zeig sie deinen Followern. Fünf Posts vor dem Contest und du startest kostenlos.',tabs:'Wähle dein Level',minFamily:'offen für alle',minFlow:'ab 5.000 oder Reels ab 10.000',
+de:{size:'Merch-Größe',sizePick:'Größe auswählen',sizeKids:'Kinder (Körpergröße in cm)',sizeAdults:'Erwachsene',title:'Werde Teil der EFS Family · European Freestyle Series 2027',eyebrow:'Rider 2027',lead:'Fahr 2027 bei der Tour mit und zeig sie deinen Followern. Fünf Posts vor dem Contest und du startest kostenlos.',tabs:'Wähle dein Level',minFamily:'offen für alle',minFlow:'ab 5.000 oder Reels ab 10.000',
 pitchFamily:'Du kommst, du fährst und du zeigst, dass du dabei bist. Ein Stopp reicht.',pitchFlow:'Du machst Content, den Leute sehen wollen. Wir bringen ihn weiter. Mindestens zwei Stopps.',
 getFamily:'Du bekommst',getFlow:'Du bekommst alles aus Family und dazu',doHead:'Du machst',
 gFamily:['Dein Profil auf dieser Seite, nach deinem ersten Post','EFS-Merch-Paket, nach deinem dritten Post','Freier Start, nach deinem fünften Post','Fotos von deinen Runs','Deine besten Inhalte auf unseren Kanälen'],
@@ -54,6 +54,7 @@ function paint(){
   document.documentElement.lang=lang;document.title=t.title;$('langcode').textContent=lang.toUpperCase();$('lang').value=lang
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.dataset.t]})
   document.querySelectorAll('[data-p]').forEach(function(e){e.placeholder=t[e.dataset.p]})
+  document.querySelectorAll('[data-g]').forEach(function(e){e.label=t[e.dataset.g]})
   document.querySelector('.tabs').setAttribute('aria-label',t.tabs)
   ;['family','flow'].forEach(function(k){var b=$('tab-'+k),on=k===level;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})
   $('panel').setAttribute('aria-labelledby','tab-'+level)
@@ -62,7 +63,6 @@ function paint(){
   form.followers.placeholder=t.hintFlow;form.views.placeholder=t.hintViews
   form.querySelectorAll('.flowonly').forEach(function(e){e.hidden=!flow})
   $('parent').hidden=form.age.value!=='minor'
-  form.profile.parentNode.style.gridColumn=flow?'':'1/-1'
   $('poznan').hidden=!(form.discipline.value==='scooter'&&form.querySelector('[value=poznan]').checked)
   if($('problem').dataset.key)$('problem').textContent=t[$('problem').dataset.key]
 }
@@ -81,7 +81,7 @@ form.onsubmit=async function(e){
   var f=form.elements,flow=level==='flow',v=function(n){return f[n].value.trim()},empty=null
   ;['name','email','country'].forEach(function(n){if(!v(n)){f[n].closest('.f').classList.add('bad');empty=empty||f[n]}})
   if(!f.discipline.value){var d=form.querySelector('[name=discipline]');d.closest('.f').classList.add('bad');empty=empty||d}
-  ;['profile'].concat(flow?['followers','views','idea']:[]).forEach(function(n){if(!v(n)){f[n].closest('.f').classList.add('bad');empty=empty||f[n]}})
+  ;['profile','size'].concat(flow?['followers','views','idea']:[]).forEach(function(n){if(!v(n)){f[n].closest('.f').classList.add('bad');empty=empty||f[n]}})
   if(!f.age.value){var a=form.querySelector('[name=age]');a.closest('.f').classList.add('bad');empty=empty||a}
   if(empty)return problem('eFill',empty)
   if(!mail(v('email')))return problem('eEmail',f.email)
@@ -101,7 +101,7 @@ form.onsubmit=async function(e){
   try{
     var shot=null
     if(flow){try{shot=await shrink(f.stats.files[0])}catch(x){return problem('eImage',f.stats)}}
-    var r=await fetch('/api/family',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level:level,language:lang,name:v('name'),email:v('email'),country:v('country'),discipline:f.discipline.value,profile:link,followers:followers,views:views,stops:stops,idea:flow?v('idea'):null,minor:minor,parent:minor?v('parent'):null,consent:true,stats:shot,website:f.website.value})})
+    var r=await fetch('/api/family',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({level:level,language:lang,name:v('name'),email:v('email'),country:v('country'),discipline:f.discipline.value,size:f.size.value,profile:link,followers:followers,views:views,stops:stops,idea:flow?v('idea'):null,minor:minor,parent:minor?v('parent'):null,consent:true,stats:shot,website:f.website.value})})
     if(r.status===429)return problem('eMany');if(!r.ok)return problem('eNet')
     form.hidden=true;$('done').hidden=false;$('done').focus()
   }catch(x){problem('eNet')}finally{busy=false;$('send').disabled=false;paint()}

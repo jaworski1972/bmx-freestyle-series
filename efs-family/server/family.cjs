@@ -5,6 +5,7 @@ const hits=new Map()
 const mailOk=v=>typeof v==='string'&&v.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
 const text=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.trim().length<=max
 const whole=v=>Number.isInteger(v)&&v>=0&&v<=1e9
+const sizes=['128','140','152','164','XS','S','M','L','XL','XXL']
 const cities=['warsaw','bremen','poznan','bern']
 function tooMany(req){
   const key=String(req.headers['x-vercel-forwarded-for']||req.headers['x-real-ip']||'').split(',')[0].trim(),now=Date.now()
@@ -17,7 +18,7 @@ function clean(d){
   if(!d||typeof d!=='object')return null
   const flow=d.level==='flow'
   if(!flow&&d.level!=='family')return null
-  if(!['en','pl','de'].includes(d.language)||!['bmx','scooter'].includes(d.discipline)||d.consent!==true||typeof d.minor!=='boolean')return null
+  if(!['en','pl','de'].includes(d.language)||!['bmx','scooter'].includes(d.discipline)||d.consent!==true||!sizes.includes(d.size)||typeof d.minor!=='boolean')return null
   if(!text(d.name,2,120)||/[\/@:<>\d]|www\.|\.(com|net|org|pl|de|io|co|xyz|ru|info)\b/i.test(d.name)||!text(d.country,2,80)||!mailOk(d.email))return null
   if(!text(d.profile,12,300)||!/^https:\/\/([a-z0-9-]+\.)*(instagram|tiktok)\.com\/.+/.test(d.profile)||/[\s<>"]/.test(d.profile))return null
   const stops=Array.isArray(d.stops)?[...new Set(d.stops)]:[]
@@ -29,7 +30,7 @@ function clean(d){
     if(typeof d.stats!=='string'||d.stats.length>930000||!/^\/9j\/[A-Za-z0-9+/]+=*$/.test(d.stats))return null
     stats=d.stats
   }
-  return {level:d.level,language:d.language,name:d.name.trim().replace(/\s+/g,' '),email:d.email.trim().toLowerCase(),country:d.country.trim(),discipline:d.discipline,profile:d.profile,followers:flow?d.followers:null,views:flow?d.views:null,stops,idea:flow?d.idea.trim():null,minor:d.minor,parent:d.minor?d.parent.trim().toLowerCase():null,stats}
+  return {level:d.level,language:d.language,name:d.name.trim().replace(/\s+/g,' '),email:d.email.trim().toLowerCase(),country:d.country.trim(),discipline:d.discipline,size:d.size,profile:d.profile,followers:flow?d.followers:null,views:flow?d.views:null,stops,idea:flow?d.idea.trim():null,minor:d.minor,parent:d.minor?d.parent.trim().toLowerCase():null,stats}
 }
 async function save(a,hash){
   const {EFS_ALERTS_URL:url,EFS_ALERTS_KEY:key,EFS_ALERTS_WRITE:proof}=process.env

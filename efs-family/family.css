@@ -28,10 +28,11 @@
 .f small{font-weight:400;font-size:.875rem;color:#c6cde0}
 .fam .f>input,.fam textarea{width:100%;min-height:54px;padding:0 16px;border:1px solid #ffffff50;border-radius:8px;background:#0e111c;font:400 1rem var(--font);color:#fff;letter-spacing:0;height:auto}
 .fam textarea{padding:14px 16px;min-height:92px;resize:vertical}
+.fam .f>select{width:100%;min-height:54px;padding:0 14px;border:1px solid #ffffff50;border-radius:8px;background:#0e111c;font:400 1rem var(--font);color:#fff;position:static;opacity:1;height:auto}
 .fam .f>input[type=file]{padding:12px 14px;font-size:.875rem}
-.f>input:focus,.fam textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+.f>input:focus,.fam .f>select:focus,.fam textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
 .fam textarea::placeholder{color:#bcc2d0}
-.bad>input,.bad>textarea,.bad .pick span{border-color:#ffb1b8!important}
+.bad>input,.bad>select,.bad>textarea,.bad .pick span{border-color:#ffb1b8!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pick{position:relative;cursor:pointer;display:block}
