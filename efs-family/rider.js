@@ -133,7 +133,7 @@ function copier(text){var b=btn(T[o.lang].copy,function(){copy(text,b)},'lnk');r
 function home(){
   var t=T[o.lang],k=o.data.track
   return h('div',{class:'rider start'},h('div',{class:'rtop'},h('a',{href:'/',class:'rbrand'},h('img',{src:'/brand.png',width:'800',height:'275',alt:'European Freestyle Series'})),h('button',{type:'button',class:'accbtn',onclick:function(){go('account')}},t.acc,k.fix?h('i',{role:'img','aria-label':t.alert}):null)),
-    h('h1',{},t.make),h('div',{class:'show'},h('img',{src:'/overlays/start.webp?2',alt:'',width:'1120',height:'822'})),h('small',{class:'credit'},t.credit),h('p',{class:'rsub'},t.makeT),picker(t.pick,'big'),warn(),k.step===6?null:btn(t.haveReel,function(){reel=true;extra=false;go('publish')},'lnk mid'))
+    h('h1',{},t.make),h('div',{class:'show'},h('img',{src:'/overlays/start.webp?3',alt:'',width:'1120',height:'822'})),h('small',{class:'credit'},t.credit),h('p',{class:'rsub'},t.makeT),picker(t.pick,'big'),warn(),k.step===6?null:btn(t.haveReel,function(){reel=true;extra=false;go('publish')},'lnk mid'))
 }
 function account(){
   var t=T[o.lang],d=o.data,x=ctx(),k=x.k,end=k.state==='finished',check=k.state==='checking',title=f(t.t[x.n-1],x.c),flow=d.level==='flow',out=h('div',{class:'rider'}),link=function(){reel=extra=false;go('publish')}
