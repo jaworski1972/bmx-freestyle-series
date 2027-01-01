@@ -130,6 +130,8 @@ function room(){return [[.22,.32],[.78,.32],[.22,.54],[.78,.54],[.5,.43],[.5,.62
 function go(v,swap){view=v;note=trouble='';history[swap?'replaceState':'pushState']({efs:v},'');draw();scrollTo(0,0)}
 addEventListener('popstate',function(e){if(!o)return;var v=e.state&&e.state.efs||'home';if(v==='edit'&&!photo)v='home';view=v;note='';draw();scrollTo(0,0)})
 function back(){history.back()}
+// Only the stops this rider signed up for, without those already over. The current one always stays.
+function towns(){var now=new Date().toISOString().slice(0,10),k=o.data.track.stop;return Object.keys(city).filter(function(c){return c===k||(o.data.stops||[]).indexOf(c)>=0&&ends[c]>=now})}
 function names(stop){return {c:city[stop][o.lang],e:city[stop].en,i:T[o.lang].in[stop],w:span(stop)}}
 function ctx(){var k=o.data.track,n=k.step||k.plan[k.plan.length-1];return {k:k,c:names(k.stop),posts:k.plan.filter(function(p){return p<6}),n:n}}
 function top(left,mid,right){return h('div',{class:'rtop'},left||h('span'),mid||h('span'),right||h('span'))}
@@ -179,7 +181,7 @@ function edit(K){
     var old=shelf.querySelector('.tray5'),left=old?old.scrollLeft:0;strip=null
     tabs.replaceChildren.apply(tabs,t.tabs.map(function(n,i){return h('button',{type:'button',role:'tab','aria-selected':String(i===tab),onclick:function(){tab=i;note='';shelf.classList.remove('writing');if(i!==2&&S.sel&&S.sel.t!=='nick')S.sel=null;side();can.redraw()}},n)}))
     if(tab===0){strip=thumbs(K,can);return shelf.replaceChildren(strip)}
-    if(tab===1)return shelf.replaceChildren(h('div',{class:'towns',role:'group','aria-label':t.town},Object.keys(city).map(function(k){return h('button',{type:'button','aria-pressed':String(S.stop===k),onclick:function(){S.stop=k;marks();side()}},city[k][o.lang])})),h('div',{class:'heads',role:'group','aria-label':t.head},t.t.map(function(n,i){return h('button',{type:'button','aria-pressed':String(S.head===i+1),onclick:function(){if(i===5&&S.head!==6){was=S.shape;shape('story')}else if(i<5&&S.head===6)shape(was);S.head=i+1;marks();side()}},f(n.replace(' {e}','…'),{}))})))
+    if(tab===1)return shelf.replaceChildren(towns().length<2?'':h('div',{class:'towns',role:'group','aria-label':t.town},towns().map(function(k){return h('button',{type:'button','aria-pressed':String(S.stop===k),onclick:function(){S.stop=k;marks();side()}},city[k][o.lang])})),h('div',{class:'heads',role:'group','aria-label':t.head},t.t.map(function(n,i){return h('button',{type:'button','aria-pressed':String(S.head===i+1),onclick:function(){if(i===5&&S.head!==6){was=S.shape;shape('story')}else if(i<5&&S.head===6)shape(was);S.head=i+1;marks();side()}},f(n.replace(' {e}','…'),{}))})))
     if(tab===3){
       if(mine.name==null)mine.name=o.data.name.split(' ')[0].slice(0,16)
       var name=h('input',{type:'text',maxlength:'16',autocomplete:'off',enterkeyhint:'done',oninput:function(){mine.name=name.value;typed()}}),line=h('input',{type:'text',maxlength:'22',autocomplete:'off',enterkeyhint:'done',oninput:function(){mine.line=line.value;typed()}}),show=h('input',{type:'checkbox',onchange:function(){mine.show=show.checked;keep();can.redraw()}})
