@@ -32,7 +32,7 @@
 .fam .f>input[type=file]{padding:12px 14px;font-size:.875rem}
 .f>input:focus,.fam .f>select:focus,.fam textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
 .fam textarea::placeholder{color:#bcc2d0}
-.bad>input,.bad>select,.bad>textarea,.bad .pick span{border-color:#ffb1b8!important}
+.bad .who,.bad>input,.bad>select,.bad>textarea,.bad .pick span{border-color:#ffb1b8!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .pick{position:relative;cursor:pointer;display:block}
@@ -63,3 +63,5 @@
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.first ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.fhero{background-position:0 0,0 0,72% 20%}.fam h1{margin:18px 0 26px;text-align:left;transform-origin:left bottom;font-size:min(14.4vw,5.5rem)}.fam h1 span{margin:0}.fam .eyebrow{justify-content:flex-start}}
 @media(max-width:560px){.grid,.first ol{grid-template-columns:minmax(0,1fr)}.stops{grid-template-columns:1fr 1fr}}
+
+.who{display:flex;align-items:center;min-height:54px;border:1px solid #ffffff50;border-radius:8px;background:#0e111c;min-width:0}.who:focus-within{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}.fam .who select{position:static;opacity:1;flex:none;width:auto;height:52px;padding:0 8px 0 14px;border:0;border-right:1px solid #ffffff30;background:#0e111c;border-radius:8px 0 0 8px;font:400 1rem var(--font);color:#fff}.who i{font-style:normal;font-weight:400;font-size:1rem;color:#c6cde0;padding-left:12px}.fam .who input{flex:1;min-width:0;height:52px;padding:0 14px 0 3px;border:0;background:none;font:400 1rem var(--font);color:#fff}.who select:focus,.who input:focus{outline:0}#seen a{color:var(--a);overflow-wrap:anywhere}
