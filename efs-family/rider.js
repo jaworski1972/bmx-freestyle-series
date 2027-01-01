@@ -204,7 +204,7 @@ function publish(K){
   out.append(h('div',{class:'ticks'},(stories?t.stips:t.tips).map(function(s){return h('label',{class:'tick'},h('input',{type:'checkbox'}),h('span',{html:s}))})),h('a',{class:'big line',href:'https://www.instagram.com/',target:'_blank',rel:'noopener noreferrer'},t.ig))
   if(wait){out.append(h('p',{class:'info'},f(t.later,{d:day(k.from)})));return out}
   var inp=h('input',{type:'text',inputmode:'url',autocapitalize:'none',spellcheck:'false',autocomplete:'off',maxlength:'400',placeholder:'instagram.com/…',required:true}),send=h('button',{class:'big',type:'submit'},t.add)
-  out.append(h('form',{class:'linkf',onsubmit:async function(e){e.preventDefault();if(busy)return;busy=true;send.disabled=true;var r=await o.save(inp.value,extra);busy=false;send.disabled=false;if(r.data){o.data=r.data;extra=reel=false;S=null;photo=null;history.replaceState({efs:'home'},'');go('account')}else{note=r.error;var v=inp.value;draw();var n=root.querySelector('.linkf input');n.value=v;n.focus()}}},h('label',{class:'f'},stories?t.linkS:t.link,h('div',{class:'pastebox'},inp,navigator.clipboard&&navigator.clipboard.readText?h('button',{type:'button',onclick:function(){navigator.clipboard.readText().then(function(v){inp.value=v.trim()},function(){inp.focus()})}},t.paste):null)),warn(),send))
+  out.append(h('form',{class:'linkf',onsubmit:async function(e){e.preventDefault();if(busy)return;busy=true;send.disabled=true;var r=await o.save(inp.value,extra);busy=false;send.disabled=false;if(!o)return;if(r.data){o.data=r.data;extra=reel=false;S=null;photo=null;history.replaceState({efs:'home'},'');go('account')}else{note=r.error;var v=inp.value;draw();var n=root.querySelector('.linkf input');n.value=v;n.focus()}}},h('label',{class:'f'},stories?t.linkS:t.link,h('div',{class:'pastebox'},inp,navigator.clipboard&&navigator.clipboard.readText?h('button',{type:'button',onclick:function(){navigator.clipboard.readText().then(function(v){inp.value=v.trim()},function(){inp.focus()})}},t.paste):null)),warn(),send))
   return out
 }
 var turn=0
@@ -217,6 +217,6 @@ function draw(){
 return {
   // opts: data, lang, save(url,extra) -> {data}|{error}
   mount:function(el,opts){var first=!o||o.data!==opts.data;root=el;o=opts;if(first||!history.state||!history.state.efs){if(opts.reset){view='home';S=null;photo=null}history.replaceState({efs:view},'')}draw();kit().catch(function(){})},
-  leave:function(){o=null;document.querySelector('.pan').classList.remove('focus','inacc');document.documentElement.classList.remove('editing')}
+  leave:function(){o=null;turn++;view='home';S=null;photo=null;extra=reel=false;document.querySelector('.pan').classList.remove('focus','inacc');document.documentElement.classList.remove('editing')}
 }
 })()
