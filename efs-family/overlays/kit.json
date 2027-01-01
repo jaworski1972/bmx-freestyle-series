@@ -1,0 +1,13 @@
+{
+  "live": false,
+  "colors": ["#ffffff", "#53e2f5", "#5abbff", "#b49aff", "#05070c"],
+  "frames": [],
+  "stickers": [
+    {"id": "marks", "src": "stickers/marks.svg", "tint": true, "name": {"en": "Stripes", "pl": "Paski", "de": "Streifen"}},
+    {"id": "bolt", "src": "stickers/bolt.svg", "tint": true, "name": {"en": "Bolt", "pl": "Błyskawica", "de": "Blitz"}},
+    {"id": "arrow", "src": "stickers/arrow.svg", "tint": true, "name": {"en": "Arrow", "pl": "Strzałka", "de": "Pfeil"}},
+    {"id": "star", "src": "stickers/star.svg", "tint": true, "name": {"en": "Star", "pl": "Gwiazda", "de": "Stern"}},
+    {"id": "ring", "src": "stickers/ring.svg", "tint": true, "name": {"en": "Ring", "pl": "Okrąg", "de": "Ring"}},
+    {"id": "zigzag", "src": "stickers/zigzag.svg", "tint": true, "name": {"en": "Zigzag", "pl": "Zygzak", "de": "Zickzack"}}
+  ]
+}

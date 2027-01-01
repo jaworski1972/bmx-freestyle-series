@@ -22,7 +22,7 @@ async function rpc(p,name='efs_family_panel_2027'){
   if(!r.ok)throw Error('database '+r.status)
   return r.json()
 }
-const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,language:d.member.language,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
+const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,discipline:d.member.discipline,country:d.member.country,language:d.member.language,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
 const origin='https://freestyleseries.com'
 const later=p=>waitUntil(Promise.resolve(p).catch(e=>console.error('EFS panel mail',e.message)))
 module.exports=async function panel(req,res){
