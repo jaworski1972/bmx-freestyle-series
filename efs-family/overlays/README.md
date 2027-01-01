@@ -1,6 +1,6 @@
 # EFS overlays
 
-**Ready-made** (`overlays/{style}/{name}-{feed|story}.webp`, transparent, 1080×1350 and 1080×1920). Styles: `wlepka`, `tusz`, `echo`, `flaga`, listed in `kit.json`. Names: `im-in`, `road-to-{warsaw|bremen|poznan|bern}`, `trick-time`, `my-setup`, `see-you-in-{city}`, and `live-from-{city}` (story only). Design by Codex.
+**Ready-made** (`overlays/{style}/{name}-{feed|story}.webp`, transparent, 1080×1350 and 1080×1920). Styles are listed in `kit.json` (`nick` says where the rider's name starts: side and distance from the bottom). Sources and generator: `efs-overlay-source/`. Names: `im-in`, `road-to-{warsaw|bremen|poznan|bern}`, `trick-time`, `my-setup`, `see-you-in-{city}`, and `live-from-{city}` (story only). `wlepka`, `tusz`, `echo`, `flaga`, `punkty`, `kontur`, `pieczec` and `myshot` are based on designs by Codex.
 
 **Creator** (`kit.json`): `colors`, `stickers`, `frames`, and `live`. While `live` is false only the admin sees the overlays and the creator.
 

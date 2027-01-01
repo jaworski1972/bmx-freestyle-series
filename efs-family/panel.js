@@ -106,7 +106,7 @@ function overlays(i,stop,admin,ready){
   var drag=null;can.onpointerdown=function(e){if(!photo)return;drag=[e.clientX,e.clientY];can.setPointerCapture(e.pointerId)};can.onpointermove=function(e){if(!drag)return;var k=can.width/can.clientWidth,s=Math.max(can.width/photo.width,can.height/photo.height)*pos.z,a=can.width-photo.width*s,b=can.height-photo.height*s,c=function(v){return Math.min(1,Math.max(0,v))};if(a<-1)pos.x=c(pos.x+(e.clientX-drag[0])*k/a);if(b<-1)pos.y=c(pos.y+(e.clientY-drag[1])*k/b);drag=[e.clientX,e.clientY];paint()};can.onpointerup=can.onpointercancel=function(){drag=null}
   function choice(name,items,now,set){return h('div',{class:'seg',role:'group','aria-label':name},items.map(function(v){return h('button',{type:'button','aria-pressed':String(v[0]===now),onclick:function(e){set(v[0]);e.currentTarget.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===e.currentTarget))});paint()}},v[1])}))}
   box.append(i===5?'':choice(t.oLook,t.t.slice(0,5).map(function(n,k){return [k,k===4?'See you in '+c.e:f(n,c)]}),look.n,function(v){look.n=v}),i===5?'':choice(t.oLook,[['feed',t.oFeed],['story',t.oStory]],shape,function(v){shape=v}),can,h('label',{class:'f zoom'},t.oZoom,zoom))
-  EFSCreator.kit().then(function(K){var S=K.styles||[];if(!S.length||!K.live&&!admin)return
+  EFSCreator.kit().then(function(K){var S=(K.styles||[]).filter(function(v){return ['wlepka','tusz','echo','flaga'].indexOf(v.id)>=0});if(!S.length||!K.live&&!admin)return
     if(!S.some(function(v){return v.id===style}))style=S[0].id
     if(S.length>1)box.prepend(choice(t.oStyle,S.map(function(v){return [v.id,v.name[tl]||v.name.en]}),style,function(v){style=v}));paint()}).catch(function(){})
   return box
