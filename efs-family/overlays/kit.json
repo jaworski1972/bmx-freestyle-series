@@ -3,7 +3,11 @@
   "colors": ["#ffffff", "#53e2f5", "#5abbff", "#b49aff", "#05070c"],
   "frames": [],
   "stickers": [
-    {"id": "marks", "src": "stickers/marks.svg", "tint": true, "name": {"en": "Stripes", "pl": "Paski", "de": "Streifen"}},
+    {"id": "symbol-color", "src": "stickers/symbol-color.svg", "name": {"en": "EFS symbol", "pl": "Sygnet EFS", "de": "EFS-Zeichen"}},
+    {"id": "symbol", "src": "stickers/symbol.svg", "tint": true, "name": {"en": "EFS symbol, one colour", "pl": "Sygnet EFS, jeden kolor", "de": "EFS-Zeichen, einfarbig"}},
+    {"id": "stripes-color", "src": "stickers/stripes-color.svg", "name": {"en": "Stripes", "pl": "Trzy paski", "de": "Streifen"}},
+    {"id": "stripes", "src": "stickers/stripes.svg", "tint": true, "name": {"en": "Stripes, one colour", "pl": "Trzy paski, jeden kolor", "de": "Streifen, einfarbig"}},
+    {"id": "logo", "src": "../brand.png", "name": {"en": "EFS logo", "pl": "Logo EFS", "de": "EFS-Logo"}},
     {"id": "bolt", "src": "stickers/bolt.svg", "tint": true, "name": {"en": "Bolt", "pl": "Błyskawica", "de": "Blitz"}},
     {"id": "arrow", "src": "stickers/arrow.svg", "tint": true, "name": {"en": "Arrow", "pl": "Strzałka", "de": "Pfeil"}},
     {"id": "star", "src": "stickers/star.svg", "tint": true, "name": {"en": "Star", "pl": "Gwiazda", "de": "Stern"}},
