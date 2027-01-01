@@ -25,7 +25,7 @@
 .demo{position:sticky;top:0;z-index:5;background:#1b2030;border-bottom:1px solid #53e2f580}.demo>div{max-width:920px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.875rem}.demo select{min-height:44px;border-radius:8px;border:1px solid #8392ad;background:#0e111c;color:#fff;padding:0 10px;font:inherit}.demo button{min-height:44px;padding:0 14px;border:1px solid #8392ad;border-radius:8px;font-weight:700}
 .focus .demo{display:none}.demo>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.demo>div>*{flex:none}
 .tabs3 button,.seg2 button{text-align:center;justify-content:center;display:flex;align-items:center}.thumbs.tall button{flex-basis:62px}
-.thumbs .dice{position:sticky;left:0;z-index:1;box-shadow:0 0 0 6px #080a10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #8392ad;background:#1b2130;font-weight:700;font-size:.8125rem}
+
 .heads button{flex:none;min-height:44px;padding:0 14px;border:1px solid #ffffff50;border-radius:8px;font-weight:700;font-size:.875rem;white-space:nowrap}.heads [aria-pressed=true]{border-color:var(--a);background:#193440}
 
 /* editor: fixed to the screen, no page scrolling */
@@ -34,9 +34,11 @@
 .editor .rtop{flex:none}.editor .rtop>span{min-width:72px}.big.small{width:auto;min-height:44px;padding:0 18px;font-size:.94rem;min-width:72px}
 .editor .view{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}.editor .stage{max-height:100%;max-width:100%}
 .tabs4{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #aeb8db37}.tabs4 button{min-height:44px;font-weight:700;font-size:.94rem;color:#9aa3b8;display:flex;align-items:center;justify-content:center}.tabs4 [aria-selected=true]{color:#fff;box-shadow:inset 0 -3px var(--a)}
-.shelf{flex:none;height:128px;display:flex;flex-direction:column;justify-content:center;gap:8px}.shelf .thumbs{margin:0 -16px;padding:0 16px;align-items:center}.shelf .thumbs .dice{align-self:stretch}.shelf .thumbs.tall button{flex-basis:64px}
+.shelf{flex:none;height:136px;display:flex;flex-direction:column;justify-content:center;gap:8px}.shelf .thumbs{margin:0 -16px;padding:0 16px;align-items:center}.shelf .thumbs.tall button{flex-basis:64px}
 .shelf .heads{flex-wrap:wrap;overflow:visible;margin:0;padding:0;justify-content:center}.shelf .heads button{min-height:38px;padding:0 12px}
 .shelf .tray5{margin:0 -16px;padding:0 16px;flex:none}.shelf .tune{min-height:44px}.shelf .dots{gap:2px;flex-wrap:nowrap}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fam .pair .f{gap:4px;font-size:.8125rem}.fam .pair .f>input{min-height:46px;padding:0 12px;font-size:1rem}.shelf .tick{gap:8px}
-@media(max-height:560px){.shelf{height:112px}.editor{gap:4px!important}}
+@media(max-height:560px){.shelf{height:124px}.shelf .heads{gap:6px}.shelf .heads button{min-height:36px}.shelf .tray5 button{height:58px}.editor{gap:4px!important}}
 .typing .rtop,.typing .tabs4{display:none}.typing .shelf{height:auto}.typing .shelf .tune{display:none}
+/* strips move sideways only */
+.editor{touch-action:none}.editor .thumbs,.editor .tray5{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;padding-top:3px;padding-bottom:3px}.editor input{touch-action:manipulation}
