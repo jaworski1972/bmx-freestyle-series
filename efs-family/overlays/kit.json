@@ -1,5 +1,5 @@
 {
-  "live": false,
+  "live": true,
   "colors": ["#ffffff", "#53e2f5", "#5abbff", "#b49aff", "#05070c"],
   "styles": [
     {"id": "wlepka", "name": {"en": "Sticker", "pl": "Wlepka", "de": "Sticker"}},
