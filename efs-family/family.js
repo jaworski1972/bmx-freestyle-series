@@ -85,11 +85,11 @@ function account(v,app){
   n=n.replace(/^@+/,'').trim();return /^[\w.]{2,30}$/.test(n)?{app:app,name:n}:null
 }
 function profile(v,app){var a=account(v,app);return a?a.app==='tiktok'?'https://www.tiktok.com/@'+a.name:'https://www.instagram.com/'+a.name+'/':''}
-// Shows the finished address, so a typo is easy to spot.
+// The address in front of the field is fixed; a pasted link is cut down to the name.
 function seen(tidy){
-  var f=form.elements,a=account(f.profile.value,f.platform.value),box=$('seen'),link=box.firstElementChild;box.hidden=!a;if(!a)return
-  if(/[\/]/.test(f.profile.value))tidy=true;if(tidy){f.platform.value=a.app;f.profile.value=a.name}
-  link.href=profile(a.name,a.app);link.textContent=link.href.replace('https://www.','').replace(/\/$/,'')
+  var f=form.elements,a=account(f.profile.value,f.platform.value)
+  if(a&&(tidy||/[\/]/.test(f.profile.value))){f.platform.value=a.app;f.profile.value=a.name}
+  $('site').textContent=f.platform.value==='tiktok'?'tiktok.com/@':'instagram.com/'
 }
 // Asks Instagram for the picture and follower count; then the rider doesn't type the number.
 var found=null,asked='',asking=null,wait=0
@@ -106,7 +106,7 @@ function lookup(now){
     if(asking!==me)return;asking=null;if(d.state==='ok'&&d.followers!=null){found=d;f.followers.value=String(d.followers);f.followers.closest('.f').classList.remove('bad')}else $('noface').hidden=d.state!=='none';face()})}
   if(now)run();else wait=setTimeout(run,900)
 }
-form.elements.profile.addEventListener('input',function(e){seen(e.inputType==='insertFromPaste');lookup(e.inputType==='insertFromPaste')});form.elements.profile.addEventListener('blur',function(){seen(true);lookup(true)});form.elements.platform.addEventListener('change',function(){seen();lookup(true)})
+form.elements.profile.addEventListener('input',function(e){seen(e.inputType==='insertFromPaste');lookup(e.inputType==='insertFromPaste')});form.elements.profile.addEventListener('blur',function(){seen(true);lookup(true)});form.querySelectorAll('[name=platform]').forEach(function(e){e.addEventListener('change',function(){seen();lookup(true)})})
 function shrink(file){return new Promise(function(ok,no){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){var s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);var d=c.toDataURL('image/jpeg',.8);if(d.length>9e5)d=c.toDataURL('image/jpeg',.5);d.length>9e5?no():ok(d.split(',')[1])};img.onerror=function(){URL.revokeObjectURL(url);no()};img.src=url})}
 form.onsubmit=async function(e){
   e.preventDefault();if(busy)return;clear();lookup(true);if(asking){busy=true;paint();await asking;busy=false;paint()}
