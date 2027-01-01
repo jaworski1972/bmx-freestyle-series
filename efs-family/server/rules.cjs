@@ -36,6 +36,7 @@ function track(member,posts,now=new Date()){
 function link(v){
   if(typeof v!=='string'||v.length>400)return ''
   v=v.trim();if(!/^https?:\/\//i.test(v))v='https://'+v
-  try{const u=new URL(v);return /(^|\.)(instagram|tiktok)\.com$/i.test(u.hostname)&&/^\/.{3,}/.test(u.pathname)?('https://'+u.hostname+u.pathname).slice(0,300):''}catch{return ''}
+  try{const u=new URL(v);const ok=/(^|\.)instagram\.com$/i.test(u.hostname)?/^\/([\w.]+\/)?(p|reel|reels|tv|share|stories|s)\/.{3,}/i.test(u.pathname):/^v[mt]\.tiktok\.com$/i.test(u.hostname)?/^\/.{3,}/.test(u.pathname):/(^|\.)tiktok\.com$/i.test(u.hostname)&&/^\/(@[\w.]+\/(video|photo)\/\d+|t\/.{3,})/i.test(u.pathname)
+    return ok?('https://'+u.hostname+u.pathname).slice(0,300):''}catch{return ''}
 }
 module.exports={stops,track,link,plus,entryStep,merchStep}
