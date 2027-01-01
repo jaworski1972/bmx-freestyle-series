@@ -1,6 +1,12 @@
 {
   "live": false,
   "colors": ["#ffffff", "#53e2f5", "#5abbff", "#b49aff", "#05070c"],
+  "styles": [
+    {"id": "wlepka", "name": {"en": "Sticker", "pl": "Wlepka", "de": "Sticker"}},
+    {"id": "tusz", "name": {"en": "Ink", "pl": "Tusz", "de": "Tusche"}},
+    {"id": "echo", "name": {"en": "Echo", "pl": "Echo", "de": "Echo"}},
+    {"id": "flaga", "name": {"en": "Flag", "pl": "Flaga", "de": "Flagge"}}
+  ],
   "frames": [],
   "stickers": [
     {"id": "symbol-color", "src": "stickers/symbol-color.svg", "name": {"en": "EFS symbol", "pl": "Sygnet EFS", "de": "EFS-Zeichen"}},

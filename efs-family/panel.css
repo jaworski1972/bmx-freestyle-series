@@ -48,3 +48,4 @@
 .mtools{display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-height:96px}.mtools .zoom{width:100%}
 .dots{display:flex;flex-wrap:wrap;gap:6px}.dots button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:0;display:grid;place-items:center}.dots button:before{content:"";width:30px;height:30px;border-radius:50%;background:var(--c);border:1px solid #ffffff80}.dots button[aria-pressed=true]{border-color:var(--a)}
 .tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.tray button{aspect-ratio:1;border:1px solid #ffffff50;border-radius:8px;background:#232a3a;padding:0;display:grid;place-items:center}.overlay .tray canvas{width:76%;background:none;border-radius:0;cursor:pointer;touch-action:auto}
+.trial{display:flex;flex-direction:column;gap:10px;margin-top:16px}

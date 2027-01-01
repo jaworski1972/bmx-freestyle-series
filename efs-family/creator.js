@@ -134,5 +134,5 @@ function mount(o){
   }
   return box
 }
-return {mount:mount}
+return {mount:mount,kit:kit}
 })()
