@@ -3,6 +3,7 @@ const crypto=require('node:crypto')
 const {waitUntil}=require('@vercel/functions')
 const {track,link,stops}=require('./rules.cjs')
 const {send:mail,write,won}=require('./mail.cjs')
+const ig=require('./instagram.cjs')
 const sha=v=>crypto.createHash('sha256').update(v).digest('hex')
 const key=()=>crypto.randomBytes(32).toString('base64url')
 const mailOk=v=>typeof v==='string'&&v.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
@@ -22,7 +23,7 @@ async function rpc(p,name='efs_family_panel_2027'){
   if(!r.ok)throw Error('database '+r.status)
   return r.json()
 }
-const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,discipline:d.member.discipline,country:d.member.country,language:d.member.language,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
+const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,discipline:d.member.discipline,country:d.member.country,language:d.member.language,insta:ig.on()&&!!ig.user(d.member.profile),track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
 const origin='https://freestyleseries.com'
 const later=p=>waitUntil(Promise.resolve(p).catch(e=>console.error('EFS panel mail',e.message)))
 module.exports=async function panel(req,res){
@@ -82,8 +83,15 @@ module.exports=async function panel(req,res){
     if(d.action==='leave'){await rpc({action:'leave',session});cookie('',0);return send(200)}
     const me=await rpc({action:'me',session})
     if(!me.role){cookie('',0);return send(401)}
-    if(d.action==='me')return send(200,me.role==='admin'?me:view(me))
+    if(d.action==='me')return send(200,me.role==='admin'?{...me,insta:ig.on()}:view(me))
     if(me.role==='rider'){
+      // The rider's latest posts, so they can tap one instead of copying its link.
+      if(d.action==='recent'){
+        const name=ig.on()&&ig.user(me.member.profile);if(!name)return send(200,{state:'none'})
+        const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
+        const used=new Set(me.posts.map(p=>ig.code(p.url)))
+        return send(200,{state:'ok',posts:a.posts.filter(p=>!used.has(ig.code(p.url))&&Date.now()-Date.parse(p.at)<30*864e5).slice(0,5).map(p=>({url:p.url,caption:p.caption.slice(0,90),at:p.at,reel:p.reel}))})
+      }
       if(d.action!=='save')return send(400)
       const url=link(d.url),t=track(me.member,me.posts)
       if(!url)return send(422,{error:'link'})
@@ -97,6 +105,13 @@ module.exports=async function panel(req,res){
       return send(200,view(r))
     }
     if(!id(d.id))return send(422)
+    if(d.action==='insta'){
+      const p=me.posts.find(x=>x.id===d.id),who=p?me.members.find(x=>x.id===p.member_id):me.applications.find(x=>x.id===d.id)||me.members.find(x=>x.id===d.id),name=ig.on()&&who&&ig.user(who.profile)
+      if(!name)return send(200,{state:'off'})
+      const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
+      const m=p&&ig.code(p.url)?a.posts.find(x=>ig.code(x.url)===ig.code(p.url)):null
+      return send(200,{state:'ok',followers:a.followers,post:m?{at:m.at,likes:m.likes,comments:m.comments,views:m.views,tagged:/@freestyleseriescom\b/i.test(m.caption)}:null})
+    }
     if(d.action==='stats'){const r=await rpc({action:'stats',session,id:d.id});return send(200,{image:String(r.image||'').replace(/\s/g,'')})}
     if(d.action==='application'&&['accept','family','reject'].includes(d.decision)){
       const t=key(),r=await rpc({action:'application',session,id:d.id,decision:d.decision,...(d.decision!=='reject'?{hash:sha(t)}:{})})
