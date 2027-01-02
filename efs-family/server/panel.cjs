@@ -4,6 +4,7 @@ const {waitUntil}=require('@vercel/functions')
 const {track,link,stops}=require('./rules.cjs')
 const {send:mail,write,won}=require('./mail.cjs')
 const ig=require('./instagram.cjs')
+const stats=require('./stats.cjs')
 const sha=v=>crypto.createHash('sha256').update(v).digest('hex')
 const key=()=>crypto.randomBytes(32).toString('base64url')
 const mailOk=v=>typeof v==='string'&&v.length<=254&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
@@ -23,11 +24,12 @@ async function rpc(p,name='efs_family_panel_2027'){
   if(!r.ok)throw Error('database '+r.status)
   return r.json()
 }
+const numbers=p=>rpc(p,'efs_family_stats_2027')
 const view=d=>({role:'rider',name:d.member.name,level:d.member.level,approved:d.member.approved===true,size:d.member.size||null,discipline:d.member.discipline,country:d.member.country,language:d.member.language,insta:ig.on()&&ig.user(d.member.profile)||false,stops:d.member.stops,track:track(d.member,d.posts),posts:d.posts.map(p=>({step:p.step,stop:p.stop,url:p.url,status:p.status,added:p.added_at}))})
 const latest=(posts,used=new Set())=>posts.filter(p=>!used.has(ig.code(p.url))&&Date.now()-Date.parse(p.at)<30*864e5).slice(0,5).map(p=>({url:p.url,caption:p.caption.slice(0,90),at:p.at,reel:p.reel}))
 const origin='https://freestyleseries.com'
 const later=p=>waitUntil(Promise.resolve(p).catch(e=>console.error('EFS panel mail',e.message)))
-module.exports=async function panel(req,res){
+const panel=async function panel(req,res){
   const send=(s,body)=>{res.setHeader('Cache-Control','private, no-store');res.setHeader('Content-Type','application/json; charset=utf-8');res.statusCode=s;res.end(JSON.stringify(body||{ok:s===200}))}
   const cookie=(v,age)=>res.setHeader('Set-Cookie',`__Host-efs=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`)
   try{
@@ -50,6 +52,11 @@ module.exports=async function panel(req,res){
       const a=await ig.look(name);if(a.state!=='ok')return send(200,{state:a.state})
       if(d.posts===true)return send(200,{state:'ok',name:a.user,posts:latest(a.posts)})
       return send(200,{state:'ok',name:a.user,followers:a.followers,picture:await ig.face(a.picture)})
+    }
+    // A sponsor or a host city opens a private link. They get totals only.
+    if(d.action==='report'){
+      if(typeof d.token!=='string'||!/^[\w-]{43}$/.test(d.token))return send(422)
+      const r=await numbers({action:'shared',hash:sha(d.token)});return r.ok?send(200,stats.sum(r,r.scope)):send(410)
     }
     if(d.action==='login'){
       if(!mailOk(d.email))return send(422)
@@ -100,6 +107,7 @@ module.exports=async function panel(req,res){
         const used=new Set(me.posts.map(p=>ig.code(p.url)))
         return send(200,{state:'ok',posts:latest(a.posts,used)})
       }
+      if(d.action==='mine'){const r=await numbers({action:'mine',session});return r.ok&&r.members.length?send(200,stats.mine(r)):send(200,{})}
       if(d.action!=='save')return send(400)
       const url=link(d.url),t=track(me.member,me.posts)
       if(!url)return send(422,{error:'link'})
@@ -112,7 +120,16 @@ module.exports=async function panel(req,res){
       later(mail({to:['pjaworski@urbansports.foundation'],subject:'EFS: publikacja do sprawdzenia, '+me.member.name,text:`${me.member.name} (EFS ${me.member.level==='flow'?'Flow':'Family'})\n${url}\n\nSprawdź: ${origin}/panel`}))
       return send(200,view(r))
     }
+    if(d.action==='numbers'||d.action==='measure'){
+      if(d.action==='measure'&&!(await stats.collect(numbers)).ok)return send(409)
+      const r=await numbers({action:'report',session});return r.ok?send(200,stats.full(r)):send(409)
+    }
+    if(d.action==='share'){
+      if(!stats.scopes.includes(d.scope))return send(422)
+      const t=key(),r=await numbers({action:'share',session,scope:d.scope,hash:sha(t)});return r.ok?send(200,{url:'https://'+(process.env.VERCEL_ENV==='production'?'freestyleseries.com':req.headers.host)+'/report#'+t}):send(409)
+    }
     if(!id(d.id))return send(422)
+    if(d.action==='close'){const r=await numbers({action:'close',session,id:d.id});return send(r.ok?200:409)}
     if(d.action==='insta'){
       const p=me.posts.find(x=>x.id===d.id),who=p?me.members.find(x=>x.id===p.member_id):me.applications.find(x=>x.id===d.id)||me.members.find(x=>x.id===d.id),name=ig.on()&&who&&ig.user(who.profile)
       if(!name)return send(200,{state:'off'})
@@ -142,3 +159,6 @@ module.exports=async function panel(req,res){
     return send(400)
   }catch(e){console.error('EFS panel',e.message);return send(503)}
 }
+module.exports=panel
+// Called every night by api/efs-stats.js.
+module.exports.nightly=()=>stats.collect(numbers)

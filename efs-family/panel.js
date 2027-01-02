@@ -13,7 +13,7 @@ if(!T[lang])lang='en'
 var hash=location.hash.match(/^#([tcg])=([\w-]{43})$/)||[],kind=hash[1],token=hash[2],child='';if(token)history.replaceState(null,'',location.pathname+location.search)
 function h(tag,attrs){var e=document.createElement(tag);attrs=attrs||{};Object.keys(attrs).forEach(function(k){var v=attrs[k];if(v===false||v==null)return;if(k.slice(0,2)==='on')e[k]=v;else if(k==='style')e.style.cssText=v;else e.setAttribute(k,v===true?'':v)});for(var i=2;i<arguments.length;i++)[].concat(arguments[i]).forEach(function(c){if(c!=null&&c!==false)e.append(c)});return e}
 function f(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
-function day(d){return new Intl.DateTimeFormat(lang==='en'?'en-GB':lang,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d.slice(0,10)+'T12:00:00Z'))}
+function day(d){return new Intl.DateTimeFormat(mode==='stats'?'pl':lang==='en'?'en-GB':lang,{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d.slice(0,10)+'T12:00:00Z'))}
 async function call(body){var r;try{r=await fetch('/api/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){return {status:0}}var j=null;try{j=await r.json()}catch(e){}return {status:r.status,body:j||{}}}
 function fail(r){var t=T[lang];msg=r.status===429?t.many:r.body&&r.body.error==='same'?t.eSame:r.body&&r.body.error==='closed'?t.eClosed:r.status===422?t.eLink:t.net}
 async function load(){var r=await call({action:'me'});if(r.status===200){data=r.body;mode=data.role;if(mode==='rider'&&!q.get('lang'))lang=data.language}else if(r.status===401){mode='login'}else{mode='login';msg=T[lang].net}draw()}
@@ -36,8 +36,29 @@ function rider(){
   var spot=h('div')
   setTimeout(function(){if(mode!=='rider')return;EFSRider.mount(spot,{data:data,lang:lang,setLang:function(l){lang=l;draw()},leave:async function(){await call({action:'leave'});EFSRider.leave();data=null;mode='login';msg='';draw()},
     save:async function(url,extra){var r=await call({action:'save',url:url,extra:extra});if(r.status===200){data=r.body;return {data:data}}if(r.status===401){EFSRider.leave();mode='login';msg='';draw();return {error:''}}fail(r);var e=msg;msg='';return {error:e}},
+    mine:data.approved?async function(){var r=await call({action:'mine'});return r.status===200?r.body:{}}:null,
     recent:data.insta?async function(){var r=await call({action:'recent'});return r.status===200?r.body:{}}:null})},0)
   return spot
+}
+// Two views for the admin: decisions, and the season's numbers with links for sponsors and cities.
+function views(now){return h('div',{class:'views2',role:'group','aria-label':'Widok'},[['admin','Decyzje'],['stats','Statystyki']].map(function(v){return h('button',{type:'button','aria-pressed':String(v[0]===now),onclick:function(){if(v[0]===now)return;mode=v[0];msg='';draw()}},v[1])}))}
+var nums=null,scope='all',made=null
+function numbers(){
+  var N=EFSStats.num('pl'),out=h('section',{class:'wide top adm'},h('h1',{},'Panel EFS'),views('stats'),problem()),title=function(x){return x==='all'?'Cała seria':city[x].pl}
+  var get=async function(body){if(busy)return;busy=true;draw();var r=await call(body);busy=false;if(r.status===401){data=null;mode='login'}if(r.status===200){nums=r.body;msg=''}else msg='Nie udało się pobrać statystyk. Spróbuj ponownie.';if(mode==='stats'||mode==='login')draw()}
+  if(!nums){out.append(h('p',{class:'sub',role:'status'},busy?'Wczytuję statystyki…':''));if(!busy&&!msg)setTimeout(function(){if(mode==='stats'&&!nums)get({action:'numbers'})},0);else if(!busy)out.append(h('button',{type:'button',class:'ghost',onclick:function(){msg='';draw()}},'Wczytaj ponownie'));return out}
+  var s=nums.sums[scope]
+  out.append(h('div',{class:'scopes',role:'group','aria-label':'Zakres'},['all','warsaw','bremen','poznan','bern'].map(function(x){return h('button',{type:'button','aria-pressed':String(x===scope),onclick:function(){scope=x;made=null;draw()}},title(x))})))
+  out.append(h('p',{class:'sub',style:'margin-top:20px'},s.asOf?'Stan na '+day(s.asOf)+'. Liczby odświeżają się same co noc.':'Pierwszy pomiar zrobi się w nocy. Możesz też zacząć teraz.'),h('button',{type:'button',class:'textbtn',disabled:busy,onclick:function(){get({action:'measure'})}},busy?'Pobieram z Instagrama…':'Odśwież teraz'))
+  out.append(EFSStats.render(s,'pl'))
+  var list=nums.riders.filter(function(r){return scope==='all'||r.stops.indexOf(scope)>=0}).map(function(r){r.up=r.measured?r.followers-r.start:null;return r}).sort(function(a,b){return (b.up==null?-1e12:b.up)-(a.up==null?-1e12:a.up)})
+  out.append(h('h2',{class:'count'},'Wzrost riderów'),h('p',{class:'sub'},'Od największego przyrostu. Tę listę widzisz tylko Ty.'))
+  out.append(list.length?h('div',{class:'table stable growth',tabindex:'0',role:'region','aria-label':'Wzrost riderów'},h('table',{},h('thead',{},h('tr',{},['Rider','Na starcie','Teraz','Przyrost','Publikacje','Polubienia','Komentarze','Wyświetlenia'].map(function(x){return h('th',{scope:'col'},x)}))),h('tbody',{},list.map(function(r){return h('tr',{},h('th',{scope:'row'},h('a',{href:r.profile,target:'_blank',rel:'noopener noreferrer'},r.name),h('small',{style:'display:block;color:#bfc7da'},(r.level==='flow'?'Flow':'Family')+(r.measured?', od '+day(r.since):', liczba podana przez ridera'))),h('td',{},N(r.start)),h('td',{},N(r.followers)),h('td',{class:'up'},r.up==null?'–':(r.up>0?'+':'')+N(r.up)+(r.start?' ('+(r.up>0?'+':'')+(r.up/r.start*100).toLocaleString('pl',{maximumFractionDigits:1})+'%)':'')),h('td',{},N(r.posts)),h('td',{},r.measured?N(r.likes):'–'),h('td',{},r.measured?N(r.comments):'–'),h('td',{},r.measured?N(r.views):'–'))})))):h('p',{},'Nie ma jeszcze przyjętych riderów.'))
+  out.append(h('h2',{class:'count'},'Raport dla sponsora lub miasta'),h('p',{class:'sub'},'Osoba z linkiem widzi tylko sumy, bez nazwisk i kont riderów. Raport odświeża się sam i ma trzy języki.'))
+  out.append(h('button',{type:'button',class:'notify send',style:'max-width:360px;margin-top:16px',onclick:async function(){if(busy)return;busy=true;var r=await call({action:'share',scope:scope});busy=false;if(r.status!==200){msg='Nie udało się utworzyć linku. Spróbuj ponownie.';return draw()}made=r.body.url;await get({action:'numbers'})}},'Utwórz link: '+title(scope)))
+  if(made){var i=h('input',{readonly:true,value:made,'aria-label':'Link do raportu',onfocus:function(){i.select()}}),b=h('button',{type:'button',onclick:function(){navigator.clipboard.writeText(made).then(function(){b.textContent='Skopiowane'},function(){i.select()})}},'Kopiuj');out.append(h('div',{class:'made'},i,b),h('p',{style:'margin-top:8px'},'Skopiuj link teraz. Później już go nie pokażemy, ale zawsze możesz utworzyć nowy.'))}
+  nums.reports.forEach(function(x){out.append(h('article',{class:'item'},h('div',{},h('strong',{},title(x.scope)),h('small',{},'Link utworzony '+day(x.created_at))),h('div'),h('div',{class:'acts'},h('button',{type:'button',onclick:async function(e){var b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Na pewno wyłączyć?';return}if(busy)return;busy=true;var r=await call({action:'close',id:x.id});busy=false;made=null;if(r.status!==200&&r.status!==409){msg='Nie udało się wyłączyć linku. Spróbuj ponownie.';return draw()}get({action:'numbers'})}},'Wyłącz link'))))})
+  return out
 }
 function admin(){
   var L=function(x){return x==='flow'?'Flow':'Family'},D=function(x){return x==='bmx'?'BMX':'hulajnoga'},S=function(a){return a.map(function(x){return city[x].pl}).join(', ')}
@@ -51,7 +72,7 @@ function admin(){
     return box}
   var members=data.members.filter(function(m){return m.approved}),pending=data.members.filter(function(m){return !m.approved}).map(function(m){return m.id})
   var names=['dodatkowa rolka','I’m in','Road to','Trick time','My setup','Bring the crowd','relacje'],un=function(p){return p.step===0?'liczy się do miesiąca':p.step===1?'odblokuje: profil na stronie':p.step===3?'odblokuje: pakiet merchu':p.step===6?'zostaje na kolejny przystanek':p.step===(p.level==='flow'?2:5)?'odblokuje: darmowy start':'bez nagrody'}
-  var out=h('section',{class:'wide top adm'},h('h1',{},'Panel EFS'),problem())
+  var out=h('section',{class:'wide top adm'},h('h1',{},'Panel EFS'),views('admin'),problem())
   out.append(h('h2',{class:'count'},'Publikacje do sprawdzenia: '+data.posts.length))
   data.posts.forEach(function(p){var row=h('article',{class:'item'},h('div',{},h('strong',{},p.name),pending.indexOf(p.member_id)>=0?h('small',{},'Czeka na przyjęcie'):null,h('small',{},L(p.level)+' · '+D(p.discipline)+' · '+S(p.stops))),h('div',{},h('a',{href:p.url,target:'_blank',rel:'noopener noreferrer'},'Otwórz publikację'),h('small',{},(p.step?'Krok '+p.step+': ':'')+names[p.step]+(p.stop?', '+city[p.stop].pl:'')+' · '+un(p)),insta(p.id,true)),h('div',{class:'acts'},h('button',{type:'button',class:'yes',onclick:function(){act({action:'post',id:p.id,decision:'counts'})}},'Zalicz'),h('button',{type:'button',onclick:function(){if(row.querySelector('form'))return;var i=h('input',{required:true,minlength:'3',maxlength:'400','aria-label':'Co poprawić',placeholder:'Napisz riderowi, co poprawić'});row.append(h('form',{onsubmit:function(e){e.preventDefault();act({action:'post',id:p.id,decision:'fix',note:i.value})}},i,h('button',{class:'ghost'},'Wyślij')));i.focus()}},'Do poprawy')));out.append(row)})
   out.append(h('h2',{class:'count'},'Zgłoszenia do decyzji: '+data.applications.length))
@@ -81,7 +102,7 @@ function demoData(){
 function demo(){
   var spot=h('div'),pick=function(name,key,items){var x=h('select',{'aria-label':name,onchange:function(){demoSet[key]=x.value;start(false)}},items.map(function(v){return h('option',{value:v[0],selected:v[0]===demoSet[key]},v[1])}));return x}
   function start(reset){var d=demoData();if(demoSet.stage==='new'){d.track.step=1;d.posts=[];d.track.done=d.track.done.map(function(){return false})}show(d,reset)}
-  function show(d,reset){document.documentElement.lang=demoSet.lang;EFSRider.mount(spot,{data:d,lang:demoSet.lang,reset:reset,setLang:function(l){demoSet.lang=l;if(guest){stay=true;return draw()}show(d)},look:{get name(){return demoName},set:function(v){demoName=v.trim().replace(/^.*instagram\.com\//i,'').replace(/^@/,'').split(/[/?]/)[0];d.insta=demoName||'alex.rides'}},recent:async function(){
+  function show(d,reset){document.documentElement.lang=demoSet.lang;EFSRider.mount(spot,{data:d,lang:demoSet.lang,reset:reset,mine:d.approved?async function(){var n=d.posts.filter(function(p){return p.status==='counts'}).length;return {measured:true,start:2140,followers:2140+n*85,since:'2027-02-01',posts:n,likes:n*312,comments:n*19,views:n*4150}}:null,setLang:function(l){demoSet.lang=l;if(guest){stay=true;return draw()}show(d)},look:{get name(){return demoName},set:function(v){demoName=v.trim().replace(/^.*instagram\.com\//i,'').replace(/^@/,'').split(/[/?]/)[0];d.insta=demoName||'alex.rides'}},recent:async function(){
       var own={state:'ok',name:'alex.rides',posts:[0,2,5].map(function(n,i){return {url:'https://www.instagram.com/p/demo'+i+'xyz/',caption:['Trick time! @freestyleseriescom','Road to '+city[demoSet.stop].en,'Skatepark with the crew'][i],at:new Date(Date.now()-n*864e5).toISOString(),reel:i===0}})}
       if(!demoName)return own
       var r=await call({action:'profile',profile:'https://www.instagram.com/'+demoName+'/',posts:true});if(r.status===200&&r.body.state==='ok'&&r.body.posts.length)return r.body
@@ -91,13 +112,13 @@ function demo(){
   var fresh=!stay;stay=false;setTimeout(function(){start(fresh)},0);return h('div',{},bar,spot)
 }
 function draw(){
-  var inside=mode==='rider'||mode==='admin'||mode==='demo'
-  document.documentElement.lang=mode==='admin'?'pl':lang;document.getElementById('langcode').textContent=lang.toUpperCase();document.getElementById('lang').value=lang;document.querySelector('.lang').hidden=mode==='admin'||mode==='demo'
-  var b=document.getElementById('leave');b.hidden=mode!=='admin';b.textContent=mode==='admin'?T.pl.out:T[lang].out
-  app.replaceChildren(mode==='load'?'':mode==='rider'?rider():mode==='admin'?admin():mode==='demo'?demo():login())
+  var inside=mode==='rider'||mode==='admin'||mode==='demo'||mode==='stats',boss=mode==='admin'||mode==='stats'
+  document.documentElement.lang=boss?'pl':lang;document.getElementById('langcode').textContent=lang.toUpperCase();document.getElementById('lang').value=lang;document.querySelector('.lang').hidden=boss||mode==='demo'
+  var b=document.getElementById('leave');b.hidden=!boss;b.textContent=boss?T.pl.out:T[lang].out
+  app.replaceChildren(mode==='load'?'':mode==='rider'?rider():mode==='admin'?admin():mode==='stats'?numbers():mode==='demo'?demo():login())
 }
 document.getElementById('lang').onchange=function(){lang=this.value;msg='';draw()}
-document.getElementById('leave').onclick=async function(){await call({action:'leave'});data=null;mode='login';msg='';draw()}
+document.getElementById('leave').onclick=async function(){await call({action:'leave'});data=nums=made=null;mode='login';msg='';draw()}
 if(guest){demoSet.lang=lang;mode='demo';draw()}else if(token&&kind==='g')call({action:'peek',token:token}).then(function(r){if(r.status===200){child=r.body.name;mode='login'}else if(r.status===410||r.status===422){token=null;mode='notice';msg='usedG'}else{mode='login';child='…';fail(r)}draw()})
 else if(token){mode='login';draw()}else load()
 })()
