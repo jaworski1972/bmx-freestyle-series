@@ -160,5 +160,5 @@ const panel=async function panel(req,res){
   }catch(e){console.error('EFS panel',e.message);return send(503)}
 }
 module.exports=panel
-// Called every night by api/efs-stats.js.
-module.exports.nightly=()=>stats.collect(numbers)
+// Called every hour by api/efs-stats.js; measures once a day, later calls only fill in for a failed one.
+module.exports.nightly=()=>stats.collect(numbers,true)

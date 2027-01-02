@@ -25,9 +25,9 @@ async function own(known){
   // One row per day, or the database would meet the same day twice.
   const rows={};out.forEach(r=>{const k=r.day||'';rows[k]={...rows[k],...r}});return Object.values(rows)
 }
-async function collect(rpc){
+async function collect(rpc,due){
   if(!ig.on())return {ok:false}
-  const t=await rpc({action:'targets'}),members=[],posts=[]
+  const t=await rpc({action:'targets'}),members=[],posts=[];if(due&&t.done)return {ok:true,done:true}
   await pool(t.members.filter(m=>ig.user(m.profile)),4,async m=>{
     const account=ig.user(m.profile),a=await ig.look(account);if(a.state!=='ok')return
     if(Number.isInteger(a.followers))members.push({id:m.id,account,followers:a.followers})
